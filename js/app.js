@@ -1,0 +1,290 @@
+(function () {
+  "use strict";
+  var C = window.SITE;
+  var LANGS = C.langs;
+  var lang = C.defaultLang;
+  try { var saved = localStorage.getItem("site-lang"); if (LANGS.indexOf(saved) > -1) lang = saved; } catch (e) {}
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function t(k) { return (C.ui[lang] && C.ui[lang][k]) || C.ui.uz[k] || k; }
+  function L(o) { if (o && typeof o === "object" && !Array.isArray(o)) return o[lang] != null ? o[lang] : o.uz; return o; }
+  function fmtDate(iso) {
+    var p = iso.split("-").map(Number), y = p[0], m = C.months[lang][p[1] - 1], d = p[2];
+    if (lang === "uz") return y + "-yil " + d + "-" + m;
+    if (lang === "en") return m + " " + d + ", " + y;
+    if (lang === "ru") return d + " " + m + " " + y + " г.";
+    return d + " " + m + " " + y;
+  }
+  function dayMon(iso) { var p = iso.split("-").map(Number); return { d: p[2], m: C.months[lang][p[1] - 1], y: p[0] }; }
+  function badge(show) { return show ? '<span class="badge">' + esc(t("sample")) + "</span>" : ""; }
+
+  /* ---------- ornament: 8-pointed star (girih) ---------- */
+  function star(size, cls) {
+    return '<svg class="' + (cls || "star") + '" width="' + size + '" height="' + size + '" viewBox="-12 -12 24 24" aria-hidden="true">' +
+      '<rect x="-7" y="-7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
+      '<rect x="-7" y="-7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(45)"/>' +
+      '<circle r="2.2" fill="currentColor"/></svg>';
+  }
+  function divider() { return '<div class="divider" aria-hidden="true"><span></span>' + star(22) + "<span></span></div>"; }
+
+  /* ---------- placeholder art ---------- */
+  function coverSVG(title, color) {
+    var words = title.split(" "), lines = [], cur = "";
+    words.forEach(function (w) { var n = (cur + " " + w).trim(); if (n.length > 10 && cur) { lines.push(cur); cur = w; } else cur = n; });
+    lines.push(cur);
+    var y0 = 160 - (lines.length - 1) * 17;
+    var tsp = lines.map(function (l, i) { return '<tspan x="100" dy="' + (i ? 34 : 0) + '">' + esc(l) + "</tspan>"; }).join("");
+    var g = "#d6a64f";
+    return '<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(title) + '">' +
+      '<rect width="200" height="300" fill="' + color + '"/>' +
+      '<rect x="11" y="11" width="178" height="278" fill="none" stroke="' + g + '" stroke-opacity=".7"/>' +
+      '<rect x="15" y="15" width="170" height="270" fill="none" stroke="' + g + '" stroke-opacity=".35"/>' +
+      '<g transform="translate(100 78)" fill="none" stroke="' + g + '" stroke-width="1.4"><rect x="-18" y="-18" width="36" height="36"/><rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/><circle r="6"/></g>' +
+      '<text x="100" y="' + y0 + '" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="600" fill="#f5efe2">' + tsp + "</text>" +
+      '<text x="100" y="252" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">NURULLOH MUHAMMAD</text>' +
+      '<text x="100" y="266" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">RAUFXON</text></svg>';
+  }
+  function cover(b) {
+    if (b.image) return '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
+    return coverSVG(b.title, b.color || "#1c3a63");
+  }
+  function photo() {
+    if (C.author.photo) return '<img src="' + esc(C.author.photo) + '" alt="' + esc(C.author.name) + '">';
+    return '<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t("photoCaption")) + '">' +
+      '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4f86"/><stop offset="1" stop-color="#132644"/></linearGradient></defs>' +
+      '<rect width="400" height="500" fill="url(#pg)"/>' +
+      '<g fill="none" stroke="#d6a64f" stroke-opacity=".18" stroke-width="1.5">' +
+      '<g transform="translate(330 70)"><rect x="-40" y="-40" width="80" height="80"/><rect x="-40" y="-40" width="80" height="80" transform="rotate(45)"/></g>' +
+      '<g transform="translate(60 420)"><rect x="-30" y="-30" width="60" height="60"/><rect x="-30" y="-30" width="60" height="60" transform="rotate(45)"/></g></g>' +
+      '<circle cx="200" cy="205" r="72" fill="#e9edf4" fill-opacity=".16"/>' +
+      '<path d="M70 500c8-96 64-150 130-150s122 54 130 150z" fill="#e9edf4" fill-opacity=".16"/></svg>';
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 3800);
+  }
+
+  /* ---------- header / footer ---------- */
+  var NAV = ["home", "about", "books", "articles", "events", "contact"];
+  function header(route) {
+    var base = route.indexOf("article-") === 0 ? "articles" : route;
+    var nav = NAV.map(function (r) {
+      return '<a href="#' + r + '"' + (r === base ? ' aria-current="page"' : "") + ">" + esc(t("nav_" + r)) + "</a>";
+    }).join("");
+    var sw = LANGS.map(function (l) {
+      return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</button>";
+    }).join("");
+    var parts = C.author.name.split(" "), last = parts.pop();
+    var soc = C.author.socials.filter(function (s) { return s.href; }).map(function (s) {
+      return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
+    }).join("");
+    return '<div class="notice">' + esc(t("notice")) + "</div>" +
+      '<header class="masthead"><div class="mh-inner">' +
+      '<div class="mh-main"><a class="logo" href="#home" aria-label="' + esc(C.author.name) + '"><span class="logo-a">' + esc(parts.join(" ")) + '</span><span class="logo-bar" aria-hidden="true"></span><span class="logo-b">' + esc(last) + "</span></a>" +
+      '<p class="roles">' + esc(t("roles")) + "</p>" +
+      '<nav class="nav" aria-label="Menu">' + nav + "</nav></div>" +
+      '<div class="mh-side"><div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div>" +
+      '<div class="share">' + soc + "</div></div></div></header>";
+  }
+  function socialsList(cls) {
+    return '<ul class="' + cls + '">' + C.author.socials.map(function (s) {
+      if (s.href) return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.name) + (s.handle ? ' <span class="muted">' + esc(s.handle) + "</span>" : "") + "</a></li>";
+      return '<li><span class="muted">' + esc(s.name) + " · " + esc(t("soon")) + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function footer() {
+    return '<footer class="footer"><div class="wrap foot-grid">' +
+      '<div><div class="foot-name">' + esc(C.author.name) + '</div><p class="muted small">© ' + new Date().getFullYear() + " " + esc(C.author.name) + ". " + esc(t("rights")) + "</p></div>" +
+      socialsList("foot-social") + "</div></footer>";
+  }
+  function newsletter() {
+    return '<section class="band"><div class="wrap band-inner">' + star(40, "star band-star") +
+      '<div class="band-text"><h2>' + esc(t("nlTitle")) + "</h2><p>" + esc(t("nlText")) + "</p></div>" +
+      '<form class="nl-form" id="nl-form" novalidate><label class="sr" for="nl-email">' + esc(t("nlPlaceholder")) + "</label>" +
+      '<input id="nl-email" type="email" required placeholder="' + esc(t("nlPlaceholder")) + '"><button type="submit">' + esc(t("nlButton")) + "</button></form></div></section>";
+  }
+
+  /* ---------- views ---------- */
+  function articleItem(a) {
+    return '<li class="j-item"><time class="j-date" datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time>" +
+      '<div><a class="j-title" href="#article-' + a.id + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
+      '<p class="j-ex">' + esc(L(a.excerpt)) + "</p></div></li>";
+  }
+  function eventItem(e) {
+    var dm = dayMon(e.date);
+    return '<li class="ev"><div class="ev-date"><span class="ev-d">' + dm.d + '</span><span class="ev-m">' + esc(dm.m) + " " + dm.y + "</span></div>" +
+      '<div><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div></div></li>";
+  }
+
+  function viewHome() {
+    var fb = C.books.filter(function (b) { return b.featured; })[0] || C.books[0];
+    var lb = t("latestBook").split(" "), lbA = lb.shift(), lbB = lb.join(" ");
+    var a0 = C.articles[0];
+    var bandPhoto = C.author.photo ? '<img src="' + esc(C.author.photo) + '" alt="' + esc(C.author.name) + '">' : photo();
+    return '<section class="hero-band"><div class="hb-text">' +
+      '<h1 class="hb-title"><span class="hb-a">' + esc(lbA) + '</span><span class="hb-bar" aria-hidden="true"></span><span class="hb-b">' + esc(lbB) + "</span></h1>" +
+      '<p class="hb-book">' + esc(fb.title) + ' <span>' + esc(fb.year) + "</span></p>" +
+      '<a class="btn light" href="#books">' + esc(t("allBooks")) + "</a></div>" +
+      '<div class="hb-photo">' + bandPhoto + "</div></section>" +
+      '<section class="tan"><div class="tan-grid">' +
+      '<div class="tan-main"><h2 class="cond">' + esc(t("latestBook")) + "</h2>" +
+      '<div class="feature"><div class="feature-cover">' + cover(fb) + "</div>" +
+      '<div class="feature-body"><p class="eyebrow">' + esc(fb.year) + " · " + esc(L(fb.genre)) + "</p>" +
+      '<h3 class="feature-title">' + esc(fb.title) + "</h3>" + (L(fb.sub) ? '<p class="sub">' + esc(L(fb.sub)) + "</p>" : "") +
+      "<p>" + esc(L(fb.desc)) + "</p>" +
+      '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
+      '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
+      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + '</h2><time datetime="' + a0.date + '">' + esc(fmtDate(a0.date)) + "</time></div>" +
+      '<h3 class="jc-title"><a href="#article-' + a0.id + '">' + esc(L(a0.title)) + "</a>" + badge(a0.sample) + "</h3>" +
+      "<p>" + esc(L(a0.excerpt)) + " " + esc(L(C.articleBody)[0]) + ' <a class="more" href="#article-' + a0.id + '">[' + esc(t("readMore")) + "]</a></p>" +
+      '<ul class="jc-list">' + C.articles.slice(1, 4).map(function (a) { return '<li><a href="#article-' + a.id + '">' + esc(L(a.title)) + '</a><span>' + esc(fmtDate(a.date)) + "</span></li>"; }).join("") + "</ul>" +
+      '<a class="link-arrow" href="#articles">' + esc(t("allArticles")) + " →</a></aside></div></section>" +
+      '<section class="wrap two-col">' +
+      '<div class="col-main"><div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2><a href="#events">' + esc(t("allEvents")) + " →</a></div>" +
+      '<ul class="events">' + C.events.map(eventItem).join("") + "</ul></div>" +
+      '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" +
+      newsletter();
+  }
+
+  function newsList(items) {
+    return '<ul class="news">' + items.map(function (n) {
+      return '<li><time class="j-date" datetime="' + n.date + '">' + esc(fmtDate(n.date)) + "</time><p>" + esc(L(n.text)) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+
+  function pageHead(title, intro) {
+    return '<header class="page-head"><div class="wrap">' + star(26) + "<h1>" + esc(title) + "</h1>" + (intro ? '<p class="lede">' + esc(intro) + "</p>" : "") + "</div></header>";
+  }
+
+  function viewAbout() {
+    var a = C.about;
+    var facts = L(a.facts).map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("");
+    var tl = a.timeline.map(function (x) { return '<li><span class="tl-y">' + esc(x.y) + "</span><span>" + esc(x[lang] || x.uz) + "</span></li>"; }).join("");
+    return pageHead(t("aboutTitle")) +
+      '<section class="wrap about-grid"><div class="prose">' + L(a.bio).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
+      '<aside class="about-side"><figure class="portrait small-portrait">' + photo() + (C.author.photo ? "" : "<figcaption>" + esc(t("photoCaption")) + "</figcaption>") + "</figure>" +
+      '<div class="facts"><h2 class="h-small">' + esc(t("factsTitle")) + "</h2><dl>" + facts + "</dl></div></aside></section>" +
+      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("timelineTitle")) + '</h2></div><ol class="timeline">' + tl + "</ol></section>" +
+      newsletter();
+  }
+
+  function viewBooks() {
+    var list = C.books.map(function (b) {
+      return '<article class="book" id="book-' + b.id + '"><div class="book-cover">' + cover(b) + (b.image ? "" : '<span class="cover-note">' + esc(t("coverNote")) + "</span>") + "</div>" +
+        '<div class="book-body"><p class="eyebrow">' + esc(b.year) + " · " + esc(L(b.genre)) + "</p>" +
+        '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
+        "<p>" + esc(L(b.desc)) + badge(b.sample) + "</p>" +
+        '<button type="button" class="btn ghost" data-later>' + esc(t("buy")) + "</button></div></article>";
+    }).join("");
+    function works(arr) {
+      return '<ul class="works">' + arr.map(function (w) {
+        return "<li><h3>" + esc(w.title) + '</h3><p class="muted">' + esc(L(w.by)) + "</p>" + (w.note ? "<p>" + esc(L(w.note)) + "</p>" : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    return pageHead(t("booksTitle"), t("booksIntro")) +
+      '<section class="wrap"><div class="books">' + list + "</div></section>" +
+      '<div class="wrap">' + divider() + "</div>" +
+      '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("translations")) + "</h2></div>" + works(C.translations) + "</div>" +
+      '<div><div class="sec-head"><h2>' + esc(t("screenplays")) + "</h2></div>" + works(C.screenplays) + "</div></section>" +
+      newsletter();
+  }
+
+  var activeCat = null;
+  function viewArticles() {
+    var cats = [];
+    C.articles.forEach(function (a) { var c = L(a.cat); if (cats.indexOf(c) < 0) cats.push(c); });
+    if (activeCat && cats.indexOf(activeCat) < 0) activeCat = null;
+    var chips = '<button type="button" class="chip" data-cat="" aria-pressed="' + !activeCat + '">' + esc(t("all")) + "</button>" +
+      cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>"; }).join("");
+    var cards = C.articles.filter(function (a) { return !activeCat || L(a.cat) === activeCat; }).map(function (a) {
+      return '<article class="card"><p class="eyebrow">' + esc(L(a.cat)) + ' · <time datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time></p>" +
+        '<h2><a href="#article-' + a.id + '">' + esc(L(a.title)) + "</a></h2>" +
+        "<p>" + esc(L(a.excerpt)) + "</p>" +
+        '<div class="card-foot"><a class="link-arrow" href="#article-' + a.id + '">' + esc(t("read")) + " →</a>" + badge(a.sample) + "</div></article>";
+    }).join("");
+    return pageHead(t("articlesTitle"), t("articlesIntro")) +
+      '<section class="wrap"><div class="chips" role="group">' + chips + '</div><div class="cards">' + cards + "</div></section>" + newsletter();
+  }
+
+  function viewArticle(id) {
+    var a = C.articles.filter(function (x) { return x.id === id; })[0];
+    if (!a) return viewArticles();
+    var others = C.articles.filter(function (x) { return x.id !== id; }).slice(0, 3);
+    return '<article class="wrap post"><a class="back" href="#articles">' + esc(t("back")) + "</a>" +
+      '<p class="eyebrow">' + esc(L(a.cat)) + ' · <time datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time></p>" +
+      "<h1>" + esc(L(a.title)) + "</h1>" + badge(a.sample) +
+      '<p class="lede">' + esc(L(a.excerpt)) + '</p><div class="prose">' + L(C.articleBody).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
+      '<p class="signature">— ' + esc(C.author.name) + "</p></article>" +
+      '<div class="wrap">' + divider() + '</div><section class="wrap"><div class="sec-head"><h2>' + esc(t("fromJournal")) + '</h2></div><ul class="journal">' + others.map(articleItem).join("") + "</ul></section>" +
+      newsletter();
+  }
+
+  function viewEvents() {
+    return pageHead(t("eventsTitle")) +
+      '<section class="wrap two-col"><div class="col-main"><div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2></div><ul class="events big">' + C.events.map(eventItem).join("") + "</ul></div>" +
+      '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" + newsletter();
+  }
+
+  function viewContact() {
+    return pageHead(t("contactTitle"), t("contactIntro")) +
+      '<section class="wrap contact-grid"><div class="contact-info">' +
+      '<h2 class="h-small">' + esc(t("emailLabel")) + '</h2><div class="email-row"><span class="email" id="email-text">' + esc(C.author.email) + "</span>" + badge(true) +
+      '<button type="button" class="btn ghost sm" id="copy-email">' + esc(t("copy")) + "</button></div>" +
+      '<h2 class="h-small">' + esc(t("socialTitle")) + "</h2>" + socialsList("social-list") + "</div>" +
+      '<form class="contact-form" id="contact-form" novalidate>' +
+      '<label for="c-name">' + esc(t("fName")) + '</label><input id="c-name" type="text" required>' +
+      '<label for="c-email">' + esc(t("fEmail")) + '</label><input id="c-email" type="email" required>' +
+      '<label for="c-msg">' + esc(t("fMsg")) + '</label><textarea id="c-msg" rows="6" required></textarea>' +
+      '<button type="submit" class="btn">' + esc(t("fSend")) + "</button></form></section>";
+  }
+
+  /* ---------- router ---------- */
+  function currentRoute() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (NAV.indexOf(h) > -1 || /^article-[\w-]+$/.test(h)) return h;
+    return "home";
+  }
+  var lastRoute = null;
+  function render() {
+    var route = currentRoute();
+    var view;
+    if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
+    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, events: viewEvents, contact: viewContact })[route]();
+    document.documentElement.lang = lang;
+    document.getElementById("app").innerHTML = '<div class="page">' + header(route) + '<main id="main">' + view + "</main></div>" + footer();
+    var base = route.indexOf("article-") === 0 ? "articles" : route;
+    document.title = (base === "home" ? "" : t("nav_" + base) + " · ") + C.author.name;
+    if (lastRoute !== null && lastRoute !== route) window.scrollTo(0, 0);
+    lastRoute = route;
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lang]");
+    if (b) { lang = b.getAttribute("data-lang"); try { localStorage.setItem("site-lang", lang); } catch (err) {} render(); return; }
+    var c = e.target.closest("[data-cat]");
+    if (c) { activeCat = c.getAttribute("data-cat") || null; render(); return; }
+    if (e.target.closest("[data-later]")) { toast(t("linkLater")); return; }
+    if (e.target.closest("#copy-email")) {
+      var txt = C.author.email;
+      try {
+        navigator.clipboard.writeText(txt).then(function () { toast(t("copied")); }, selectEmail);
+      } catch (err) { selectEmail(); }
+    }
+  });
+  function selectEmail() {
+    var el = document.getElementById("email-text"); if (!el) return;
+    var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (e.target.id === "nl-form") { toast(t("nlDone")); e.target.reset(); }
+    if (e.target.id === "contact-form") { toast(t("fDone")); e.target.reset(); }
+  });
+  window.addEventListener("hashchange", render);
+  render();
+})();
