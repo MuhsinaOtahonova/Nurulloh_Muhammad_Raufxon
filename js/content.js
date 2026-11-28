@@ -14,6 +14,7 @@ window.SITE = {
     name: "Nurulloh Muhammad Raufxon",
     // Gerçek fotoğraf için: dosyayı images/ klasörüne koyun ve buraya yazın, ör. "images/author.jpg"
     photo: "images/author.jpg",
+    cutout: "images/author-cutout.png", // arka planı silinmiş fotoğraf (ana sayfadaki büyük görsel)
     email: "info@example.com", // Gerçek e-posta adresi gelince değiştirin
     socials: [
       { name: "Instagram", handle: "@nurulloh_mr", href: "https://www.instagram.com/nurulloh_mr/" },

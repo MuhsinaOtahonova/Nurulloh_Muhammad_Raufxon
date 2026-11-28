@@ -290,3 +290,39 @@ p { margin: 0; }
 .hero-band { background: #0d1a30; }
 .hb-photo::after { background: linear-gradient(90deg, #0d1a30 0%, rgba(13,26,48,.6) 22%, rgba(13,26,48,0) 55%), linear-gradient(0deg, rgba(13,26,48,.55) 0%, rgba(13,26,48,0) 30%); }
 @media (max-width: 900px) { .hb-photo::after { background: linear-gradient(0deg, #0d1a30 0%, rgba(13,26,48,0) 45%); } }
+
+/* ---------- v3: top bar + portrait breaking out of the band ---------- */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; flex-wrap: wrap; background: var(--chip); padding: .4rem max(20px, env(safe-area-inset-right, 0px), 6%) .4rem max(20px, env(safe-area-inset-left, 0px), 6%); }
+.topbar .notice { background: none; padding: 0; flex: 1 1 22rem; min-width: 0; }
+.topbar-side { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.topbar .share { background: none; padding: 0; font-size: .85rem; }
+.topbar .lang button { padding: .4rem .6rem; }
+.masthead { position: relative; z-index: 1; }
+.logo { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+
+.home-top { position: relative; }
+.home-top .masthead { min-height: 13rem; }
+.hero-band { display: block; min-height: 22rem; position: relative; z-index: 0;
+  background-color: #0d1a30;
+  background-image:
+    radial-gradient(ellipse at 18% 45%, rgba(70, 105, 160, .35), transparent 60%),
+    linear-gradient(90deg, rgba(13,26,48,0) 55%, rgba(5,10,20,.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a253' stroke-opacity='.10' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  border-top: 4px solid #0a121f; border-bottom: 4px solid #0a121f;
+  box-shadow: inset 0 14px 18px -12px rgba(0,0,0,.7), inset 0 -14px 18px -12px rgba(0,0,0,.7); }
+.hero-band::before { display: none; }
+.hb-text { padding: 4.5rem max(20px, 6%) 3.5rem; max-width: 58%; }
+.hb-bar { margin-block: -2.2rem -4.4rem; }
+.cutout { position: absolute; z-index: 2; right: 3%; bottom: 4px; height: calc(22rem + 10.5rem); width: auto; max-width: 46%; object-fit: contain; object-position: bottom right; pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+
+@media (max-width: 1100px) { .logo { font-size: clamp(1.8rem, 4vw, 2.6rem); } .cutout { height: calc(22rem + 8rem); } }
+@media (max-width: 900px) {
+  .home-top { display: flex; flex-direction: column; }
+  .home-top .topbar { order: 0; }
+  .home-top .masthead { order: 1; min-height: 0; }
+  .home-top .cutout { order: 2; position: relative; right: auto; bottom: auto; align-self: center; height: 20rem; max-width: 92%; margin-top: -1.5rem; }
+  .home-top .hero-band { order: 3; min-height: 0; margin-top: -13rem; padding-top: 13rem; }
+  .hb-text { max-width: none; padding-top: 1.6rem; }
+  .hb-bar { margin-block: 0; }
+}

@@ -83,13 +83,13 @@
     var soc = C.author.socials.filter(function (s) { return s.href; }).map(function (s) {
       return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
     }).join("");
-    return '<div class="notice">' + esc(t("notice")) + "</div>" +
-      '<header class="masthead"><div class="mh-inner">' +
-      '<div class="mh-main"><a class="logo" href="#home" aria-label="' + esc(C.author.name) + '"><span class="logo-a">' + esc(parts.join(" ")) + '</span><span class="logo-bar" aria-hidden="true"></span><span class="logo-b">' + esc(last) + "</span></a>" +
+    return '<div class="topbar"><p class="notice">' + esc(t("notice")) + "</p>" +
+      '<div class="topbar-side"><div class="share">' + soc + "</div>" +
+      '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div></div></div>" +
+      '<header class="masthead"><div class="mh-main">' +
+      '<a class="logo" href="#home" aria-label="' + esc(C.author.name) + '"><span class="logo-a">' + esc(parts.join(" ")) + '</span><span class="logo-bar" aria-hidden="true"></span><span class="logo-b">' + esc(last) + "</span></a>" +
       '<p class="roles">' + esc(t("roles")) + "</p>" +
-      '<nav class="nav" aria-label="Menu">' + nav + "</nav></div>" +
-      '<div class="mh-side"><div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div>" +
-      '<div class="share">' + soc + "</div></div></div></header>";
+      '<nav class="nav" aria-label="Menu">' + nav + "</nav></div></header>";
   }
   function socialsList(cls) {
     return '<ul class="' + cls + '">' + C.author.socials.map(function (s) {
@@ -121,17 +121,24 @@
       '<div><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div></div></li>";
   }
 
+  function heroBand() {
+    var fb = C.books.filter(function (b) { return b.featured; })[0] || C.books[0];
+    var lb = t("latestBook").split(" "), lbA = lb.shift(), lbB = lb.join(" ");
+    var cut = C.author.cutout ? '<img class="cutout" src="' + esc(C.author.cutout) + '" alt="' + esc(C.author.name) + '">' : '<div class="hb-photo">' + photo() + '</div>';
+    return '<section class="hero-band"><div class="hb-text">' +
+      '<h1 class="hb-title"><span class="hb-a">' + esc(lbA) + '</span><span class="hb-bar" aria-hidden="true"></span><span class="hb-b">' + esc(lbB) + "</span></h1>" +
+      '<p class="hb-book">' + esc(fb.title) + ' <span>' + esc(fb.year) + "</span></p>" +
+      '<a class="btn light" href="#books">' + esc(t("allBooks")) + "</a></div>" +
+      "</section>" + cut;
+  }
+
+
   function viewHome() {
     var fb = C.books.filter(function (b) { return b.featured; })[0] || C.books[0];
     var lb = t("latestBook").split(" "), lbA = lb.shift(), lbB = lb.join(" ");
     var a0 = C.articles[0];
     var bandPhoto = C.author.photo ? '<img src="' + esc(C.author.photo) + '" alt="' + esc(C.author.name) + '">' : photo();
-    return '<section class="hero-band"><div class="hb-text">' +
-      '<h1 class="hb-title"><span class="hb-a">' + esc(lbA) + '</span><span class="hb-bar" aria-hidden="true"></span><span class="hb-b">' + esc(lbB) + "</span></h1>" +
-      '<p class="hb-book">' + esc(fb.title) + ' <span>' + esc(fb.year) + "</span></p>" +
-      '<a class="btn light" href="#books">' + esc(t("allBooks")) + "</a></div>" +
-      '<div class="hb-photo">' + bandPhoto + "</div></section>" +
-      '<section class="tan"><div class="tan-grid">' +
+    return '<section class="tan"><div class="tan-grid">' +
       '<div class="tan-main"><h2 class="cond">' + esc(t("latestBook")) + "</h2>" +
       '<div class="feature"><div class="feature-cover">' + cover(fb) + "</div>" +
       '<div class="feature-body"><p class="eyebrow">' + esc(fb.year) + " · " + esc(L(fb.genre)) + "</p>" +
@@ -256,7 +263,7 @@
     if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
     else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
-    document.getElementById("app").innerHTML = '<div class="page">' + header(route) + '<main id="main">' + view + "</main></div>" + footer();
+    document.getElementById("app").innerHTML = '<div class="page">' + (route === "home" ? '<div class="home-top">' + header(route) + heroBand() + "</div>" : header(route)) + '<main id="main">' + view + "</main></div>" + footer();
     var base = route.indexOf("article-") === 0 ? "articles" : route;
     document.title = (base === "home" ? "" : t("nav_" + base) + " · ") + C.author.name;
     if (lastRoute !== null && lastRoute !== route) window.scrollTo(0, 0);
