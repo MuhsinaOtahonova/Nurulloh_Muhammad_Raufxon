@@ -1,1 +1,1 @@
-# [Nurulloh Muhammad Raufxon — resmi web sitesi](https://muhsinaotahonova.github.io/Nurulloh_Muhammad_Raufxon/)
+# [Nurulloh Muhammad Raufxon — rasmiy web sayti](https://muhsinaotahonova.github.io/Nurulloh_Muhammad_Raufxon/)
