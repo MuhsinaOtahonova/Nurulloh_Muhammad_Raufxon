@@ -327,8 +327,8 @@
         '<audio controls preload="none" src="' + esc(x.mp3) + '"></audio></li>';
     }).join("");
     return pageHead(t("mediaTitle"), t("mediaIntro")) +
-      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("videos")) + "</h2></div>" + videoGrid(C.videos || []) + "</section>" +
-      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("audio")) + '</h2></div><ul class="works audios">' + au + "</ul></section>" + newsletter();
+      '<section class="wrap media-sec"><div class="sec-head"><h2>' + esc(t("videos")) + "</h2></div>" + videoGrid(C.videos || []) + "</section>" +
+      '<section class="wrap media-sec"><div class="sec-head"><h2>' + esc(t("audio")) + '</h2></div><ul class="works audios">' + au + "</ul></section>" + newsletter();
   }
 
   function viewContact() {
