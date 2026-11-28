@@ -183,6 +183,13 @@ p { margin: 0; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3.5rem; padding-block: 0 3.5rem; }
 .prose { max-width: 40rem; display: flex; flex-direction: column; gap: 1.2rem; }
 .prose p:first-child::first-letter { font-family: var(--f-display); font-size: 3.6em; float: left; line-height: .85; padding: .06em .1em 0 0; color: var(--lapis); font-weight: 600; }
+/* full texts from the old site (texts/*.js) */
+.prose p { margin: 0; }
+.prose h3 { font-size: 1.5rem; margin-top: .8rem; }
+.prose img { max-width: min(100%, 22rem); height: auto; align-self: center; }
+.prose hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: .6rem 0; }
+.prose blockquote { margin: 0; padding-left: 1.2rem; border-left: 2px solid var(--line); font-style: italic; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.4rem; }
 .about-side { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
 .facts dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem 1rem; font-size: .95rem; }
 .facts dt { font-family: var(--f-ui); font-size: .8rem; color: var(--muted); padding-top: .15rem; }

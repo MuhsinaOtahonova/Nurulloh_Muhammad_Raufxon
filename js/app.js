@@ -10,6 +10,7 @@
   function t(k) { return (C.ui[lang] && C.ui[lang][k]) || C.ui.uz[k] || k; }
   function L(o) { if (o && typeof o === "object" && !Array.isArray(o)) return o[lang] != null ? o[lang] : o.uz; return o; }
   function fmtDate(iso) {
+    if (!iso) return "";
     var p = String(iso).split("-").map(Number), y = p[0], m = p[1] ? C.months[lang][p[1] - 1] : "", d = p[2];
     if (!m) return String(y);
     if (!d) return lang === "uz" ? y + "-yil " + m : (lang === "ru" ? (C.monthsNom ? C.monthsNom[p[1] - 1] : m) + " " + y : m + " " + y);
@@ -23,6 +24,9 @@
   function upcomingEvents() { var td = today(); return C.events.filter(function (e) { return e.date >= td; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
   function pastEvents() { var td = today(); return C.events.filter(function (e) { return e.date < td; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }); }
   function aHref(a) { return a.url ? esc(a.url) + '" target="_blank" rel="noopener' : "#article-" + a.id; }
+  /* internal links (#...) open in the same tab, external ones in a new tab */
+  function lnk(url) { url = String(url || ""); return 'href="' + esc(url) + '"' + (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ""); }
+  function when(iso) { return iso ? ' · <time datetime="' + esc(iso) + '">' + esc(fmtDate(iso)) + "</time>" : ""; }
   function badge(show) { return show ? '<span class="badge">' + esc(t("sample")) + "</span>" : ""; }
 
   /* ---------- ornament: 8-pointed star (girih) ---------- */
@@ -130,7 +134,7 @@
 
   /* ---------- views ---------- */
   function articleItem(a) {
-    return '<li class="j-item"><time class="j-date" datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time>" +
+    return '<li class="j-item"><time class="j-date" datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
       '<div><a class="j-title" href="' + aHref(a) + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
       '<p class="j-ex">' + esc(L(a.excerpt)) + "</p></div></li>";
   }
@@ -165,7 +169,7 @@
       "<p>" + esc(L(fb.desc)) + "</p>" +
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
       '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
-      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + '</h2><time datetime="' + a0.date + '">' + esc(fmtDate(a0.date)) + "</time></div>" +
+      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + '</h2><time datetime="' + esc(a0.date) + '">' + esc(fmtDate(a0.date)) + "</time></div>" +
       '<h3 class="jc-title"><a href="' + aHref(a0) + '">' + esc(L(a0.title)) + "</a>" + badge(a0.sample) + "</h3>" +
       "<p>" + esc(L(a0.excerpt)) + ' <a class="more" href="' + aHref(a0) + '">[' + esc(t("readMore")) + "]</a></p>" +
       '<ul class="jc-list">' + C.articles.slice(1, 5).map(function (a) { return '<li><a href="' + aHref(a) + '">' + esc(L(a.title)) + '</a><span>' + esc(fmtDate(a.date)) + "</span></li>"; }).join("") + "</ul>" +
@@ -194,7 +198,7 @@
   }
   function linkList(items) {
     return '<ul class="works links">' + items.map(function (x) {
-      return '<li><h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "") + "</li>";
+      return '<li><h3><a ' + lnk(x.url) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -223,11 +227,11 @@
         '<div class="book-body"><p class="eyebrow">' + esc((b.year ? b.year + " · " : "") + L(b.genre)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
         "<p>" + esc(L(b.desc)) + badge(b.sample) + "</p>" +
-        (b.link ? '<a class="btn ghost" href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
+        (b.link ? '<a class="btn ghost" ' + lnk(b.link) + ">" + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
     }).join("");
     function works(arr) {
       return '<ul class="works">' + arr.map(function (w) {
-        return "<li><h3>" + esc(w.title) + '</h3><p class="muted">' + esc(L(w.by)) + "</p>" + (w.note ? "<p>" + esc(L(w.note)) + "</p>" : "") + "</li>";
+        return "<li><h3>" + (w.link ? "<a " + lnk(w.link) + ">" + esc(w.title) + "</a>" : esc(w.title)) + '</h3><p class="muted">' + esc(L(w.by)) + "</p>" + (w.note ? "<p>" + esc(L(w.note)) + "</p>" : "") + "</li>";
       }).join("") + "</ul>";
     }
     return pageHead(t("booksTitle"), t("booksIntro")) +
@@ -237,7 +241,9 @@
       '<div><div class="sec-head"><h2>' + esc(t("screenplays")) + "</h2></div>" + works(C.screenplays) + "</div></section>" +
       '<div class="wrap">' + divider() + "</div>" +
       '<section class="wrap"><div class="sec-head"><h2>' + esc(t("stories")) + '</h2></div><p class="muted">' + esc(t("storiesIntro")) + '</p><ul class="stories">' +
-      (C.stories || []).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + "</span></li>"; }).join("") + "</ul></section>" +
+      (C.stories || []).map(function (x) {
+        var alt = Object.keys(x.alt || {}).map(function (l) { return ' · <a ' + lnk(x.alt[l]) + ' lang="' + l + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</a>"; }).join("");
+        return "<li><a " + lnk(x.url) + ">" + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + alt + "</span></li>"; }).join("") + "</ul></section>" +
       newsletter();
   }
 
@@ -249,26 +255,60 @@
     var chips = '<button type="button" class="chip" data-cat="" aria-pressed="' + !activeCat + '">' + esc(t("all")) + "</button>" +
       cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>"; }).join("");
     var cards = C.articles.filter(function (a) { return !activeCat || L(a.cat) === activeCat; }).map(function (a) {
-      return '<article class="card"><p class="eyebrow">' + esc(L(a.cat)) + ' · <time datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time></p>" +
+      return '<article class="card"><p class="eyebrow">' + esc(L(a.cat)) + when(a.date) + "</p>" +
         '<h2><a href="' + aHref(a) + '">' + esc(L(a.title)) + "</a></h2>" +
         "<p>" + esc(L(a.excerpt)) + "</p>" +
-        '<div class="card-foot"><a class="link-arrow" href="' + aHref(a) + '">' + esc(t(a.url ? "readSource" : "read")) + " →</a>" + (a.src ? '<span class="muted small">' + esc(a.src) + "</span>" : "") + badge(a.sample) + "</div></article>";
+        '<div class="card-foot"><a class="link-arrow" href="' + aHref(a) + '">' + esc(t(a.url ? "readSource" : "read")) + " →</a>" + (a.src ? '<span class="muted small">' + esc(a.src.length > 60 ? a.src.slice(0, 58).replace(/[\s,]+\S*$/, "") + "…" : a.src) + "</span>" : "") + badge(a.sample) + "</div></article>";
     }).join("");
     return pageHead(t("articlesTitle"), t("articlesIntro")) +
       '<section class="wrap"><div class="chips" role="group">' + chips + '</div><div class="cards">' + cards + "</div></section>" + newsletter();
   }
 
+  function findText(id) {
+    return C.articles.filter(function (x) { return x.id === id; })[0] || (C.works || []).filter(function (x) { return x.id === id; })[0];
+  }
   function viewArticle(id) {
-    var a = C.articles.filter(function (x) { return x.id === id; })[0];
-    if (!a || a.url || !C.articleBody) return viewArticles();
+    var a = findText(id);
+    if (!a || a.url || !(a.file || C.articleBody)) return viewArticles();
+    var back = a.kind === "work" ? ["#books", t("backBooks")] : a.kind === "about" ? ["#about", t("backAbout")] : ["#articles", t("back")];
+    var eyebrow = a.cat ? esc(L(a.cat)) + when(a.date) : (a.by ? esc(a.by) + when(a.date) : (a.date ? '<time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" : ""));
     var others = C.articles.filter(function (x) { return x.id !== id; }).slice(0, 3);
-    return '<article class="wrap post"><a class="back" href="#articles">' + esc(t("back")) + "</a>" +
-      '<p class="eyebrow">' + esc(L(a.cat)) + ' · <time datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time></p>" +
-      "<h1>" + esc(L(a.title)) + "</h1>" + badge(a.sample) +
-      '<p class="lede">' + esc(L(a.excerpt)) + '</p><div class="prose">' + L(C.articleBody).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>" +
-      '<p class="signature">— ' + esc(C.author.name) + "</p></article>" +
+    var body = a.file
+      ? '<div class="prose" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div>"
+      : '<div class="prose">' + L(C.articleBody).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+    var tl = a.lang || "uz";
+    var st = (C.stories || []).filter(function (x) { return x.url === "#article-" + id; })[0];
+    var altUrl = st && st.alt && st.alt[lang];
+    return '<article class="wrap post"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" +
+      (eyebrow ? '<p class="eyebrow">' + eyebrow + "</p>" : "") +
+      "<h1" + (a.lang && a.lang !== "uz" ? ' lang="' + a.lang + '"' : "") + ">" + esc(L(a.title)) + "</h1>" + badge(a.sample) +
+      (a.sub ? '<p class="sub">' + esc(a.sub) + "</p>" : "") +
+      (!a.auto && a.excerpt ? '<p class="lede">' + esc(L(a.excerpt)) + "</p>" : "") +
+      (a.file && tl !== lang ? '<p class="muted small">' + esc(t("textIn_" + tl)) + "</p>" : "") +
+      (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + " →</a>" : "") +
+      body +
+      (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
+      (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + " →</a>" : "") +
+      (a.file ? "" : '<p class="signature">— ' + esc(C.author.name) + "</p>") + "</article>" +
       '<div class="wrap">' + divider() + '</div><section class="wrap"><div class="sec-head"><h2>' + esc(t("fromJournal")) + '</h2></div><ul class="journal">' + others.map(articleItem).join("") + "</ul></section>" +
       newsletter();
+  }
+
+  /* ---------- full texts (texts/<id>.js, loaded on demand) ---------- */
+  var TEXTS = {};
+  function fillText(id) {
+    var el = document.getElementById("text-body");
+    if (!el || el.getAttribute("data-file") !== id) return;
+    el.innerHTML = TEXTS[id] ? TEXTS[id].html : '<p class="muted">' + esc(t("loadFail")) + "</p>";
+    el.removeAttribute("aria-busy");
+  }
+  window.SITE_TEXT = function (id, data) { TEXTS[id] = data; fillText(id); };
+  function loadText(id) {
+    if (TEXTS[id]) { fillText(id); return; }
+    var sc = document.createElement("script");
+    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=6";
+    sc.onerror = function () { fillText(id); };
+    document.head.appendChild(sc);
   }
 
   function viewEvents() {
@@ -318,7 +358,11 @@
     else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, media: viewMedia, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
     document.getElementById("app").innerHTML = '<div class="page">' + (route === "home" ? '<div class="home-top">' + header(route) + heroBand() + "</div>" : header(route)) + '<main id="main">' + view + "</main></div>" + footer();
+    var tb = document.getElementById("text-body");
+    if (tb) loadText(tb.getAttribute("data-file"));
     var base = route.indexOf("article-") === 0 ? "articles" : route;
+    var at = route.indexOf("article-") === 0 ? findText(route.slice(8)) : null;
+    if (at && at.file) { document.title = L(at.title) + " · " + C.author.name; lastRoute !== route && window.scrollTo(0, 0); lastRoute = route; return; }
     document.title = (base === "home" ? "" : t("nav_" + base) + " · ") + C.author.name;
     if (lastRoute !== null && lastRoute !== route) window.scrollTo(0, 0);
     lastRoute = route;
