@@ -326,3 +326,22 @@ p { margin: 0; }
   .hb-text { max-width: none; padding-top: 1.6rem; }
   .hb-bar { margin-block: 0; }
 }
+
+/* ---------- v4: "follow" bar — condensed caps label + tan icons on cream (like a classic author-site share strip) ---------- */
+.share { display: inline-flex; align-items: center; gap: .55rem; background: #efe8d6; padding: .45rem .9rem; flex-wrap: nowrap; }
+.share-label { font-family: var(--f-display); text-transform: uppercase; color: var(--brown); font-size: 1.15rem; letter-spacing: .02em; line-height: 1; margin-right: .3rem; }
+.share a { display: inline-flex; color: #8f7a4c; line-height: 0; padding: .15rem; border-radius: 3px; }
+.share a:hover, .share a:focus-visible { color: var(--brown); }
+.share svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+.topbar .share { background: none; padding: 0; }
+.topbar .share-label { font-size: .95rem; }
+.topbar .share svg { width: 1.1rem; height: 1.1rem; }
+.share-big { padding: .7rem 1.2rem; align-self: flex-start; }
+.share-big .share-label { font-size: 1.7rem; }
+.share-big svg { width: 1.9rem; height: 1.9rem; }
+.share-foot { background: rgba(239,232,214,.08); }
+.share-foot .share-label { color: #efe8d8; }
+.share-foot a { color: #c9b98f; }
+.share-foot a:hover { color: #efe8d8; }
+.social-list .si { display: inline-flex; vertical-align: -.2em; margin-right: .55rem; color: #8f7a4c; }
+.social-list .si svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }

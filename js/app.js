@@ -80,27 +80,40 @@
       return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</button>";
     }).join("");
     var parts = C.author.name.split(" "), last = parts.pop();
-    var soc = C.author.socials.filter(function (s) { return s.href; }).map(function (s) {
-      return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>";
-    }).join("");
     return '<div class="topbar"><p class="notice">' + esc(t("notice")) + "</p>" +
-      '<div class="topbar-side"><div class="share">' + soc + "</div>" +
+      '<div class="topbar-side">' + shareBar("share") +
       '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div></div></div>" +
       '<header class="masthead"><div class="mh-main">' +
       '<a class="logo" href="#home" aria-label="' + esc(C.author.name) + '"><span class="logo-a">' + esc(parts.join(" ")) + '</span><span class="logo-bar" aria-hidden="true"></span><span class="logo-b">' + esc(last) + "</span></a>" +
       '<p class="roles">' + esc(t("roles")) + "</p>" +
       '<nav class="nav" aria-label="Menu">' + nav + "</nav></div></header>";
   }
+  var ICONS = {
+    Instagram: '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
+    YouTube: '<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>',
+    Facebook: '<path d="M14 8V6.2c0-.8.2-1.3 1.4-1.3H17V1.6C16.6 1.5 15.5 1.4 14.3 1.4 11.6 1.4 10 3 10 6v2H7.3v3.6H10V22.6h4V11.6h2.8l.4-3.6H14z"/>',
+    Telegram: '<path d="M21.9 3.4 18.6 19c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L5.9 12.6.9 11c-1.1-.3-1.1-1.1.2-1.6L20.5 2c.9-.3 1.7.2 1.4 1.4z"/>'
+  };
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + (ICONS[name] || "") + "</svg>";
+  }
+  /* "FOLLOW" bar: condensed caps label + tan icons on a cream strip */
+  function shareBar(cls) {
+    var links = C.author.socials.filter(function (s) { return s.href; }).map(function (s) {
+      return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.name + (s.handle ? " " + s.handle : "")) + '" aria-label="' + esc(s.name) + '">' + icon(s.name) + "</a>";
+    }).join("");
+    return '<div class="' + cls + '"><span class="share-label">' + esc(t("follow")) + "</span>" + links + "</div>";
+  }
   function socialsList(cls) {
     return '<ul class="' + cls + '">' + C.author.socials.map(function (s) {
-      if (s.href) return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.name) + (s.handle ? ' <span class="muted">' + esc(s.handle) + "</span>" : "") + "</a></li>";
-      return '<li><span class="muted">' + esc(s.name) + " · " + esc(t("soon")) + "</span></li>";
+      if (s.href) return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + '<span class="si">' + icon(s.name) + "</span>" + esc(s.name) + (s.handle ? ' <span class="muted">' + esc(s.handle) + "</span>" : "") + "</a></li>";
+      return '<li><span class="muted"><span class="si">' + icon(s.name) + "</span>" + esc(s.name) + " · " + esc(t("soon")) + "</span></li>";
     }).join("") + "</ul>";
   }
   function footer() {
     return '<footer class="footer"><div class="wrap foot-grid">' +
       '<div><div class="foot-name">' + esc(C.author.name) + '</div><p class="muted small">© ' + new Date().getFullYear() + " " + esc(C.author.name) + ". " + esc(t("rights")) + "</p></div>" +
-      socialsList("foot-social") + "</div></footer>";
+      shareBar("share share-foot") + "</div></footer>";
   }
   function newsletter() {
     return '<section class="band"><div class="wrap band-inner">' + star(40, "star band-star") +
@@ -242,7 +255,7 @@
       '<section class="wrap contact-grid"><div class="contact-info">' +
       '<h2 class="h-small">' + esc(t("emailLabel")) + '</h2><div class="email-row"><span class="email" id="email-text">' + esc(C.author.email) + "</span>" + badge(true) +
       '<button type="button" class="btn ghost sm" id="copy-email">' + esc(t("copy")) + "</button></div>" +
-      '<h2 class="h-small">' + esc(t("socialTitle")) + "</h2>" + socialsList("social-list") + "</div>" +
+      '<h2 class="h-small">' + esc(t("socialTitle")) + "</h2>" + shareBar("share share-big") + socialsList("social-list") + "</div>" +
       '<form class="contact-form" id="contact-form" novalidate>' +
       '<label for="c-name">' + esc(t("fName")) + '</label><input id="c-name" type="text" required>' +
       '<label for="c-email">' + esc(t("fEmail")) + '</label><input id="c-email" type="email" required>' +
