@@ -10,13 +10,19 @@
   function t(k) { return (C.ui[lang] && C.ui[lang][k]) || C.ui.uz[k] || k; }
   function L(o) { if (o && typeof o === "object" && !Array.isArray(o)) return o[lang] != null ? o[lang] : o.uz; return o; }
   function fmtDate(iso) {
-    var p = iso.split("-").map(Number), y = p[0], m = C.months[lang][p[1] - 1], d = p[2];
+    var p = String(iso).split("-").map(Number), y = p[0], m = p[1] ? C.months[lang][p[1] - 1] : "", d = p[2];
+    if (!m) return String(y);
+    if (!d) return lang === "uz" ? y + "-yil " + m : (lang === "ru" ? (C.monthsNom ? C.monthsNom[p[1] - 1] : m) + " " + y : m + " " + y);
     if (lang === "uz") return y + "-yil " + d + "-" + m;
     if (lang === "en") return m + " " + d + ", " + y;
     if (lang === "ru") return d + " " + m + " " + y + " г.";
     return d + " " + m + " " + y;
   }
-  function dayMon(iso) { var p = iso.split("-").map(Number); return { d: p[2], m: C.months[lang][p[1] - 1], y: p[0] }; }
+  function dayMon(iso) { var p = String(iso).split("-").map(Number); return { d: p[2] || "", m: p[1] ? C.months[lang][p[1] - 1] : "", y: p[0] }; }
+  function today() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
+  function upcomingEvents() { var td = today(); return C.events.filter(function (e) { return e.date >= td; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
+  function pastEvents() { var td = today(); return C.events.filter(function (e) { return e.date < td; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }); }
+  function aHref(a) { return a.url ? esc(a.url) + '" target="_blank" rel="noopener' : "#article-" + a.id; }
   function badge(show) { return show ? '<span class="badge">' + esc(t("sample")) + "</span>" : ""; }
 
   /* ---------- ornament: 8-pointed star (girih) ---------- */
@@ -70,7 +76,7 @@
   }
 
   /* ---------- header / footer ---------- */
-  var NAV = ["home", "about", "books", "articles", "events", "contact"];
+  var NAV = ["home", "about", "books", "articles", "media", "events", "contact"];
   function header(route) {
     var base = route.indexOf("article-") === 0 ? "articles" : route;
     var nav = NAV.map(function (r) {
@@ -125,12 +131,12 @@
   /* ---------- views ---------- */
   function articleItem(a) {
     return '<li class="j-item"><time class="j-date" datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time>" +
-      '<div><a class="j-title" href="#article-' + a.id + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
+      '<div><a class="j-title" href="' + aHref(a) + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
       '<p class="j-ex">' + esc(L(a.excerpt)) + "</p></div></li>";
   }
   function eventItem(e) {
     var dm = dayMon(e.date);
-    return '<li class="ev"><div class="ev-date"><span class="ev-d">' + dm.d + '</span><span class="ev-m">' + esc(dm.m) + " " + dm.y + "</span></div>" +
+    return '<li class="ev"><div class="ev-date"><span class="ev-d">' + (dm.d || dm.y) + '</span><span class="ev-m">' + esc(dm.m) + (dm.d ? " " + dm.y : "") + "</span></div>" +
       '<div><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div></div></li>";
   }
 
@@ -149,7 +155,7 @@
   function viewHome() {
     var fb = C.books.filter(function (b) { return b.featured; })[0] || C.books[0];
     var lb = t("latestBook").split(" "), lbA = lb.shift(), lbB = lb.join(" ");
-    var a0 = C.articles[0];
+    var a0 = C.articles[0], up = upcomingEvents();
     var bandPhoto = C.author.photo ? '<img src="' + esc(C.author.photo) + '" alt="' + esc(C.author.name) + '">' : photo();
     return '<section class="tan"><div class="tan-grid">' +
       '<div class="tan-main"><h2 class="cond">' + esc(t("latestBook")) + "</h2>" +
@@ -160,13 +166,14 @@
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
       '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
       '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + '</h2><time datetime="' + a0.date + '">' + esc(fmtDate(a0.date)) + "</time></div>" +
-      '<h3 class="jc-title"><a href="#article-' + a0.id + '">' + esc(L(a0.title)) + "</a>" + badge(a0.sample) + "</h3>" +
-      "<p>" + esc(L(a0.excerpt)) + " " + esc(L(C.articleBody)[0]) + ' <a class="more" href="#article-' + a0.id + '">[' + esc(t("readMore")) + "]</a></p>" +
-      '<ul class="jc-list">' + C.articles.slice(1, 4).map(function (a) { return '<li><a href="#article-' + a.id + '">' + esc(L(a.title)) + '</a><span>' + esc(fmtDate(a.date)) + "</span></li>"; }).join("") + "</ul>" +
+      '<h3 class="jc-title"><a href="' + aHref(a0) + '">' + esc(L(a0.title)) + "</a>" + badge(a0.sample) + "</h3>" +
+      "<p>" + esc(L(a0.excerpt)) + ' <a class="more" href="' + aHref(a0) + '">[' + esc(t("readMore")) + "]</a></p>" +
+      '<ul class="jc-list">' + C.articles.slice(1, 5).map(function (a) { return '<li><a href="' + aHref(a) + '">' + esc(L(a.title)) + '</a><span>' + esc(fmtDate(a.date)) + "</span></li>"; }).join("") + "</ul>" +
       '<a class="link-arrow" href="#articles">' + esc(t("allArticles")) + " →</a></aside></div></section>" +
       '<section class="wrap two-col">' +
-      '<div class="col-main"><div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2><a href="#events">' + esc(t("allEvents")) + " →</a></div>" +
-      '<ul class="events">' + C.events.map(eventItem).join("") + "</ul></div>" +
+      '<div class="col-main"><div class="sec-head"><h2>' + esc(t(up.length ? "upcoming" : "pastEvents")) + '</h2><a href="#events">' + esc(t("allEvents")) + " →</a></div>" +
+      '<ul class="events">' + (up.length ? up : pastEvents()).slice(0, 3).map(eventItem).join("") + "</ul>" +
+      '<div class="sec-head mt"><h2>' + esc(t("videos")) + '</h2><a href="#media">' + esc(t("nav_media")) + " →</a></div>" + videoGrid(C.videos.slice(0, 2)) + "</div>" +
       '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" +
       newsletter();
   }
@@ -174,6 +181,20 @@
   function newsList(items) {
     return '<ul class="news">' + items.map(function (n) {
       return '<li><time class="j-date" datetime="' + n.date + '">' + esc(fmtDate(n.date)) + "</time><p>" + esc(L(n.text)) + "</p></li>";
+    }).join("") + "</ul>";
+  }
+  function videoGrid(items) {
+    return '<div class="videos">' + items.map(function (v) {
+      return '<figure class="video"><button type="button" class="v-thumb" data-yt="' + esc(v.yt) + '" aria-label="' + esc(t("watch") + ": " + v.title) + '">' +
+        '<img loading="lazy" src="https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg" alt=""><span class="v-play" aria-hidden="true"></span></button>' +
+        '<figcaption><p class="eyebrow">' + esc(v.ch) + ' · <time datetime="' + v.date + '">' + esc(fmtDate(v.date)) + "</time></p>" +
+        '<h3><a href="https://www.youtube.com/watch?v=' + esc(v.yt) + '" target="_blank" rel="noopener">' + esc(v.title) + "</a></h3>" +
+        (v.note ? '<p class="muted">' + esc(L(v.note)) + "</p>" : "") + "</figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function linkList(items) {
+    return '<ul class="works links">' + items.map(function (x) {
+      return '<li><h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -190,16 +211,19 @@
       '<aside class="about-side"><figure class="portrait small-portrait">' + photo() + (C.author.photo ? "" : "<figcaption>" + esc(t("photoCaption")) + "</figcaption>") + "</figure>" +
       '<div class="facts"><h2 class="h-small">' + esc(t("factsTitle")) + "</h2><dl>" + facts + "</dl></div></aside></section>" +
       '<section class="wrap"><div class="sec-head"><h2>' + esc(t("timelineTitle")) + '</h2></div><ol class="timeline">' + tl + "</ol></section>" +
+      '<div class="wrap">' + divider() + "</div>" +
+      '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("aboutHim")) + "</h2></div>" + linkList(a.aboutHim || []) + "</div>" +
+      '<div><div class="sec-head"><h2>' + esc(t("sources")) + "</h2></div>" + linkList(a.sources || []) + "</div></section>" +
       newsletter();
   }
 
   function viewBooks() {
     var list = C.books.map(function (b) {
       return '<article class="book" id="book-' + b.id + '"><div class="book-cover">' + cover(b) + (b.image ? "" : '<span class="cover-note">' + esc(t("coverNote")) + "</span>") + "</div>" +
-        '<div class="book-body"><p class="eyebrow">' + esc(b.year) + " · " + esc(L(b.genre)) + "</p>" +
+        '<div class="book-body"><p class="eyebrow">' + esc((b.year ? b.year + " · " : "") + L(b.genre)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
         "<p>" + esc(L(b.desc)) + badge(b.sample) + "</p>" +
-        '<button type="button" class="btn ghost" data-later>' + esc(t("buy")) + "</button></div></article>";
+        (b.link ? '<a class="btn ghost" href="' + esc(b.link) + '" target="_blank" rel="noopener">' + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
     }).join("");
     function works(arr) {
       return '<ul class="works">' + arr.map(function (w) {
@@ -211,6 +235,9 @@
       '<div class="wrap">' + divider() + "</div>" +
       '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("translations")) + "</h2></div>" + works(C.translations) + "</div>" +
       '<div><div class="sec-head"><h2>' + esc(t("screenplays")) + "</h2></div>" + works(C.screenplays) + "</div></section>" +
+      '<div class="wrap">' + divider() + "</div>" +
+      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("stories")) + '</h2></div><p class="muted">' + esc(t("storiesIntro")) + '</p><ul class="stories">' +
+      (C.stories || []).map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + "</span></li>"; }).join("") + "</ul></section>" +
       newsletter();
   }
 
@@ -223,9 +250,9 @@
       cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>"; }).join("");
     var cards = C.articles.filter(function (a) { return !activeCat || L(a.cat) === activeCat; }).map(function (a) {
       return '<article class="card"><p class="eyebrow">' + esc(L(a.cat)) + ' · <time datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time></p>" +
-        '<h2><a href="#article-' + a.id + '">' + esc(L(a.title)) + "</a></h2>" +
+        '<h2><a href="' + aHref(a) + '">' + esc(L(a.title)) + "</a></h2>" +
         "<p>" + esc(L(a.excerpt)) + "</p>" +
-        '<div class="card-foot"><a class="link-arrow" href="#article-' + a.id + '">' + esc(t("read")) + " →</a>" + badge(a.sample) + "</div></article>";
+        '<div class="card-foot"><a class="link-arrow" href="' + aHref(a) + '">' + esc(t(a.url ? "readSource" : "read")) + " →</a>" + (a.src ? '<span class="muted small">' + esc(a.src) + "</span>" : "") + badge(a.sample) + "</div></article>";
     }).join("");
     return pageHead(t("articlesTitle"), t("articlesIntro")) +
       '<section class="wrap"><div class="chips" role="group">' + chips + '</div><div class="cards">' + cards + "</div></section>" + newsletter();
@@ -233,7 +260,7 @@
 
   function viewArticle(id) {
     var a = C.articles.filter(function (x) { return x.id === id; })[0];
-    if (!a) return viewArticles();
+    if (!a || a.url || !C.articleBody) return viewArticles();
     var others = C.articles.filter(function (x) { return x.id !== id; }).slice(0, 3);
     return '<article class="wrap post"><a class="back" href="#articles">' + esc(t("back")) + "</a>" +
       '<p class="eyebrow">' + esc(L(a.cat)) + ' · <time datetime="' + a.date + '">' + esc(fmtDate(a.date)) + "</time></p>" +
@@ -246,8 +273,22 @@
 
   function viewEvents() {
     return pageHead(t("eventsTitle")) +
-      '<section class="wrap two-col"><div class="col-main"><div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2></div><ul class="events big">' + C.events.map(eventItem).join("") + "</ul></div>" +
+      '<section class="wrap two-col"><div class="col-main">' +
+      (upcomingEvents().length ? '<div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2></div><ul class="events big">' + upcomingEvents().map(eventItem).join("") + "</ul>" : "") +
+      (pastEvents().length ? '<div class="sec-head' + (upcomingEvents().length ? " mt" : "") + '"><h2>' + esc(t("pastEvents")) + '</h2></div><ul class="events big">' + pastEvents().map(eventItem).join("") + "</ul>" : "") + "</div>" +
       '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" + newsletter();
+  }
+
+  function viewMedia() {
+    var au = (C.audios || []).map(function (x) {
+      return '<li><p class="eyebrow">' + esc(x.ch) + ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p>" +
+        '<h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a></h3>" +
+        (x.note ? '<p class="muted">' + esc(L(x.note)) + "</p>" : "") +
+        '<audio controls preload="none" src="' + esc(x.mp3) + '"></audio></li>';
+    }).join("");
+    return pageHead(t("mediaTitle"), t("mediaIntro")) +
+      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("videos")) + "</h2></div>" + videoGrid(C.videos || []) + "</section>" +
+      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("audio")) + '</h2></div><ul class="works audios">' + au + "</ul></section>" + newsletter();
   }
 
   function viewContact() {
@@ -274,7 +315,7 @@
     var route = currentRoute();
     var view;
     if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
-    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, events: viewEvents, contact: viewContact })[route]();
+    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, media: viewMedia, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
     document.getElementById("app").innerHTML = '<div class="page">' + (route === "home" ? '<div class="home-top">' + header(route) + heroBand() + "</div>" : header(route)) + '<main id="main">' + view + "</main></div>" + footer();
     var base = route.indexOf("article-") === 0 ? "articles" : route;
@@ -289,6 +330,8 @@
     var c = e.target.closest("[data-cat]");
     if (c) { activeCat = c.getAttribute("data-cat") || null; render(); return; }
     if (e.target.closest("[data-later]")) { toast(t("linkLater")); return; }
+    var v = e.target.closest("[data-yt]");
+    if (v) { var id = v.getAttribute("data-yt"); var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1"; f.title = v.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; v.replaceWith(f); return; }
     if (e.target.closest("#copy-email")) {
       var txt = C.author.email;
       try {
