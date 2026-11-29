@@ -415,3 +415,7 @@ p { margin: 0; }
 .ev-tg iframe { max-width: 100%; }
 .email { color: var(--ink); text-decoration: none; } .email:hover { color: var(--lapis); }
 .topbar { justify-content: flex-end; }
+.feature-cover img, .book-cover img { object-fit: cover; }
+/* home: keep the menu clear of the portrait cut-out (it wraps to two rows instead) */
+@media (min-width: 901px) { .home-top .nav { max-width: 40rem; } }
+@media (min-width: 901px) and (max-width: 1180px) { .home-top .nav { max-width: calc(100% - 46%); } }

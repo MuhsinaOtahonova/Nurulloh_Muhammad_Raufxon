@@ -246,12 +246,12 @@ window.SITE = {
      image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir. */
   books: [
     {
-      id: "bu-kunlar", year: "2016", featured: true, image: "", color: "#1c3a63",
+      id: "bu-kunlar", year: "2016", featured: true, image: "images/covers/bu-kunlar.jpg", color: "#1c3a63",
       title: "Bu kunlar",
       sub: { uz: "", tr: "Bu Günler", en: "These Days", ru: "Эти дни" },
       genre: { uz: "Roman", tr: "Roman", en: "Novel", ru: "Роман" },
       desc: {
-        uz: "Bir inson, bir xalq va bir mamlakat qismati haqida hujjatli siyosiy-ijtimoiy roman. 2016-yilda Istanbulda çop etilgan.",
+        uz: "Bir inson, bir xalq va bir mamlakat qismati haqida hujjatli siyosiy-ijtimoiy roman. 2016-yili Istanbulda çop etilgan.",
         tr: "Bir insanın, bir halkın ve bir ülkenin kaderi üzerine belgesel nitelikte siyasi-toplumsal bir roman. 2016'da İstanbul'da yayımlandı.",
         en: "A documentary political and social novel about the fate of one person, one people and one country. Published in Istanbul in 2016.",
         ru: "Документальный социально-политический роман о судьбе одного человека, одного народа и одной страны. Издан в Стамбуле в 2016 году."
