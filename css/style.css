@@ -388,3 +388,10 @@ p { margin: 0; }
 
 /* small phones: the name wraps to two lines, so the divider bar would dangle */
 @media (max-width: 600px) { .logo-bar { display: none; } .logo { gap: 0 .35em; } }
+
+/* Article titles everywhere use the same serif style as the featured "Maqolalar" title */
+.jc-list li { flex-direction: column; gap: .15rem; padding-block: .8rem; }
+.jc-list a { font-family: var(--f-serif); font-weight: 600; font-size: 1.6rem; line-height: 1.2; }
+.card h2, .j-title { font-family: var(--f-serif); font-weight: 600; line-height: 1.2; }
+.card h2 { font-size: 1.6rem; }
+.j-title { font-size: 1.6rem; }

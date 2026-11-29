@@ -169,7 +169,7 @@
       "<p>" + esc(L(fb.desc)) + "</p>" +
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
       '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
-      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + '</h2><time datetime="' + esc(a0.date) + '">' + esc(fmtDate(a0.date)) + "</time></div>" +
+      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + "</h2></div>" +
       '<h3 class="jc-title"><a href="' + aHref(a0) + '">' + esc(L(a0.title)) + "</a>" + badge(a0.sample) + "</h3>" +
       "<p>" + esc(L(a0.excerpt)) + ' <a class="more" href="' + aHref(a0) + '">[' + esc(t("readMore")) + "]</a></p>" +
       '<ul class="jc-list">' + C.articles.slice(1, 5).map(function (a) { return '<li><a href="' + aHref(a) + '">' + esc(L(a.title)) + '</a><span>' + esc(fmtDate(a.date)) + "</span></li>"; }).join("") + "</ul>" +
