@@ -65,7 +65,7 @@ window.SITE = {
       fDone: "Rahmat! (Sinov rejimi: xabarlar sayt ishga tushganda yuboriladi.)",
       linkLater: "Bu havola keyinroq qoʻshiladi.",
       rights: "Barcha huquqlar himoyalangan.",
-      nav_media: "Media", mediaTitle: "Video va audio", mediaIntro: "Muallif bilan suhbatlar, koʻrsatuvlar va „Bu kunlar“ asari asosidagi video turkum.", videos: "Videolar", audio: "Audio yozuvlar", watch: "Koʻrish", listen: "Tinglash", stories: "Hikoyalar", storiesIntro: "Muallifning hikoya va qissalari. Matnlarni shu yerda oʻqish mumkin, ayrimlarining turkcha (TR) va ruscha (RU) tarjimalari ham bor.", backBooks: "← Kitoblar", backAbout: "← Muallif haqida", loading: "Matn yuklanmoqda…", loadFail: "Matnni yuklab boʻlmadi. Sahifani yangilang.", textIn_uz: "Bu matn oʻzbek tilida.", textIn_tr: "Bu matn turk tilida.", textIn_ru: "Bu matn rus tilida.", readAlt: "Tarjimasini oʻqish", aboutHim: "Muallif haqida yozishdi", sources: "Boshqa manbalar", pastEvents: "Oʻtgan tadbirlar", readSource: "Manbada oʻqish", download: "Yuklab olish", srcLabel: "Manba"
+      nav_videos: "Videolar", nav_audios: "Audiolar", nav_social: "Ijtimoiy tarmoqlar", videosTitle: "Videolar", videosIntro: "Muallif bilan suhbatlar, koʻrsatuvlar va „Bu kunlar“ asari asosidagi video turkum.", audiosTitle: "Audiolar", audiosIntro: "Radio suhbatlari va audio yozuvlar.", socialIntro: "Muallifni ijtimoiy tarmoqlarda kuzatib boring.", videos: "Videolar", audio: "Audio yozuvlar", watch: "Koʻrish", listen: "Tinglash", stories: "Hikoyalar", storiesIntro: "Muallifning hikoya va qissalari. Matnlarni shu yerda oʻqish mumkin, ayrimlarining turkcha (TR) va ruscha (RU) tarjimalari ham bor.", backBooks: "← Kitoblar", backAbout: "← Muallif haqida", loading: "Matn yuklanmoqda…", loadFail: "Matnni yuklab boʻlmadi. Sahifani yangilang.", textIn_uz: "Bu matn oʻzbek tilida.", textIn_tr: "Bu matn turk tilida.", textIn_ru: "Bu matn rus tilida.", readAlt: "Tarjimasini oʻqish", aboutHim: "Muallif haqida yozishdi", sources: "Boshqa manbalar", pastEvents: "Oʻtgan tadbirlar", readSource: "Manbada oʻqish", download: "Yuklab olish", srcLabel: "Manba"
     },
     tr: {
       langName: "Türkçe", langShort: "TR", langLabel: "Dil",
@@ -98,7 +98,7 @@ window.SITE = {
       fDone: "Teşekkürler! (Deneme modu: mesajlar site yayına girince iletilecek.)",
       linkLater: "Bu bağlantı daha sonra eklenecek.",
       rights: "Tüm hakları saklıdır.",
-      nav_media: "Medya", mediaTitle: "Video ve ses", mediaIntro: "Yazarla yapılan söyleşiler, programlar ve «Bu kunlar» kitabına dayanan video dizisi.", videos: "Videolar", audio: "Ses kayıtları", watch: "İzle", listen: "Dinle", stories: "Öyküler", storiesIntro: "Yazarın öyküleri ve uzun öyküleri. Metinler bu sitede okunabilir (Özbekçe); bazılarının Türkçe (TR) ve Rusça (RU) çevirileri de var.", backBooks: "← Kitaplar", backAbout: "← Hakkında", loading: "Metin yükleniyor…", loadFail: "Metin yüklenemedi. Sayfayı yenileyin.", textIn_uz: "Bu metin Özbekçedir.", textIn_tr: "Bu metin Türkçedir.", textIn_ru: "Bu metin Rusçadır.", readAlt: "Türkçe çevirisini okuyun", aboutHim: "Yazar hakkında yazılanlar", sources: "Diğer kaynaklar", pastEvents: "Geçmiş etkinlikler", readSource: "Kaynağında oku", download: "İndir", srcLabel: "Kaynak"
+      nav_videos: "Videolar", nav_audios: "Ses kayıtları", nav_social: "Sosyal medya", videosTitle: "Videolar", videosIntro: "Yazarla yapılan söyleşiler, programlar ve «Bu kunlar» kitabına dayanan video dizisi.", audiosTitle: "Ses kayıtları", audiosIntro: "Radyo söyleşileri ve ses kayıtları.", socialIntro: "Yazarı sosyal medyada takip edin.", videos: "Videolar", audio: "Ses kayıtları", watch: "İzle", listen: "Dinle", stories: "Öyküler", storiesIntro: "Yazarın öyküleri ve uzun öyküleri. Metinler bu sitede okunabilir (Özbekçe); bazılarının Türkçe (TR) ve Rusça (RU) çevirileri de var.", backBooks: "← Kitaplar", backAbout: "← Hakkında", loading: "Metin yükleniyor…", loadFail: "Metin yüklenemedi. Sayfayı yenileyin.", textIn_uz: "Bu metin Özbekçedir.", textIn_tr: "Bu metin Türkçedir.", textIn_ru: "Bu metin Rusçadır.", readAlt: "Türkçe çevirisini okuyun", aboutHim: "Yazar hakkında yazılanlar", sources: "Diğer kaynaklar", pastEvents: "Geçmiş etkinlikler", readSource: "Kaynağında oku", download: "İndir", srcLabel: "Kaynak"
     },
     en: {
       langName: "English", langShort: "EN", langLabel: "Language",
@@ -126,12 +126,12 @@ window.SITE = {
       contactTitle: "Contact",
       contactIntro: "For press, events, translation and other enquiries, write to the address below or use the form.",
       emailLabel: "Email", copy: "Copy", copied: "Copied",
-      follow: "Follow", socialTitle: "Elsewhere", soon: "coming soon",
+      follow: "Follow", socialTitle: "Social media", soon: "coming soon",
       fName: "Your name", fEmail: "Email", fMsg: "Message", fSend: "Send",
       fDone: "Thank you! (Preview mode: messages will be delivered once the site goes live.)",
       linkLater: "This link will be added later.",
       rights: "All rights reserved.",
-      nav_media: "Media", mediaTitle: "Video and audio", mediaIntro: "Interviews, broadcasts and a video series based on the book Bu kunlar.", videos: "Videos", audio: "Audio", watch: "Watch", listen: "Listen", stories: "Short stories", storiesIntro: "The author's stories and novellas. The texts can be read here (in Uzbek); some also have Turkish (TR) and Russian (RU) translations.", backBooks: "← Books", backAbout: "← About", loading: "Loading the text…", loadFail: "The text could not be loaded. Please refresh the page.", textIn_uz: "This text is in Uzbek.", textIn_tr: "This text is in Turkish.", textIn_ru: "This text is in Russian.", readAlt: "Read the translation", aboutHim: "Written about the author", sources: "Other sources", pastEvents: "Past events", readSource: "Read at source", download: "Download", srcLabel: "Source"
+      nav_videos: "Videos", nav_audios: "Audio", nav_social: "Social media", videosTitle: "Videos", videosIntro: "Interviews, broadcasts and a video series based on the book Bu kunlar.", audiosTitle: "Audio", audiosIntro: "Radio interviews and audio recordings.", socialIntro: "Follow the author on social media.", videos: "Videos", audio: "Audio", watch: "Watch", listen: "Listen", stories: "Short stories", storiesIntro: "The author's stories and novellas. The texts can be read here (in Uzbek); some also have Turkish (TR) and Russian (RU) translations.", backBooks: "← Books", backAbout: "← About", loading: "Loading the text…", loadFail: "The text could not be loaded. Please refresh the page.", textIn_uz: "This text is in Uzbek.", textIn_tr: "This text is in Turkish.", textIn_ru: "This text is in Russian.", readAlt: "Read the translation", aboutHim: "Written about the author", sources: "Other sources", pastEvents: "Past events", readSource: "Read at source", download: "Download", srcLabel: "Source"
     },
     ru: {
       langName: "Русский", langShort: "RU", langLabel: "Язык",
@@ -164,7 +164,7 @@ window.SITE = {
       fDone: "Спасибо! (Пробный режим: сообщения будут доставляться после запуска сайта.)",
       linkLater: "Ссылка будет добавлена позже.",
       rights: "Все права защищены.",
-      nav_media: "Медиа", mediaTitle: "Видео и аудио", mediaIntro: "Беседы с автором, передачи и видеоцикл по книге «Bu kunlar».", videos: "Видео", audio: "Аудио", watch: "Смотреть", listen: "Слушать", stories: "Рассказы", storiesIntro: "Рассказы и повести автора. Тексты можно прочитать здесь (на узбекском); у некоторых есть переводы на турецкий (TR) и русский (RU).", backBooks: "← Книги", backAbout: "← Об авторе", loading: "Текст загружается…", loadFail: "Не удалось загрузить текст. Обновите страницу.", textIn_uz: "Этот текст на узбекском языке.", textIn_tr: "Этот текст на турецком языке.", textIn_ru: "Этот текст на русском языке.", readAlt: "Читать перевод на русский", aboutHim: "Об авторе писали", sources: "Другие источники", pastEvents: "Прошедшие события", readSource: "Читать в источнике", download: "Скачать", srcLabel: "Источник"
+      nav_videos: "Видео", nav_audios: "Аудио", nav_social: "Соцсети", videosTitle: "Видео", videosIntro: "Беседы с автором, передачи и видеоцикл по книге «Bu kunlar».", audiosTitle: "Аудио", audiosIntro: "Радиобеседы и аудиозаписи.", socialIntro: "Следите за автором в соцсетях.", videos: "Видео", audio: "Аудио", watch: "Смотреть", listen: "Слушать", stories: "Рассказы", storiesIntro: "Рассказы и повести автора. Тексты можно прочитать здесь (на узбекском); у некоторых есть переводы на турецкий (TR) и русский (RU).", backBooks: "← Книги", backAbout: "← Об авторе", loading: "Текст загружается…", loadFail: "Не удалось загрузить текст. Обновите страницу.", textIn_uz: "Этот текст на узбекском языке.", textIn_tr: "Этот текст на турецком языке.", textIn_ru: "Этот текст на русском языке.", readAlt: "Читать перевод на русский", aboutHim: "Об авторе писали", sources: "Другие источники", pastEvents: "Прошедшие события", readSource: "Читать в источнике", download: "Скачать", srcLabel: "Источник"
     }
   },
 
@@ -219,7 +219,7 @@ window.SITE = {
       { y: "1999–2010", uz: "„Hidoyat“ jurnali bosh muharriri.", tr: "«Hidoyat» dergisinin genel yayın yönetmeni.", en: "Editor-in-chief of Hidoyat magazine.", ru: "Главный редактор журнала «Hidoyat»." },
       { y: "2010–2013", uz: "„Movarounnahr“ nashriyoti bosh direktori va „Hidoyat“ bosh muharriri.", tr: "«Movarounnahr» yayınevinin genel müdürü ve «Hidoyat»ın genel yayın yönetmeni.", en: "Director general of Movarounnahr and editor-in-chief of Hidoyat.", ru: "Генеральный директор «Movarounnahr» и главный редактор «Hidoyat»." },
       { y: "2014", uz: "„Etakdagi kulba“ toʻplami nashr etildi.", tr: "«Etakdagi kulba» derlemesi yayımlandı.", en: "The collection Etakdagi kulba was published.", ru: "Вышел сборник «Etakdagi kulba»." },
-      { y: "2015", uz: "„Bu kunlar“ asari Istanbulda nashr etildi.", tr: "«Bu kunlar» adlı eseri İstanbul'da yayımlandı.", en: "Bu kunlar was published in Istanbul.", ru: "В Стамбуле издано произведение «Bu kunlar»." },
+      { y: "2016", uz: "„Bu kunlar“ asari Istanbulda nashr etildi.", tr: "«Bu kunlar» adlı eseri İstanbul'da yayımlandı.", en: "Bu kunlar was published in Istanbul.", ru: "В Стамбуле издано произведение «Bu kunlar»." },
       { y: "2016", uz: "nurullohuz.com sayti ochildi; „Kuytudaki Kulübe“ Turkiyada nashr etildi. Turkiyadagi kitob koʻrgazmasida asarlarining turkcha tarjimalari taqdim etildi; „Ozodlik“ radiosining „Qurultoy“ dasturida „Bu kunlar“ haqida soʻzladi.", tr: "nurullohuz.com sitesi açıldı; «Kuytudaki Kulübe» Türkiye'de yayımlandı. Türkiye'deki bir kitap fuarında eserlerinin Türkçe çevirileri tanıtıldı; Ozodlik radyosunun «Qurultoy» programında «Bu kunlar»ı anlattı.", en: "The website nurullohuz.com was launched and Kuytudaki Kulübe was published in Turkey. Turkish translations of his works were presented at a book fair in Turkey; he spoke about Bu kunlar on Radio Ozodlik's Qurultoy programme.", ru: "Открылся сайт nurullohuz.com, в Турции вышла книга «Kuytudaki Kulübe». На книжной ярмарке в Турции представлены турецкие переводы его произведений; рассказал о «Bu kunlar» в программе «Qurultoy» радио «Озодлик»." },
       { y: "2018–2019", uz: "„Registon TV“ga til va Turkiya–Oʻzbekiston aloqalari haqida intervyular berdi.", tr: "Registon TV'ye dil ve Türkiye–Özbekistan ilişkileri üzerine röportajlar verdi.", en: "Gave interviews to Registon TV on language and on Turkey–Uzbekistan ties.", ru: "Дал интервью Registon TV о языке и турецко-узбекских связях." },
       { y: "2019", uz: "„Qiyomat“ („Jarchi“) hikoyasi Mahmud Qoshgʻariy nomidagi xalqaro tanlovning Oʻzbekiston bosqichida 1-oʻrinni oldi.", tr: "«Qiyomat» («Jarchi») öyküsü Kaşgarlı Mahmud Uluslararası Yarışması'nın Özbekistan aşamasında birinci oldu.", en: "His story Qiyomat (Jarchi) won first place in the Uzbekistan round of the Mahmud Kashgari International Competition.", ru: "Рассказ «Qiyomat» («Jarchi») занял 1-е место в узбекистанском этапе международного конкурса имени Махмуда Кашгари." },
@@ -246,15 +246,15 @@ window.SITE = {
      image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir. */
   books: [
     {
-      id: "bu-kunlar", year: "2015", featured: true, image: "", color: "#1c3a63",
+      id: "bu-kunlar", year: "2016", featured: true, image: "", color: "#1c3a63",
       title: "Bu kunlar",
       sub: { uz: "", tr: "Bu Günler", en: "These Days", ru: "Эти дни" },
       genre: { uz: "Nasriy asar", tr: "Düzyazı", en: "Prose", ru: "Проза" },
       desc: {
-        uz: "Muallifning 2015-yilda Istanbulda nashr etilgan asari. Unda jamiyat, din va yoshlar taqdiri haqida soʻz boradi. 2016-yilda muallifning veb-sahifasida ham eʼlon qilingan.",
-        tr: "Yazarın 2015'te İstanbul'da yayımlanan eseri. Toplum, din ve gençlerin yazgısı üzerine yazılmıştır. 2016'da yazarın internet sitesinde de yayımlandı.",
-        en: "Published in Istanbul in 2015, the book is about society, religion and the fate of young people. In 2016 it was also published on the author's website.",
-        ru: "Произведение, изданное в Стамбуле в 2015 году, — об обществе, религии и судьбах молодёжи. В 2016 году оно также было опубликовано на сайте автора."
+        uz: "Muallifning 2016-yilda Istanbulda nashr etilgan asari. Unda jamiyat, din va yoshlar taqdiri haqida soʻz boradi. Asar oʻsha yili muallifning veb-sahifasida ham eʼlon qilingan.",
+        tr: "Yazarın 2016'da İstanbul'da yayımlanan eseri. Toplum, din ve gençlerin yazgısı üzerine yazılmıştır. Aynı yıl yazarın internet sitesinde de yayımlandı.",
+        en: "Published in Istanbul in 2016, the book is about society, religion and the fate of young people. The same year it was also published on the author's website.",
+        ru: "Произведение, изданное в Стамбуле в 2016 году, — об обществе, религии и судьбах молодёжи. В том же году оно было опубликовано и на сайте автора."
       },
       link: "https://disk.yandex.com.tr/d/Jymot9Vc3NJatJ", linkLabel: "download"
     },
