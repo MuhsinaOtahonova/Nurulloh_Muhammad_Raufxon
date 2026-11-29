@@ -55,6 +55,11 @@
       '<text x="100" y="252" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">NURULLOH MUHAMMAD</text>' +
       '<text x="100" y="266" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">RAUFXON</text></svg>';
   }
+  /* text with "\n" breaks becomes several paragraphs; extra HTML goes after the last one */
+  function paras(txt, tail) {
+    var ps = String(txt || "").split("\n");
+    return ps.map(function (x, i) { return "<p>" + esc(x) + (i === ps.length - 1 ? (tail || "") : "") + "</p>"; }).join("");
+  }
   function cover(b) {
     if (b.image) return '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
     return coverSVG(b.title, b.color || "#1c3a63");
@@ -197,7 +202,7 @@
       '<div class="feature"><div class="feature-cover">' + cover(fb) + "</div>" +
       '<div class="feature-body"><p class="eyebrow">' + esc(fb.year) + " · " + esc(L(fb.genre)) + "</p>" +
       '<h3 class="feature-title">' + esc(fb.title) + "</h3>" + (L(fb.sub) ? '<p class="sub">' + esc(L(fb.sub)) + "</p>" : "") +
-      "<p>" + esc(L(fb.desc)) + "</p>" +
+      paras(L(fb.desc)) +
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
       '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
       '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + "</h2></div>" +
@@ -257,7 +262,7 @@
       return '<article class="book" id="book-' + b.id + '"><div class="book-cover">' + cover(b) + (b.image ? "" : '<span class="cover-note">' + esc(t("coverNote")) + "</span>") + "</div>" +
         '<div class="book-body"><p class="eyebrow">' + esc((b.year ? b.year + " · " : "") + L(b.genre)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
-        "<p>" + esc(L(b.desc)) + badge(b.sample) + "</p>" +
+        paras(L(b.desc), badge(b.sample)) +
         (b.link ? '<a class="btn ghost" ' + lnk(b.link) + ">" + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
     }).join("");
     function works(arr) {
