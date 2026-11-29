@@ -414,3 +414,4 @@ p { margin: 0; }
 .ev-tg { margin-top: .8rem; max-width: 34rem; }
 .ev-tg iframe { max-width: 100%; }
 .email { color: var(--ink); text-decoration: none; } .email:hover { color: var(--lapis); }
+.topbar { justify-content: flex-end; }
