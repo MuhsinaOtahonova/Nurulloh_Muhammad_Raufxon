@@ -246,7 +246,7 @@ window.SITE = {
      image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir. */
   books: [
     {
-      id: "bu-kunlar", year: "2016", featured: true, image: "images/covers/bu-kunlar.jpg", color: "#1c3a63",
+      id: "bu-kunlar", year: "2016", label: "2011–2013", featured: true, image: "images/covers/bu-kunlar.jpg", color: "#1c3a63",
       title: "Bu kunlar",
       sub: { uz: "", tr: "Bu Günler", en: "These Days", ru: "Эти дни" },
       genre: { uz: "Roman", tr: "Roman", en: "Novel", ru: "Роман" },

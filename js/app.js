@@ -60,6 +60,8 @@
     var ps = String(txt || "").split("\n");
     return ps.map(function (x, i) { return "<p>" + esc(x) + (i === ps.length - 1 ? (tail || "") : "") + "</p>"; }).join("");
   }
+  /* small label above a book title: "label" if set, otherwise "year · genre" */
+  function bookLabel(b) { return b.label ? L(b.label) : (b.year ? b.year + " · " : "") + L(b.genre); }
   function cover(b) {
     if (b.image) return '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
     return coverSVG(b.title, b.color || "#1c3a63");
@@ -200,7 +202,7 @@
     return '<section class="tan"><div class="tan-grid">' +
       '<div class="tan-main"><h2 class="cond">' + esc(t("latestBook")) + "</h2>" +
       '<div class="feature"><div class="feature-cover">' + cover(fb) + "</div>" +
-      '<div class="feature-body"><p class="eyebrow">' + esc(fb.year) + " · " + esc(L(fb.genre)) + "</p>" +
+      '<div class="feature-body"><p class="eyebrow">' + esc(bookLabel(fb)) + "</p>" +
       '<h3 class="feature-title">' + esc(fb.title) + "</h3>" + (L(fb.sub) ? '<p class="sub">' + esc(L(fb.sub)) + "</p>" : "") +
       paras(L(fb.desc)) +
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
@@ -260,7 +262,7 @@
   function viewBooks() {
     var list = C.books.map(function (b) {
       return '<article class="book" id="book-' + b.id + '"><div class="book-cover">' + cover(b) + (b.image ? "" : '<span class="cover-note">' + esc(t("coverNote")) + "</span>") + "</div>" +
-        '<div class="book-body"><p class="eyebrow">' + esc((b.year ? b.year + " · " : "") + L(b.genre)) + "</p>" +
+        '<div class="book-body"><p class="eyebrow">' + esc(bookLabel(b)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
         paras(L(b.desc), badge(b.sample)) +
         (b.link ? '<a class="btn ghost" ' + lnk(b.link) + ">" + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
