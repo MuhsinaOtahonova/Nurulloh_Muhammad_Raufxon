@@ -338,7 +338,7 @@
   function loadText(id) {
     if (TEXTS[id]) { fillText(id); return; }
     var sc = document.createElement("script");
-    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=7";
+    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=8";
     sc.onerror = function () { fillText(id); };
     document.head.appendChild(sc);
   }
