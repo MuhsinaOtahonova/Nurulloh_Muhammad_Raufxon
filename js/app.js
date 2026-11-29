@@ -90,7 +90,7 @@
       return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</button>";
     }).join("");
     var parts = C.author.name.split(" "), last = parts.pop();
-    return '<div class="topbar"><p class="notice">' + esc(t("notice")) + "</p>" +
+    return '<div class="topbar">' +
       '<div class="topbar-side">' + shareBar("share") +
       '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div></div></div>" +
       '<header class="masthead"><div class="mh-main">' +
