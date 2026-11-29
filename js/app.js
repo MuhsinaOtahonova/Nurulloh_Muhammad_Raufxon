@@ -80,7 +80,7 @@
   }
 
   /* ---------- header / footer ---------- */
-  var NAV = ["home", "about", "books", "articles", "media", "events", "contact"];
+  var NAV = ["home", "about", "books", "articles", "videos", "audios", "social", "events", "contact"];
   function header(route) {
     var base = route.indexOf("article-") === 0 ? "articles" : route;
     var nav = NAV.map(function (r) {
@@ -177,7 +177,7 @@
       '<section class="wrap two-col">' +
       '<div class="col-main"><div class="sec-head"><h2>' + esc(t(up.length ? "upcoming" : "pastEvents")) + '</h2><a href="#events">' + esc(t("allEvents")) + " →</a></div>" +
       '<ul class="events">' + (up.length ? up : pastEvents()).slice(0, 3).map(eventItem).join("") + "</ul>" +
-      '<div class="sec-head mt"><h2>' + esc(t("videos")) + '</h2><a href="#media">' + esc(t("nav_media")) + " →</a></div>" + videoGrid(C.videos.slice(0, 2)) + "</div>" +
+      '<div class="sec-head mt"><h2>' + esc(t("videos")) + '</h2><a href="#videos">' + esc(t("nav_videos")) + " →</a></div>" + videoGrid(C.videos.slice(0, 2)) + "</div>" +
       '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" +
       newsletter();
   }
@@ -306,7 +306,7 @@
   function loadText(id) {
     if (TEXTS[id]) { fillText(id); return; }
     var sc = document.createElement("script");
-    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=6";
+    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=7";
     sc.onerror = function () { fillText(id); };
     document.head.appendChild(sc);
   }
@@ -319,16 +319,23 @@
       '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" + newsletter();
   }
 
-  function viewMedia() {
+  function viewVideos() {
+    return pageHead(t("videosTitle"), t("videosIntro")) +
+      '<section class="wrap media-sec media-last">' + videoGrid(C.videos || []) + "</section>" + newsletter();
+  }
+  function viewAudios() {
     var au = (C.audios || []).map(function (x) {
       return '<li><p class="eyebrow">' + esc(x.ch) + ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p>" +
         '<h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a></h3>" +
         (x.note ? '<p class="muted">' + esc(L(x.note)) + "</p>" : "") +
         '<audio controls preload="none" src="' + esc(x.mp3) + '"></audio></li>';
     }).join("");
-    return pageHead(t("mediaTitle"), t("mediaIntro")) +
-      '<section class="wrap media-sec"><div class="sec-head"><h2>' + esc(t("videos")) + "</h2></div>" + videoGrid(C.videos || []) + "</section>" +
-      '<section class="wrap media-sec"><div class="sec-head"><h2>' + esc(t("audio")) + '</h2></div><ul class="works audios">' + au + "</ul></section>" + newsletter();
+    return pageHead(t("audiosTitle"), t("audiosIntro")) +
+      '<section class="wrap media-sec media-last"><ul class="works audios">' + au + "</ul></section>" + newsletter();
+  }
+  function viewSocial() {
+    return pageHead(t("socialTitle"), t("socialIntro")) +
+      '<section class="wrap media-sec media-last social-page">' + shareBar("share share-big") + socialsList("social-list") + "</section>" + newsletter();
   }
 
   function viewContact() {
@@ -347,6 +354,7 @@
   /* ---------- router ---------- */
   function currentRoute() {
     var h = (location.hash || "").replace(/^#/, "");
+    if (h === "media") h = "videos"; // old links
     if (NAV.indexOf(h) > -1 || /^article-[\w-]+$/.test(h)) return h;
     return "home";
   }
@@ -355,7 +363,7 @@
     var route = currentRoute();
     var view;
     if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
-    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, media: viewMedia, events: viewEvents, contact: viewContact })[route]();
+    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, videos: viewVideos, audios: viewAudios, social: viewSocial, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
     document.getElementById("app").innerHTML = '<div class="page">' + (route === "home" ? '<div class="home-top">' + header(route) + heroBand() + "</div>" : header(route)) + '<main id="main">' + view + "</main></div>" + footer();
     var tb = document.getElementById("text-body");
