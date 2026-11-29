@@ -355,14 +355,20 @@
       '<section class="wrap media-sec media-last">' + videoGrid(C.videos || []) + "</section>" + newsletter();
   }
   function viewAudios() {
-    var au = (C.audios || []).map(function (x) {
+    function item(x) {
       return '<li><p class="eyebrow">' + esc(x.ch) + ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p>" +
         '<h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a></h3>" +
         (x.note ? '<p class="muted">' + esc(L(x.note)) + "</p>" : "") +
-        '<audio controls preload="none" src="' + esc(x.mp3) + '"></audio></li>';
+        (x.mp3 ? '<audio controls preload="none" src="' + esc(x.mp3) + '"></audio>' :
+          '<p><a class="btn ghost sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(t("listenOn")) + (x.via ? " · " + esc(x.via) : "") + " →</a></p>") + "</li>";
+    }
+    var groups = ["talk", "about", "book", "tr"].map(function (g) {
+      var list = (C.audios || []).filter(function (x) { return (x.g || "talk") === g; });
+      if (!list.length) return "";
+      return '<div class="sec-head mt"><h2>' + esc(t("au_" + g)) + '</h2></div><ul class="works audios">' + list.map(item).join("") + "</ul>";
     }).join("");
     return pageHead(t("audiosTitle"), t("audiosIntro")) +
-      '<section class="wrap media-sec media-last"><ul class="works audios">' + au + "</ul></section>" + newsletter();
+      '<section class="wrap media-sec media-last">' + groups + "</section>" + newsletter();
   }
   function viewSocial() {
     return pageHead(t("socialTitle"), t("socialIntro")) +
