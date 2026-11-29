@@ -39,7 +39,7 @@ window.SITE = {
       nav_home: "Boş sahifa", nav_about: "Muallif haqida", nav_books: "Kitoblar", nav_articles: "Maqolalar", nav_events: "Tadbirlar", nav_contact: "Aloqa",
       notice: "Saytning sinov versiyasi. Ayrim matn va rasmlar vaqtinçalik, ular „Namuna“ belgisi bilan körsatilgan.",
       sample: "Namuna",
-      roles: "Yozuvçi · Jurnalist · Muharrir · Senarçi · Tarjimon",
+      roles: "Yozuvçi · Jurnalist · Muharrir · Senariyçi · Tarjimon",
       heroIntro: "Özbek yozuvçisi. „Dunyo keng“, „Şu yerlik kişi“, „Etakdagi kulba“, „Bu kunlar“ va „Beş kun“ kitoblari muallifi, „Saodat asri qissalari“ tarjimoni. 1955-yilda Farğona viloyatida tuğilgan. „Yoşlik“ va „Şarq yulduzi“ jurnallarida işlagan, „Hidoyat“ jurnalining boş muharriri bölgan.",
       photoCaption: "Muallif surati (namuna)",
       latestBook: "Sönggi kitob", readMore: "Batafsil", allBooks: "Barça kitoblar",
@@ -51,8 +51,8 @@ window.SITE = {
       nlPlaceholder: "Elektron poçtangiz", nlButton: "Obuna böliş",
       nlDone: "Rahmat! (Sinov rejimi: obuna xizmati sayt işga tuşganda ulanadi.)",
       aboutTitle: "Muallif haqida", factsTitle: "Qisqaça", timelineTitle: "Hayot yöli",
-      booksTitle: "Kitoblar", booksIntro: "Muallifning naşr etilgan kitoblari, tarjimalari va ssenariylari.",
-      ownBooks: "Kitoblar", translations: "Tarjimalar", screenplays: "Ssenariylar",
+      booksTitle: "Kitoblar", booksIntro: "Muallifning naşr etilgan kitoblari, tarjimalari va senariylari.",
+      ownBooks: "Kitoblar", translations: "Tarjimalar", screenplays: "Senariylar",
       buy: "Sotib oliş", coverNote: "Muqova — namuna",
       articlesTitle: "Maqolalar", articlesIntro: "Muallifning fikrlari, esselari va kundalik qaydlari.",
       all: "Hammasi", read: "Öqiş", back: "← Barça maqolalar",
@@ -172,9 +172,9 @@ window.SITE = {
   about: {
     bio: {
       uz: [
-        "Nurulloh Muhammad Raufxon (asl ismi Nurullo Otaxonov) — özbek yozuvçisi, jurnalist, muharrir, senarçi va tarjimon. 1955-yil 14-fevralda Farğona viloyati Özbekiston tumanidagi Oyimça Qaqir qişloğida tuğilgan. Maşhur kitobdorlar avlodidan bölgan Muhammad Raufxon (Otaxon) Valiyev xonadonida voyaga yetgan. 1972-yilda maktabni aʼlo baholarga bitirib, Toşkent politexnika institutida öqigan va samolyotsozlik zavodida işlagan. Adabiyotga mehri uni filologiyaga yetaklagan: Nijnekamskda qurilişda işlab, ikki yil harbiy xizmatni ötab, 1976-yilda Toşkent davlat universitetining filologiya bölimiga kirgan va 1981-yilda uni qizil diplom bilan tamomlagan. Ozod Şarafiddinov, Umarali Normatov, Begali Qosimov kabi ustozlardan taʼlim olgan.",
+        "Nurulloh Muhammad Raufxon (asl ismi Nurullo Otaxonov) — özbek yozuvçisi, jurnalist, muharrir, senariyçi va tarjimon. 1955-yil 14-fevralda Farğona viloyati Özbekiston tumanidagi Oyimça Qaqir qişloğida tuğilgan. Maşhur kitobdorlar avlodidan bölgan Muhammad Raufxon (Otaxon) Valiyev xonadonida voyaga yetgan. 1972-yilda maktabni aʼlo baholarga bitirib, Toşkent politexnika institutida öqigan va samolyotsozlik zavodida işlagan. Adabiyotga mehri uni filologiyaga yetaklagan: Nijnekamskda qurilişda işlab, ikki yil harbiy xizmatni ötab, 1976-yilda Toşkent davlat universitetining filologiya bölimiga kirgan va 1981-yilda uni qizil diplom bilan tamomlagan. Ozod Şarafiddinov, Umarali Normatov, Begali Qosimov kabi ustozlardan taʼlim olgan.",
         "Mehnat faoliyatini 1981-yilda Surxondaryoning Lenin yöli (hozirgi Qiziriq) tumanidagi çekka qişloq maktabida öqituvçi sifatida boşlagan. Ilk hikoyasi „Yutuq“ Şukur Xolmirzayevning eʼtiboriga tuşgan va 1982-yilda „Yoşlik“ jurnalida Ötkir Hoşimovning oq yöli bilan çop etilgan. 1982–1989-yillarda „Yoşlik“ jurnalida xatlar bölimi xodimi, nasr bölimi muharriri va adabiy tanqid bölimi mudiri, söng „Özbekiston adabiyoti va sanʼati“ gazetasida muxbir (1989), „Muştum“ jurnalida masʼul kotib (1989–1991), „Movarounnahr“ naşriyotida boş muharrir (1991–1993), „Şarq yulduzi“ jurnalida bölim mudiri (1993–1999), „Hidoyat“ jurnalida boş muharrir (1999–2010) bölib işlagan. 2010–2013-yillarda „Movarounnahr“ naşriyoti boş direktori bölgan va „Hidoyat“ni ham boşqargan. Uning rahbarligida „Hidoyat“ning adadi bir yarim mingdan öttiz sakkiz mingdan oşgan. „Şarq yulduzi“ tahririyatida Ötkir Hoşimov bilan birga işlagan, şoir Ikrom Otamurod bilan olti yil bir xonada ötirgan.",
-        "Uning „Dunyo keng“, „Şu yerlik kişi“, „Etakdagi kulba“ kitoblari va „Bu kunlar“ romani naşr etilgan. Sevgi haqidagi „Oq bino oqşomlari“ hikoyasi 1989-yilda „Şarq yulduzi“da çop etilib, „Yilning eng yaxşi hikoyasi“ deb topilgan va „Surxon“ mukofotiga sazovor bölgan; muallif ssenariysi asosida rejissyor Hotam Fayziyev şu nomdagi qisqametrajli badiiy film suratga olgan. Turk, gurji, xitoy va rus adabiyotidan tarjimalar qilgan; Ahmad Lutfiy Qozonçining „Saodat asri qissalari“ asari tarjimasi kitob holida 8 marta qayta naşr etilgan.",
+        "Uning „Dunyo keng“, „Şu yerlik kişi“, „Etakdagi kulba“ kitoblari va „Bu kunlar“ romani naşr etilgan. Sevgi haqidagi „Oq bino oqşomlari“ hikoyasi 1989-yilda „Şarq yulduzi“da çop etilib, „Yilning eng yaxşi hikoyasi“ deb topilgan va „Surxon“ mukofotiga sazovor bölgan; muallif senariysi asosida rejissyor Hotam Fayziyev şu nomdagi qisqametrajli badiiy film suratga olgan. Turk, gurji, xitoy va rus adabiyotidan tarjimalar qilgan; Ahmad Lutfiy Qozonçining „Saodat asri qissalari“ asari tarjimasi kitob holida 8 marta qayta naşr etilgan.",
         "Muallif adabiyotni inson özini va Yaratganni taniş yöli deb biladi. Uning fikriça, asarni samimiyat yaşovçan qiladi: muallifning yuragi bilan asarning yuragi bir xil urişi kerak. Til masalasini millatning özagi deb hisoblaydi. Ustozi sifatida Erkin Aʼzamni tilga oladi. „Etakdagi kulba“ kitobi Şirzad Atamurad tarjimasida „Kuytudaki Kulübe“ nomi bilan turk tilida ham çiqqan. Bugun u Telegram kanali va YouTube sahifasida til, adabiyot va jamiyat haqidagi fikrlarini öquvçilar bilan baham köradi va kitobxonlar bilan uçraşuvlar ötkazadi."
       ],
       tr: [
@@ -197,7 +197,7 @@ window.SITE = {
       ]
     },
     facts: {
-      uz: [["Asl ismi", "Nurullo Otaxonov"], ["Tavalludi", "14-fevral, 1955-yil, Farğona viloyati"], ["Taʼlimi", "Toşkent davlat universiteti, özbek filologiyasi (1976–1981, qizil diplom)"], ["Ilk hikoyasi", "„Yutuq“, 1982, „Yoşlik“ jurnali"], ["Mukofoti", "„Surxon“ mukofoti (1989)"], ["Ijod tili", "Özbek tili"], ["Faoliyati", "Yozuvçi, jurnalist, muharrir, senarçi, tarjimon"]],
+      uz: [["Asl ismi", "Nurullo Otaxonov"], ["Tavalludi", "14-fevral, 1955-yil, Farğona viloyati"], ["Taʼlimi", "Toşkent davlat universiteti, özbek filologiyasi (1976–1981, qizil diplom)"], ["Ilk hikoyasi", "„Yutuq“, 1982, „Yoşlik“ jurnali"], ["Mukofoti", "„Surxon“ mukofoti (1989)"], ["Ijod tili", "Özbek tili"], ["Faoliyati", "Yozuvçi, jurnalist, muharrir, senariyçi, tarjimon"]],
       tr: [["Asıl adı", "Nurullo Otaxonov"], ["Doğum", "14 Şubat 1955, Fergana vilayeti"], ["Eğitim", "Taşkent Devlet Üniversitesi, Özbek Filolojisi (1976–1981, birincilikle)"], ["İlk öyküsü", "«Yutuq», 1982, «Yoshlik» dergisi"], ["Ödül", "«Surxon» ödülü (1989)"], ["Eser dili", "Özbekçe"], ["Meslek", "Yazar, gazeteci, editör, senarist, çevirmen"]],
       en: [["Born as", "Nurullo Otaxonov"], ["Born", "14 February 1955, Fergana region"], ["Education", "Tashkent State University, Uzbek Philology (1976–1981, with honours)"], ["First story", "Yutuq, 1982, Yoshlik magazine"], ["Award", "Surxon prize (1989)"], ["Writes in", "Uzbek"], ["Work", "Writer, journalist, editor, screenwriter, translator"]],
       ru: [["Настоящее имя", "Нурулло Отахонов"], ["Родился", "14 февраля 1955 г., Ферганская область"], ["Образование", "Ташкентский государственный университет, узбекская филология (1976–1981, красный диплом)"], ["Первый рассказ", "«Yutuq», 1982, журнал «Yoshlik»"], ["Премия", "Премия «Surxon» (1989)"], ["Язык творчества", "Узбекский"], ["Деятельность", "Писатель, журналист, редактор, сценарист, переводчик"]]
@@ -341,7 +341,7 @@ window.SITE = {
   screenplays: [
     {
       title: "Oq bino oqşomlari",
-      by: { uz: "Badiiy film ssenariysi, muallifning öz hikoyasi asosida", tr: "Yazarın kendi öyküsünden uyarlanan sinema filmi senaryosu", en: "Feature film screenplay, based on the author's own story", ru: "Сценарий художественного фильма по собственному рассказу автора" },
+      by: { uz: "Badiiy film senariysi, muallifning öz hikoyasi asosida", tr: "Yazarın kendi öyküsünden uyarlanan sinema filmi senaryosu", en: "Feature film screenplay, based on the author's own story", ru: "Сценарий художественного фильма по собственному рассказу автора" },
       note: { uz: "Hikoya „Yilning eng yaxşi hikoyasi“ deb topilgan va 2019-yilda Veli Savaş Yelok tarjimasida turk tilida çop etilgan.", tr: "Öykü «Yılın en iyi öyküsü» seçildi ve 2019'da Veli Savaş Yelok çevirisiyle Türkçe yayımlandı.", en: "The story was named story of the year and appeared in Turkish in 2019, translated by Veli Savaş Yelok.", ru: "Рассказ признан лучшим рассказом года и в 2019 году вышел на турецком в переводе Вели Саваша Йелока." }
     },
     {
