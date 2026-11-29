@@ -30,13 +30,8 @@
   function badge(show) { return show ? '<span class="badge">' + esc(t("sample")) + "</span>" : ""; }
 
   /* ---------- ornament: 8-pointed star (girih) ---------- */
-  function star(size, cls) {
-    return '<svg class="' + (cls || "star") + '" width="' + size + '" height="' + size + '" viewBox="-12 -12 24 24" aria-hidden="true">' +
-      '<rect x="-7" y="-7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
-      '<rect x="-7" y="-7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(45)"/>' +
-      '<circle r="2.2" fill="currentColor"/></svg>';
-  }
-  function divider() { return '<div class="divider" aria-hidden="true"><span></span>' + star(22) + "<span></span></div>"; }
+  function star() { return ""; } /* the eight-point ornament was removed at the user's request */
+  function divider() { return '<div class="divider" aria-hidden="true"><span></span></div>'; }
 
   /* ---------- placeholder art ---------- */
   function coverSVG(title, color) {
@@ -50,7 +45,6 @@
       '<rect width="200" height="300" fill="' + color + '"/>' +
       '<rect x="11" y="11" width="178" height="278" fill="none" stroke="' + g + '" stroke-opacity=".7"/>' +
       '<rect x="15" y="15" width="170" height="270" fill="none" stroke="' + g + '" stroke-opacity=".35"/>' +
-      '<g transform="translate(100 78)" fill="none" stroke="' + g + '" stroke-width="1.4"><rect x="-18" y="-18" width="36" height="36"/><rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/><circle r="6"/></g>' +
       '<text x="100" y="' + y0 + '" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="600" fill="#f5efe2">' + tsp + "</text>" +
       '<text x="100" y="252" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">NURULLOH MUHAMMAD</text>' +
       '<text x="100" y="266" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">RAUFXON</text></svg>';
