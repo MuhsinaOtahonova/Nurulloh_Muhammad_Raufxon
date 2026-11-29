@@ -30,13 +30,8 @@
   function badge(show) { return show ? '<span class="badge">' + esc(t("sample")) + "</span>" : ""; }
 
   /* ---------- ornament: 8-pointed star (girih) ---------- */
-  function star(size, cls) {
-    return '<svg class="' + (cls || "star") + '" width="' + size + '" height="' + size + '" viewBox="-12 -12 24 24" aria-hidden="true">' +
-      '<rect x="-7" y="-7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
-      '<rect x="-7" y="-7" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" transform="rotate(45)"/>' +
-      '<circle r="2.2" fill="currentColor"/></svg>';
-  }
-  function divider() { return '<div class="divider" aria-hidden="true"><span></span>' + star(22) + "<span></span></div>"; }
+  function star() { return ""; } /* the eight-point ornament was removed at the user's request */
+  function divider() { return '<div class="divider" aria-hidden="true"><span></span></div>'; }
 
   /* ---------- placeholder art ---------- */
   function coverSVG(title, color) {
@@ -50,11 +45,17 @@
       '<rect width="200" height="300" fill="' + color + '"/>' +
       '<rect x="11" y="11" width="178" height="278" fill="none" stroke="' + g + '" stroke-opacity=".7"/>' +
       '<rect x="15" y="15" width="170" height="270" fill="none" stroke="' + g + '" stroke-opacity=".35"/>' +
-      '<g transform="translate(100 78)" fill="none" stroke="' + g + '" stroke-width="1.4"><rect x="-18" y="-18" width="36" height="36"/><rect x="-18" y="-18" width="36" height="36" transform="rotate(45)"/><circle r="6"/></g>' +
       '<text x="100" y="' + y0 + '" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="600" fill="#f5efe2">' + tsp + "</text>" +
       '<text x="100" y="252" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">NURULLOH MUHAMMAD</text>' +
       '<text x="100" y="266" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-size="8.5" letter-spacing="1.8" fill="' + g + '">RAUFXON</text></svg>';
   }
+  /* text with "\n" breaks becomes several paragraphs; extra HTML goes after the last one */
+  function paras(txt, tail) {
+    var ps = String(txt || "").split("\n");
+    return ps.map(function (x, i) { return "<p>" + esc(x) + (i === ps.length - 1 ? (tail || "") : "") + "</p>"; }).join("");
+  }
+  /* small label above a book title: "label" if set, otherwise "year · genre" */
+  function bookLabel(b) { return b.label ? L(b.label) : (b.year ? b.year + " · " : "") + L(b.genre); }
   function cover(b) {
     if (b.image) return '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
     return coverSVG(b.title, b.color || "#1c3a63");
@@ -90,7 +91,7 @@
       return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (l === lang) + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</button>";
     }).join("");
     var parts = C.author.name.split(" "), last = parts.pop();
-    return '<div class="topbar"><p class="notice">' + esc(t("notice")) + "</p>" +
+    return '<div class="topbar">' +
       '<div class="topbar-side">' + shareBar("share") +
       '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div></div></div>" +
       '<header class="masthead"><div class="mh-main">' +
@@ -195,9 +196,9 @@
     return '<section class="tan"><div class="tan-grid">' +
       '<div class="tan-main"><h2 class="cond">' + esc(t("latestBook")) + "</h2>" +
       '<div class="feature"><div class="feature-cover">' + cover(fb) + "</div>" +
-      '<div class="feature-body"><p class="eyebrow">' + esc(fb.year) + " · " + esc(L(fb.genre)) + "</p>" +
+      '<div class="feature-body"><p class="eyebrow">' + esc(bookLabel(fb)) + "</p>" +
       '<h3 class="feature-title">' + esc(fb.title) + "</h3>" + (L(fb.sub) ? '<p class="sub">' + esc(L(fb.sub)) + "</p>" : "") +
-      "<p>" + esc(L(fb.desc)) + "</p>" +
+      paras(L(fb.desc)) +
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
       '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
       '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + "</h2></div>" +
@@ -255,9 +256,9 @@
   function viewBooks() {
     var list = C.books.map(function (b) {
       return '<article class="book" id="book-' + b.id + '"><div class="book-cover">' + cover(b) + (b.image ? "" : '<span class="cover-note">' + esc(t("coverNote")) + "</span>") + "</div>" +
-        '<div class="book-body"><p class="eyebrow">' + esc((b.year ? b.year + " · " : "") + L(b.genre)) + "</p>" +
+        '<div class="book-body"><p class="eyebrow">' + esc(bookLabel(b)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
-        "<p>" + esc(L(b.desc)) + badge(b.sample) + "</p>" +
+        paras(L(b.desc), badge(b.sample)) +
         (b.link ? '<a class="btn ghost" ' + lnk(b.link) + ">" + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
     }).join("");
     function works(arr) {
@@ -337,7 +338,7 @@
   function loadText(id) {
     if (TEXTS[id]) { fillText(id); return; }
     var sc = document.createElement("script");
-    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=7";
+    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=8";
     sc.onerror = function () { fillText(id); };
     document.head.appendChild(sc);
   }
