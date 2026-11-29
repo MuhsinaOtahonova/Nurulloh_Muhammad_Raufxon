@@ -141,7 +141,38 @@
   function eventItem(e) {
     var dm = dayMon(e.date);
     return '<li class="ev"><div class="ev-date"><span class="ev-d">' + (dm.d || dm.y) + '</span><span class="ev-m">' + esc(dm.m) + (dm.d ? " " + dm.y : "") + "</span></div>" +
-      '<div><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div></div></li>";
+      '<div class="ev-body"><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div>" +
+      (e.text ? '<p class="ev-text">' + esc(L(e.text)) + "</p>" : "") + evMedia(e) + "</div></li>";
+  }
+  /* event photos (lightbox), optional YouTube video and links */
+  function evMedia(e) {
+    var ph = e.photos || [], out = "";
+    if (ph.length) {
+      out += '<div class="ev-photos">' + ph.map(function (src, i) {
+        return '<button type="button" class="ev-ph" data-gal="' + esc(ph.join("|")) + '" data-i="' + i + '" aria-label="' + esc(t("photo") + " " + (i + 1) + "/" + ph.length) + '"><img loading="lazy" src="' + esc(src) + '" alt=""></button>';
+      }).join("") + "</div>";
+    }
+    if (e.tg) out += '<div class="ev-tg" data-tg="' + esc(e.tg) + '"></div>';
+    if (e.yt) out += '<div class="ev-video"><button type="button" class="v-thumb" data-yt="' + esc(e.yt) + '" aria-label="' + esc(t("watch") + ": " + L(e.title)) + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + esc(e.yt) + '/hqdefault.jpg" alt=""><span class="v-play" aria-hidden="true"></span></button></div>';
+    var links = (e.links || []).map(function (l) { return '<a class="link-arrow" ' + lnk(l.url) + ">" + esc(L(l.label)) + " →</a>"; }).join("");
+    if (links) out += '<div class="ev-links">' + links + "</div>";
+    return out;
+  }
+  function openGallery(list, i) {
+    var box = document.createElement("div");
+    box.className = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.innerHTML = '<button type="button" class="lb-close" aria-label="' + esc(t("close")) + '">×</button>' +
+      (list.length > 1 ? '<button type="button" class="lb-prev" aria-label="‹">‹</button><button type="button" class="lb-next" aria-label="›">›</button>' : "") +
+      '<img alt=""><p class="lb-count"></p>';
+    var img = box.querySelector("img"), cnt = box.querySelector(".lb-count");
+    function show(k) { i = (k + list.length) % list.length; img.src = list[i]; cnt.textContent = list.length > 1 ? (i + 1) + " / " + list.length : ""; }
+    function close() { document.removeEventListener("keydown", key); box.remove(); }
+    function key(ev) { if (ev.key === "Escape") close(); else if (ev.key === "ArrowRight") show(i + 1); else if (ev.key === "ArrowLeft") show(i - 1); }
+    box.addEventListener("click", function (ev) {
+      if (ev.target.closest(".lb-next")) show(i + 1); else if (ev.target.closest(".lb-prev")) show(i - 1); else if (ev.target === img) show(i + 1); else close();
+    });
+    document.addEventListener("keydown", key);
+    document.body.appendChild(box); show(i); box.querySelector(".lb-close").focus();
   }
 
   function heroBand() {
@@ -169,7 +200,7 @@
       "<p>" + esc(L(fb.desc)) + "</p>" +
       '<a class="more" href="#books">[' + esc(t("readMore")) + "]</a></div></div>" +
       '<h2 class="cond mt">' + esc(t("nav_about")) + '</h2><p class="intro">' + esc(t("heroIntro")) + ' <a class="more" href="#about">[' + esc(t("readMore")) + "]</a></p></div>" +
-      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + '</h2><time datetime="' + esc(a0.date) + '">' + esc(fmtDate(a0.date)) + "</time></div>" +
+      '<aside class="journal-card"><div class="jc-head"><h2 class="cond green">' + esc(t("nav_articles")) + "</h2></div>" +
       '<h3 class="jc-title"><a href="' + aHref(a0) + '">' + esc(L(a0.title)) + "</a>" + badge(a0.sample) + "</h3>" +
       "<p>" + esc(L(a0.excerpt)) + ' <a class="more" href="' + aHref(a0) + '">[' + esc(t("readMore")) + "]</a></p>" +
       '<ul class="jc-list">' + C.articles.slice(1, 5).map(function (a) { return '<li><a href="' + aHref(a) + '">' + esc(L(a.title)) + '</a><span>' + esc(fmtDate(a.date)) + "</span></li>"; }).join("") + "</ul>" +
@@ -341,7 +372,7 @@
   function viewContact() {
     return pageHead(t("contactTitle"), t("contactIntro")) +
       '<section class="wrap contact-grid"><div class="contact-info">' +
-      '<h2 class="h-small">' + esc(t("emailLabel")) + '</h2><div class="email-row"><span class="email" id="email-text">' + esc(C.author.email) + "</span>" + badge(true) +
+      '<h2 class="h-small">' + esc(t("emailLabel")) + '</h2><div class="email-row"><a class="email" id="email-text" href="mailto:' + esc(C.author.email) + '">' + esc(C.author.email) + "</a>" +
       '<button type="button" class="btn ghost sm" id="copy-email">' + esc(t("copy")) + "</button></div>" +
       '<h2 class="h-small">' + esc(t("socialTitle")) + "</h2>" + shareBar("share share-big") + socialsList("social-list") + "</div>" +
       '<form class="contact-form" id="contact-form" novalidate>' +
@@ -366,6 +397,12 @@
     else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, videos: viewVideos, audios: viewAudios, social: viewSocial, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
     document.getElementById("app").innerHTML = '<div class="page">' + (route === "home" ? '<div class="home-top">' + header(route) + heroBand() + "</div>" : header(route)) + '<main id="main">' + view + "</main></div>" + footer();
+    /* Telegram post embeds (photo albums) need a real <script> element */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tg]"), function (el) {
+      var sc = document.createElement("script"); sc.async = true; sc.src = "https://telegram.org/js/telegram-widget.js?22";
+      sc.setAttribute("data-telegram-post", el.getAttribute("data-tg")); sc.setAttribute("data-width", "100%"); sc.setAttribute("data-userpic", "false");
+      el.appendChild(sc);
+    });
     var tb = document.getElementById("text-body");
     if (tb) loadText(tb.getAttribute("data-file"));
     var base = route.indexOf("article-") === 0 ? "articles" : route;
@@ -382,6 +419,8 @@
     var c = e.target.closest("[data-cat]");
     if (c) { activeCat = c.getAttribute("data-cat") || null; render(); return; }
     if (e.target.closest("[data-later]")) { toast(t("linkLater")); return; }
+    var g = e.target.closest("[data-gal]");
+    if (g) { openGallery(g.getAttribute("data-gal").split("|"), +g.getAttribute("data-i")); return; }
     var v = e.target.closest("[data-yt]");
     if (v) { var id = v.getAttribute("data-yt"); var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1"; f.title = v.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; v.replaceWith(f); return; }
     if (e.target.closest("#copy-email")) {
@@ -398,7 +437,12 @@
   document.addEventListener("submit", function (e) {
     e.preventDefault();
     if (e.target.id === "nl-form") { toast(t("nlDone")); e.target.reset(); }
-    if (e.target.id === "contact-form") { toast(t("fDone")); e.target.reset(); }
+    if (e.target.id === "contact-form") {
+      var f = e.target, nm = f.querySelector("#c-name").value.trim(), em = f.querySelector("#c-email").value.trim(), msg = f.querySelector("#c-msg").value.trim();
+      if (!nm || !em || !msg) { f.reportValidity && f.reportValidity(); return; }
+      location.href = "mailto:" + C.author.email + "?subject=" + encodeURIComponent(C.author.name + " — " + nm) + "&body=" + encodeURIComponent(msg + "\n\n" + nm + " <" + em + ">");
+      toast(t("fDone"));
+    }
   });
   window.addEventListener("hashchange", render);
   render();
