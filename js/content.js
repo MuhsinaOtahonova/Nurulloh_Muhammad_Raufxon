@@ -65,7 +65,7 @@ window.SITE = {
       fDone: "Poçta dasturingiz oçildi. Xabarni u yerdan yuboring.",
       linkLater: "Bu havola keyinroq qöşiladi.",
       rights: "Barça huquqlar himoyalangan.",
-      nav_videos: "Videolar", nav_audios: "Audiolar", nav_social: "Ijtimoiy tarmoqlar", videosTitle: "Videolar", videosIntro: "Muallif bilan suhbatlar, körsatuvlar va „Bu kunlar“ asari asosidagi video turkum.", audiosTitle: "Audiolar", audiosIntro: "Radio suhbatlari va audio yozuvlar.", socialIntro: "Muallifni ijtimoiy tarmoqlarda kuzatib boring.", videos: "Videolar", audio: "Audio yozuvlar", watch: "Köriş", photo: "Surat", close: "Yopiş", listen: "Tinglaş", stories: "Hikoyalar", storiesIntro: "Muallifning hikoya va qissalari. Matnlarni şu yerda öqiş mumkin, ayrimlarining turkça (TR) va rusça (RU) tarjimalari ham bor.", backBooks: "← Kitoblar", backAbout: "← Muallif haqida", loading: "Matn yuklanmoqda…", loadFail: "Matnni yuklab bölmadi. Sahifani yangilang.", textIn_uz: "Bu matn özbek tilida.", textIn_tr: "Bu matn turk tilida.", textIn_ru: "Bu matn rus tilida.", readAlt: "Tarjimasini öqiş", aboutHim: "Muallif haqida yozişdi", sources: "Boşqa manbalar", pastEvents: "Tadbirlar", readSource: "Manbada öqiş", download: "Yuklab oliş", srcLabel: "Manba"
+      nav_videos: "Videolar", au_talk: "Muallif suhbatlari", au_about: "Muallif haqida", au_book: "Asarlari audio talqinda", au_tr: "Tarjimalari audio talqinda", listenOn: "Tinglaş", nav_audios: "Audiolar", nav_social: "Ijtimoiy tarmoqlar", videosTitle: "Videolar", videosIntro: "Muallif bilan suhbatlar, körsatuvlar va „Bu kunlar“ asari asosidagi video turkum.", audiosTitle: "Audiolar", audiosIntro: "Radio suhbatlari, audio kitoblar va muallif ovozidagi yozuvlar.", socialIntro: "Muallifni ijtimoiy tarmoqlarda kuzatib boring.", videos: "Videolar", audio: "Audio yozuvlar", watch: "Köriş", photo: "Surat", close: "Yopiş", listen: "Tinglaş", stories: "Hikoyalar", storiesIntro: "Muallifning hikoya va qissalari. Matnlarni şu yerda öqiş mumkin, ayrimlarining turkça (TR) va rusça (RU) tarjimalari ham bor.", backBooks: "← Kitoblar", backAbout: "← Muallif haqida", loading: "Matn yuklanmoqda…", loadFail: "Matnni yuklab bölmadi. Sahifani yangilang.", textIn_uz: "Bu matn özbek tilida.", textIn_tr: "Bu matn turk tilida.", textIn_ru: "Bu matn rus tilida.", readAlt: "Tarjimasini öqiş", aboutHim: "Muallif haqida yozişdi", sources: "Boşqa manbalar", pastEvents: "Tadbirlar", readSource: "Manbada öqiş", download: "Yuklab oliş", srcLabel: "Manba"
     },
     tr: {
       langName: "Türkçe", langShort: "TR", langLabel: "Dil",
@@ -98,7 +98,7 @@ window.SITE = {
       fDone: "E-posta uygulamanız açıldı. Mesajı oradan gönderin.",
       linkLater: "Bu bağlantı daha sonra eklenecek.",
       rights: "Tüm hakları saklıdır.",
-      nav_videos: "Videolar", nav_audios: "Ses kayıtları", nav_social: "Sosyal medya", videosTitle: "Videolar", videosIntro: "Yazarla yapılan söyleşiler, programlar ve «Bu kunlar» kitabına dayanan video dizisi.", audiosTitle: "Ses kayıtları", audiosIntro: "Radyo söyleşileri ve ses kayıtları.", socialIntro: "Yazarı sosyal medyada takip edin.", videos: "Videolar", audio: "Ses kayıtları", watch: "İzle", photo: "Fotoğraf", close: "Kapat", listen: "Dinle", stories: "Öyküler", storiesIntro: "Yazarın öyküleri ve uzun öyküleri. Metinler bu sitede okunabilir (Özbekçe); bazılarının Türkçe (TR) ve Rusça (RU) çevirileri de var.", backBooks: "← Kitaplar", backAbout: "← Hakkında", loading: "Metin yükleniyor…", loadFail: "Metin yüklenemedi. Sayfayı yenileyin.", textIn_uz: "Bu metin Özbekçedir.", textIn_tr: "Bu metin Türkçedir.", textIn_ru: "Bu metin Rusçadır.", readAlt: "Türkçe çevirisini okuyun", aboutHim: "Yazar hakkında yazılanlar", sources: "Diğer kaynaklar", pastEvents: "Etkinlikler", readSource: "Kaynağında oku", download: "İndir", srcLabel: "Kaynak"
+      nav_videos: "Videolar", au_talk: "Yazarla söyleşiler", au_about: "Yazar hakkında", au_book: "Eserleri sesli", au_tr: "Çevirileri sesli", listenOn: "Dinle", nav_audios: "Ses kayıtları", nav_social: "Sosyal medya", videosTitle: "Videolar", videosIntro: "Yazarla yapılan söyleşiler, programlar ve «Bu kunlar» kitabına dayanan video dizisi.", audiosTitle: "Ses kayıtları", audiosIntro: "Radyo söyleşileri, sesli kitaplar ve yazarın sesinden kayıtlar.", socialIntro: "Yazarı sosyal medyada takip edin.", videos: "Videolar", audio: "Ses kayıtları", watch: "İzle", photo: "Fotoğraf", close: "Kapat", listen: "Dinle", stories: "Öyküler", storiesIntro: "Yazarın öyküleri ve uzun öyküleri. Metinler bu sitede okunabilir (Özbekçe); bazılarının Türkçe (TR) ve Rusça (RU) çevirileri de var.", backBooks: "← Kitaplar", backAbout: "← Hakkında", loading: "Metin yükleniyor…", loadFail: "Metin yüklenemedi. Sayfayı yenileyin.", textIn_uz: "Bu metin Özbekçedir.", textIn_tr: "Bu metin Türkçedir.", textIn_ru: "Bu metin Rusçadır.", readAlt: "Türkçe çevirisini okuyun", aboutHim: "Yazar hakkında yazılanlar", sources: "Diğer kaynaklar", pastEvents: "Etkinlikler", readSource: "Kaynağında oku", download: "İndir", srcLabel: "Kaynak"
     },
     en: {
       langName: "English", langShort: "EN", langLabel: "Language",
@@ -131,7 +131,7 @@ window.SITE = {
       fDone: "Your email app has opened. Send the message from there.",
       linkLater: "This link will be added later.",
       rights: "All rights reserved.",
-      nav_videos: "Videos", nav_audios: "Audio", nav_social: "Social media", videosTitle: "Videos", videosIntro: "Interviews, broadcasts and a video series based on the book Bu kunlar.", audiosTitle: "Audio", audiosIntro: "Radio interviews and audio recordings.", socialIntro: "Follow the author on social media.", videos: "Videos", audio: "Audio", watch: "Watch", photo: "Photo", close: "Close", listen: "Listen", stories: "Short stories", storiesIntro: "The author's stories and novellas. The texts can be read here (in Uzbek); some also have Turkish (TR) and Russian (RU) translations.", backBooks: "← Books", backAbout: "← About", loading: "Loading the text…", loadFail: "The text could not be loaded. Please refresh the page.", textIn_uz: "This text is in Uzbek.", textIn_tr: "This text is in Turkish.", textIn_ru: "This text is in Russian.", readAlt: "Read the translation", aboutHim: "Written about the author", sources: "Other sources", pastEvents: "Events", readSource: "Read at source", download: "Download", srcLabel: "Source"
+      nav_videos: "Videos", au_talk: "Interviews with the author", au_about: "About the author", au_book: "His works in audio", au_tr: "His translations in audio", listenOn: "Listen", nav_audios: "Audio", nav_social: "Social media", videosTitle: "Videos", videosIntro: "Interviews, broadcasts and a video series based on the book Bu kunlar.", audiosTitle: "Audio", audiosIntro: "Radio interviews, audiobooks and recordings in the author's own voice.", socialIntro: "Follow the author on social media.", videos: "Videos", audio: "Audio", watch: "Watch", photo: "Photo", close: "Close", listen: "Listen", stories: "Short stories", storiesIntro: "The author's stories and novellas. The texts can be read here (in Uzbek); some also have Turkish (TR) and Russian (RU) translations.", backBooks: "← Books", backAbout: "← About", loading: "Loading the text…", loadFail: "The text could not be loaded. Please refresh the page.", textIn_uz: "This text is in Uzbek.", textIn_tr: "This text is in Turkish.", textIn_ru: "This text is in Russian.", readAlt: "Read the translation", aboutHim: "Written about the author", sources: "Other sources", pastEvents: "Events", readSource: "Read at source", download: "Download", srcLabel: "Source"
     },
     ru: {
       langName: "Русский", langShort: "RU", langLabel: "Язык",
@@ -164,7 +164,7 @@ window.SITE = {
       fDone: "Открылась ваша почтовая программа. Отправьте сообщение оттуда.",
       linkLater: "Ссылка будет добавлена позже.",
       rights: "Все права защищены.",
-      nav_videos: "Видео", nav_audios: "Аудио", nav_social: "Соцсети", videosTitle: "Видео", videosIntro: "Беседы с автором, передачи и видеоцикл по книге «Bu kunlar».", audiosTitle: "Аудио", audiosIntro: "Радиобеседы и аудиозаписи.", socialIntro: "Следите за автором в соцсетях.", videos: "Видео", audio: "Аудио", watch: "Смотреть", photo: "Фото", close: "Закрыть", listen: "Слушать", stories: "Рассказы", storiesIntro: "Рассказы и повести автора. Тексты можно прочитать здесь (на узбекском); у некоторых есть переводы на турецкий (TR) и русский (RU).", backBooks: "← Книги", backAbout: "← Об авторе", loading: "Текст загружается…", loadFail: "Не удалось загрузить текст. Обновите страницу.", textIn_uz: "Этот текст на узбекском языке.", textIn_tr: "Этот текст на турецком языке.", textIn_ru: "Этот текст на русском языке.", readAlt: "Читать перевод на русский", aboutHim: "Об авторе писали", sources: "Другие источники", pastEvents: "События", readSource: "Читать в источнике", download: "Скачать", srcLabel: "Источник"
+      nav_videos: "Видео", au_talk: "Беседы с автором", au_about: "Об авторе", au_book: "Произведения в аудио", au_tr: "Переводы в аудио", listenOn: "Слушать", nav_audios: "Аудио", nav_social: "Соцсети", videosTitle: "Видео", videosIntro: "Беседы с автором, передачи и видеоцикл по книге «Bu kunlar».", audiosTitle: "Аудио", audiosIntro: "Радиобеседы, аудиокниги и записи голосом автора.", socialIntro: "Следите за автором в соцсетях.", videos: "Видео", audio: "Аудио", watch: "Смотреть", photo: "Фото", close: "Закрыть", listen: "Слушать", stories: "Рассказы", storiesIntro: "Рассказы и повести автора. Тексты можно прочитать здесь (на узбекском); у некоторых есть переводы на турецкий (TR) и русский (RU).", backBooks: "← Книги", backAbout: "← Об авторе", loading: "Текст загружается…", loadFail: "Не удалось загрузить текст. Обновите страницу.", textIn_uz: "Этот текст на узбекском языке.", textIn_tr: "Этот текст на турецком языке.", textIn_ru: "Этот текст на русском языке.", readAlt: "Читать перевод на русский", aboutHim: "Об авторе писали", sources: "Другие источники", pastEvents: "События", readSource: "Читать в источнике", download: "Скачать", srcLabel: "Источник"
     }
   },
 
@@ -447,10 +447,67 @@ window.SITE = {
       note: { uz: "„Bu kunlar“ asarining audio-video talqini.", tr: "«Bu kunlar»ın sesli-görüntülü okuması.", en: "Audio-visual reading of Bu kunlar.", ru: "Аудиовизуальное чтение «Bu kunlar»." } }
   ],
   audios: [
-    { date: "2016-05-06", ch: "Ozodlik radiosi · „Qurultoy“", title: "Özbek yozuvçisi „Bu kunlar“ni kitob qildi",
+    /* g: talk = muallif suhbatlari · about = muallif haqida · book = asarlari audio · tr = tarjimalari audio */
+    { g: "talk", date: "2016-05-06", ch: "Ozodlik radiosi · „Qurultoy“", title: "Özbek yozuvçisi „Bu kunlar“ni kitob qildi",
       mp3: "https://rfe-audio.rferl.org/uz/2016/05/06/f4f61393-3da9-44b7-9516-ba05a725851d.mp3",
       url: "https://www.ozodlik.org/a/qurultoy-bu-kunlar-kitobi-20-yillik-tarix/27719523.html",
-      note: { uz: "Muallif Turkiyadagi kitob körgazmasi kunlarida „Bu kunlar“ kitobi haqida öquvçilar bilan suhbatlaşdi.", tr: "Yazar, Türkiye'deki kitap fuarı günlerinde «Bu kunlar» kitabını dinleyicilerle konuştu.", en: "During a book fair in Turkey, the author talked with listeners about Bu kunlar.", ru: "Во время книжной ярмарки в Турции автор рассказал слушателям о книге «Bu kunlar»." } }
+      note: { uz: "Muallif Turkiyadagi kitob körgazmasi kunlarida „Bu kunlar“ kitobi haqida öquvçilar bilan suhbatlaşdi.", tr: "Yazar, Türkiye'deki kitap fuarı günlerinde «Bu kunlar» kitabını dinleyicilerle konuştu.", en: "During a book fair in Turkey, the author talked with listeners about Bu kunlar.", ru: "Во время книжной ярмарки в Турции автор рассказал слушателям о книге «Bu kunlar»." } },
+    { g: "talk", date: "2016-05-06", ch: "BBC Özbek", title: "„Bu kunlar“ haqida suhbat",
+      url: "https://www.youtube.com/watch?v=EZvmsc4ZX_M", via: "YouTube",
+      note: { uz: "BBC özbek xizmati muxbiri bilan „Bu kunlar“ kitobi haqida suhbat (38 daqiqa).", tr: "BBC Özbek muhabiriyle «Bu kunlar» üzerine söyleşi (38 dk.).", en: "Interview with a BBC Uzbek reporter about Bu kunlar (38 min).", ru: "Беседа с корреспондентом BBC Uzbek о книге «Bu kunlar» (38 мин)." } },
+    { g: "talk", date: "2016-05-16", ch: "Ozodlik radiosi", title: "Nurulloh Muhammad Raufxon bilan suhbat",
+      mp3: "https://rfe-audio.rferl.org/uz/2016/05/16/7754940d-ed5b-4a48-bb4f-8776799656e8.mp3",
+      url: "https://www.ozodlik.org/a/27739060.html" },
+    { g: "talk", date: "2016-08-02", ch: "Ozodlik radiosi", title: "Nurilla Otaxonov bilan suhbat",
+      mp3: "https://rfe-audio.rferl.org/uz/2016/08/02/a9aab9e2-d207-4428-accd-39ae0a0932c7.mp3",
+      url: "https://www.ozodlik.org/a/27896104.html" },
+    { g: "talk", date: "2018-02-12", ch: "Amerika Ovozi", title: "Muhojirotdagilarga munosabat özgarişi kerak",
+      mp3: "https://voa-audio.voanews.eu/vuz/2018/02/12/4dfb1e6f-fd0a-46de-8254-d374291f8dc7_hq.mp3",
+      url: "https://www.youtube.com/watch?v=JfD-lN92PL8",
+      note: { uz: "Xorijdagi özbeklarga munosabat haqida intervyu.", tr: "Yurt dışındaki Özbeklere yaklaşım üzerine söyleşi.", en: "Interview on attitudes towards Uzbeks living abroad.", ru: "Интервью об отношении к узбекам, живущим за рубежом." } },
+    { g: "talk", date: "2018-08-23", ch: "Ozodlik radiosi", title: "Yozuvçi Nurilla Otaxonov bilan suhbat",
+      mp3: "https://rfe-audio.rferl.org/uz/2018/08/23/bd638be3-16f3-4e01-a3fc-bc8a6ce35922.mp3",
+      url: "https://www.ozodlik.org/a/29449702.html" },
+    { g: "talk", date: "2019-06-20", ch: "Ozodlik radiosi", title: "Nurulloh Muhammadxon Raufxon bilan suhbat",
+      mp3: "https://rfe-audio.rferl.org/uz/2019/06/20/8c1d26c3-3587-4604-b18e-498e6b6d232c.mp3",
+      url: "https://www.ozodlik.org/a/30010663.html" },
+    { g: "talk", date: "2021-03-21", ch: "Telegram", title: "Jonli suhbat: ona tilimizni asraş haqida",
+      url: "https://t.me/nurulloh_muhammad_raufxon/146", via: "Telegram",
+      note: { uz: "Çetdan kirgan sözlar, özbekona talaffuz, yöqolib borayotgan sözlarni asraş yöllari; savol-javoblar.", tr: "Yabancı kelimeler, Özbekçe telaffuz, kaybolan kelimeleri koruma yolları; soru-cevap.", en: "Loanwords, Uzbek pronunciation, saving disappearing words; Q&A.", ru: "Заимствования, узбекское произношение, сохранение исчезающих слов; вопросы и ответы." } },
+    { g: "talk", date: "2021-04-03", ch: "Telegram · „Tarix omonatdir“", title: "Millat va davlatning şakllanişida ziyolilarning roli",
+      url: "https://t.me/nurulloh_muhammad_raufxon/163", via: "Telegram" },
+    { g: "talk", date: "2023-07-11", ch: "Ozodlik radiosi · OzodNazar", title: "Oşkora saylov qissasi. Yozuvçi Nurulloh Muhammad Raufxon bilan suhbat",
+      url: "https://www.ozodlik.org/a/32497519.html", via: "Ozodlik" },
+
+    { g: "about", date: "2019-05-14", ch: "Amerika Ovozi", title: "Özbekistonda endi Til kengaşi bor",
+      mp3: "https://voa-audio.voanews.eu/vuz/2019/05/14/8191430c-2af2-4415-b1d6-2f20816abccd_hq.mp3",
+      url: "https://www.amerikaovozi.com/a/4916788.html",
+      note: { uz: "Muallif ham aʼzo bölgan jamoatçilik Til kengaşi haqida radio lavha.", tr: "Yazarın da üyesi olduğu gönüllü Dil Kurulu üzerine radyo haberi.", en: "Radio report on the public Language Council, of which the author is a member.", ru: "Радиосюжет об общественном Совете по языку, в который входит и автор." } },
+
+    { g: "book", date: "2018-02-22", ch: "Telegram", title: "„Bu kunlar“ — audio turkum (20 qism)",
+      url: "https://t.me/nurulloh_muhammad_raufxon/68", via: "Telegram",
+      note: { uz: "Kitobning audio talqini: Kiriş va 1–8-köçatlar. 2018-yil 22-fevral – 3-mart.", tr: "Kitabın sesli okuması: Giriş ve 1–8. bölümler. 22 Şubat – 3 Mart 2018.", en: "Audio reading of the book: introduction and chapters 1–8, 22 Feb – 3 Mar 2018.", ru: "Аудиочтение книги: вступление и главы 1–8, 22 февраля – 3 марта 2018." } },
+    { g: "book", date: "2026-10-07", ch: "Xurşid Davron kutubxonasi", title: "„Qiyomat“ hikoyasi — audio",
+      url: "https://www.youtube.com/watch?v=biahfZDLZi8", via: "YouTube",
+      note: { uz: "Mahmud Qoşğariy nomidagi xalqaro tanlovning Özbekiston bosqiçida 1-örinni olgan hikoya (1 soat 11 daqiqa).", tr: "Kaşgarlı Mahmud Uluslararası Yarışması'nın Özbekistan aşamasında birinci olan öykü (1 sa. 11 dk.).", en: "The story that won the Uzbekistan round of the Mahmud Kashgari International Competition (1 h 11 min).", ru: "Рассказ, победивший в узбекистанском этапе конкурса имени Махмуда Кашгари (1 ч 11 мин)." } },
+    { g: "book", date: "2024-12-13", ch: "Audio Kitob", title: "„Qiyomat“ — audio kitob",
+      url: "https://www.youtube.com/watch?v=fBC3zOxMxZQ", via: "YouTube" },
+    { g: "book", date: "2022-08-15", ch: "Özbek tilida audio kitoblar", title: "„Qiyomat“ — audio kitob",
+      url: "https://www.youtube.com/watch?v=D-4mTG6fKz4", via: "YouTube" },
+
+    { g: "tr", date: "2023-03-23", ch: "Telegram · Sanjar Sadullayev ijrosida", title: "„Saodat asri qissalari“ — töliq audio (204 qism)",
+      url: "https://t.me/nurulloh_muhammad_raufxon/572", via: "Telegram",
+      note: { uz: "Muallif tarjimasidagi kitobning audio ijrosi, muallifning Telegram kanalida. 2023-yil 23-mart – 11-aprel.", tr: "Yazarın çevirisiyle kitabın sesli okuması, yazarın Telegram kanalında. 23 Mart – 11 Nisan 2023.", en: "Audio reading of the book in the author's translation, on his Telegram channel, 23 Mar – 11 Apr 2023.", ru: "Аудиочтение книги в переводе автора на его Telegram-канале, 23 марта – 11 апреля 2023." } },
+    { g: "tr", date: "2022-03-24", ch: "YouTube · Sanjar Sadullayev ijrosida", title: "„Saodat asri qissalari“ — audio turkum",
+      url: "https://www.youtube.com/watch?v=sCxhfAETWgA", via: "YouTube" },
+    { g: "tr", date: "2026-02-17", ch: "Tasniym · Hadiça ijrosida", title: "„Saodat asri qissalari“ — 1-kitob, töliq audio",
+      url: "https://www.youtube.com/watch?v=C7wYwaXEa1w", via: "YouTube" },
+    { g: "tr", date: "2026-08-05", ch: "Tasniym · Hadiça ijrosida", title: "„Saodat asri qissalari“ — 2-kitob, töliq audio",
+      url: "https://www.youtube.com/watch?v=CQF2YYWu-pc", via: "YouTube" },
+    { g: "tr", date: "2022-04-17", ch: "FAQAT BIZDA", title: "„Saodat asri qissalari“ — 1-kitob, töliq audio",
+      url: "https://www.youtube.com/watch?v=xmnmLtfn3EE", via: "YouTube" },
+    { g: "tr", date: "2020-02-28", ch: "Baxtiyor Möminov", title: "„Saodat asri qissalari“ — audio turkum",
+      url: "https://www.youtube.com/watch?v=GE6cefwVJdI", via: "YouTube" }
   ],
 
   /* ---------- TADBIRLAR / ETKİNLİKLER ----------
