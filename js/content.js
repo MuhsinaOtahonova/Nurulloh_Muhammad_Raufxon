@@ -267,7 +267,7 @@ window.SITE = {
       link: "https://disk.yandex.com.tr/i/xNbcZSdGePd65A", linkLabel: "download"
     },
     {
-      id: "etakdagi-kulba", year: "2014", image: "", color: "#4a2f5e",
+      id: "etakdagi-kulba", year: "2014", image: "images/covers/etakdagi-kulba.jpg", color: "#4a2f5e",
       title: "Etakdagi kulba",
       sub: { uz: "", tr: "Etekteki Kulübe", en: "The Hut at the Foothills", ru: "Хижина у подножия" },
       genre: { uz: "Hikoyalar töplami", tr: "Öykü derlemesi", en: "Story collection", ru: "Сборник рассказов" },
