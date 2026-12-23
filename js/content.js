@@ -259,7 +259,7 @@ window.SITE = {
       link: "https://disk.yandex.com.tr/d/Jymot9Vc3NJatJ", linkLabel: "download"
     },
     {
-      id: "besh-kun", year: "", image: "", color: "#3d4a2a",
+      id: "besh-kun", year: "", image: "images/covers/besh-kun.jpg", color: "#3d4a2a",
       title: "Beş kun",
       sub: { uz: "", tr: "Beş Gün", en: "Five Days", ru: "Пять дней" },
       genre: { uz: "Kitob", tr: "Kitap", en: "Book", ru: "Книга" },
