@@ -14,7 +14,7 @@ window.SITE = {
     name: "Nurulloh Muhammad Raufxon",
     // Gerçek fotoğraf için: dosyayı images/ klasörüne koyun ve buraya yazın, ör. "images/author.jpg"
     photo: "images/author.jpg",
-    photoHome: "images/author-home.jpg", // ana sayfadaki yatay fotoğraf (kaynak: zamin.uz)
+    photoHome: "images/author-home.jpg?v=2", // ana sayfadaki fotoğraf
     email: "nurulloh.uzb@gmail.com",
     socials: [
       { name: "Instagram", handle: "@nurulloh_mr", href: "https://www.instagram.com/nurulloh_mr/" },
