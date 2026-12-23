@@ -58,7 +58,7 @@
   }
   function photo(src) {
     src = src || C.author.photo;
-    if (src) return '<img class="portrait-img" src="' + esc(src) + '" alt="' + esc(C.author.name) + '">';
+    if (src) return '<img src="' + esc(src) + '" alt="' + esc(C.author.name) + '">';
     return '<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t("photoCaption")) + '">' +
       '<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4f86"/><stop offset="1" stop-color="#132644"/></linearGradient></defs>' +
       '<rect width="400" height="500" fill="url(#pg)"/>' +
