@@ -53,7 +53,11 @@
   /* small label above a book title: "label" if set, otherwise "year · genre" */
   function bookLabel(b) { return b.label ? L(b.label) : (b.year ? b.year + " · " : "") + L(b.genre); }
   function cover(b) {
-    if (b.image) return '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
+    if (b.image) {
+      var img = '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
+      /* flat scans get a drawn spine fold and page edge; photographed books already show theirs */
+      return b.flat ? '<span class="bound">' + img + "</span>" : img;
+    }
     return coverSVG(b.title);
   }
   function photo(src) {
