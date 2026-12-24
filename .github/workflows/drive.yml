@@ -6,7 +6,7 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
-    branches: [main, claude/project-thread-flx6px]
+    branches: [main]
     paths: ["tools/drive/**", ".github/workflows/drive.yml", "js/content.js", "js/archive.js"]
 
 permissions:
