@@ -197,8 +197,10 @@
       '<section class="wrap two-col">' +
       '<div class="col-main"><div class="sec-head"><h2>' + esc(t(up.length ? "upcoming" : "pastEvents")) + '</h2><a href="#events">' + esc(t("allEvents")) + "</a></div>" +
       '<ul class="events">' + (up.length ? up : pastEvents()).slice(0, 3).map(function (e) { return eventItem(e, true); }).join("") + "</ul>" +
-      '<div class="sec-head mt"><h2>' + esc(t("videos")) + '</h2><a href="#videos">' + esc(t("nav_videos")) + "</a></div>" + videoGrid(C.videos.slice(0, 2)) + "</div>" +
-      '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" +
+      "</div>" +
+      /* five items end level with the events column; the full list is on the events page */
+      '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news.slice(0, 5)) + "</aside></section>" +
+      '<section class="wrap home-videos"><div class="sec-head"><h2>' + esc(t("videos")) + '</h2><a href="#videos">' + esc(t("nav_videos")) + "</a></div>" + videoGrid(C.videos.slice(0, 3)) + "</section>" +
       newsletter();
   }
 

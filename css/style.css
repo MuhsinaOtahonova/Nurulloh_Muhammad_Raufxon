@@ -210,6 +210,8 @@ button, input, textarea { font-family: inherit; }
 /* ---------- video, audio, social ---------- */
 .videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem 2.4rem; }
 .sec-head + .videos { margin-top: 1.4rem; }
+.home-videos { padding-bottom: 5rem; }
+.home-videos .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .video { margin: 0; display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
 .video iframe, .v-thumb { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; background: var(--dark); }
 .v-thumb { position: relative; padding: 0; cursor: pointer; overflow: hidden; }
@@ -296,7 +298,7 @@ button, input, textarea { font-family: inherit; }
   .about-side { order: -1; }
   .j-item, .card { grid-template-columns: minmax(0, 1fr); }
   .card > .eyebrow, .card h2, .card > p:not(.eyebrow), .card-foot { grid-column: 1; grid-row: auto; }
-  .videos, .stories { grid-template-columns: minmax(0, 1fr); }
+  .videos, .home-videos .videos, .stories { grid-template-columns: minmax(0, 1fr); }
   .book { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .ev { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; }
