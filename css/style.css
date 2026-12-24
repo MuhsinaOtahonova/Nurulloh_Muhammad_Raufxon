@@ -258,6 +258,12 @@ button, input, textarea { font-family: inherit; }
 .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.4rem; padding-block: 2.6rem; }
 .foot-name { font-size: 1.2rem; }
 .share-foot a { color: var(--dark-ink); }
+.share-foot svg { width: 1.1rem; height: 1.1rem; }
+/* raised look on hover: a darker edge of the same colour, then a soft shadow deep enough for the dark footer */
+.share-foot a:is(:hover, :focus-visible) svg {
+  overflow: visible;
+  filter: drop-shadow(1px 1px 0 color-mix(in srgb, var(--brand), #000 50%)) drop-shadow(0 4px 3px rgba(0, 0, 0, .8));
+}
 
 /* ---------- toast and lightbox ---------- */
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); max-width: min(32rem, calc(100% - 32px)); background: var(--ink); color: #fff; font-size: .95rem; padding: .8rem 1.1rem; z-index: 20; }
