@@ -44,12 +44,12 @@ window.SITE = {
       photoCaption: "Muallif surati (namuna)",
       latestBook: "Sönggi kitob", readMore: "Batafsil", allBooks: "Barça kitoblar",
       fromJournal: "Maqolalardan", allArticles: "Barça maqolalar",
-      upcoming: "Yaqindagi tadbirlar", allEvents: "Barça tadbirlar",
+      upcoming: "Yaqindagi tadbirlar", page: "Sahifa", menu: "Menyu", close: "Yopiş", pagePrev: "Oldingi sahifa", pageNext: "Keyingi sahifa", opening: "Oçilmoqda…", showAll: "Barçasini körsatiş", showLess: "Yiğiş", seeMore: "Davomini köriş", allEvents: "Barça tadbirlar",
       newsTitle: "Yangiliklar",
       nlTitle: "Yangiliklarga obuna böling",
       nlText: "Yangi kitoblar, maqolalar va uçraşuvlar haqida birinçilardan bölib xabar oling.",
       nlPlaceholder: "Elektron poçtangiz", nlButton: "Obuna böliş",
-      nlDone: "Rahmat! (Sinov rejimi: obuna xizmati sayt işga tuşganda ulanadi.)",
+      nlDone: "Rahmat! Obuna sörovingiz yuborildi.",
       aboutTitle: "Muallif haqida", factsTitle: "Qisqaça", timelineTitle: "Hayot yöli",
       booksTitle: "Kitoblar", booksIntro: "Muallifning naşr etilgan kitoblari, tarjimalari va senariylari.",
       ownBooks: "Kitoblar", translations: "Tarjimalar", screenplays: "Senariylar",
@@ -62,10 +62,10 @@ window.SITE = {
       emailLabel: "Elektron poçta", copy: "Nusxa oliş", copied: "Nusxa olindi",
       follow: "Kuzating", socialTitle: "Ijtimoiy tarmoqlar", soon: "tez orada",
       fName: "Ismingiz", fEmail: "Elektron poçta", fMsg: "Xabar", fSend: "Yuboriş",
-      fDone: "Poçta dasturingiz oçildi. Xabarni u yerdan yuboring.",
+      fEmpty: "Iltimos, barça maydonlarni töldiring.", fBadMail: "Xabar yuborilmadi: elektron poçta manzili notöğri yozilgan.", fNoMail: "Xabar yuborilmadi: bunday poçta manzili yöq. Manzilni tekşiring.", fFail: "Xabar yuborilmadi. Birozdan söng qayta urinib köring yoki şu manzilga yozing:", fSending: "Yuborilmoqda…", fDone: "Rahmat! Xabaringiz yuborildi.", fMatch: "Elektron poçta manzili ismingizga öxşamayapti. Uni tekşiring; töğri bölsa, „Yuboriş“ni yana bir marta bosing.", nlBad: "Obuna amalga oşmadi: elektron poçta manzilini tekşiring.", nlFail: "Obuna amalga oşmadi. Birozdan söng qayta urinib köring.",
       linkLater: "Bu havola keyinroq qöşiladi.",
       rights: "Barça huquqlar himoyalangan.",
-      nav_videos: "Videolar", au_talk: "Muallif suhbatlari", au_about: "Muallif haqida", au_book: "Asarlari audio talqinda", au_tr: "Tarjimalari audio talqinda", listenOn: "Tinglaş", nav_audios: "Audiolar", nav_social: "Ijtimoiy tarmoqlar", videosTitle: "Videolar", videosIntro: "Muallif bilan suhbatlar, körsatuvlar va „Bu kunlar“ asari asosidagi video turkum.", audiosTitle: "Audiolar", audiosIntro: "Radio suhbatlari, audio kitoblar va muallif ovozidagi yozuvlar.", socialIntro: "Muallifni ijtimoiy tarmoqlarda kuzatib boring.", videos: "Videolar", audio: "Audio yozuvlar", watch: "Köriş", photo: "Surat", close: "Yopiş", listen: "Tinglaş", stories: "Hikoyalar", storiesIntro: "Muallifning hikoya va qissalari. Matnlarni şu yerda öqiş mumkin, ayrimlarining turkça (TR) va rusça (RU) tarjimalari ham bor.", backBooks: "← Kitoblar", backAbout: "← Muallif haqida", loading: "Matn yuklanmoqda…", loadFail: "Matnni yuklab bölmadi. Sahifani yangilang.", textIn_uz: "Bu matn özbek tilida.", textIn_tr: "Bu matn turk tilida.", textIn_ru: "Bu matn rus tilida.", readAlt: "Tarjimasini öqiş", aboutHim: "Muallif haqida yozişdi", sources: "Boşqa manbalar", pastEvents: "Tadbirlar", readSource: "Manbada öqiş", download: "Yuklab oliş", srcLabel: "Manba"
+      nav_videos: "Videolar", au_talk: "Muallif suhbatlari", au_about: "Muallif haqida", au_book: "Asarlari audio talqinda", au_tr: "Tarjimalari audio talqinda", listenOn: "Tinglaş", nav_audios: "Audiolar", videosTitle: "Videolar", videosIntro: "Muallif bilan suhbatlar, körsatuvlar va „Bu kunlar“ asari asosidagi video turkum.", audiosTitle: "Audiolar", audiosIntro: "Radio suhbatlari, audio kitoblar va muallif ovozidagi yozuvlar.", allRec: "Barça yozuvlar", auSoon: "Tez orada", auPause: "Töxtatiş", auBack: "15 soniya orqaga", auFwd: "15 soniya oldinga", auSeek: "Yozuvdagi örin", auFail: "Yozuv oçilmadi. Internet aloqasini tekşirib, qayta urinib köring.", videos: "Videolar", audio: "Audio yozuvlar", watch: "Köriş", photo: "Surat", close: "Yopiş", listen: "Tinglaş", stories: "Hikoyalar", storiesIntro: "Muallifning hikoya va qissalari. Matnlarni şu yerda öqiş mumkin, ayrimlarining turkça (TR) va rusça (RU) tarjimalari ham bor.", backBooks: "← Kitoblar", backAbout: "← Muallif haqida", loading: "Matn yuklanmoqda…", loadFail: "Matnni yuklab bölmadi. Sahifani yangilang.", textIn_uz: "Bu matn özbek tilida.", textIn_tr: "Bu matn turk tilida.", textIn_ru: "Bu matn rus tilida.", readAlt: "Tarjimasini öqiş", aboutHim: "Muallif haqida yozişdi", sources: "Boşqa manbalar", pastEvents: "Tadbirlar", readSource: "Manbada öqiş", download: "Yuklab oliş", srcLabel: "Manba"
     },
     tr: {
       langName: "Türkçe", langShort: "TR", langLabel: "Dil",
@@ -77,12 +77,12 @@ window.SITE = {
       photoCaption: "Yazar fotoğrafı (örnek)",
       latestBook: "Son kitap", readMore: "Devamı", allBooks: "Tüm kitaplar",
       fromJournal: "Yazılardan", allArticles: "Tüm yazılar",
-      upcoming: "Yaklaşan etkinlikler", allEvents: "Tüm etkinlikler",
+      upcoming: "Yaklaşan etkinlikler", page: "Sayfa", menu: "Menü", close: "Kapat", pagePrev: "Önceki sayfa", pageNext: "Sonraki sayfa", opening: "Açılıyor…", showAll: "Hepsini göster", showLess: "Daralt", seeMore: "Devamını gör", allEvents: "Tüm etkinlikler",
       newsTitle: "Haberler",
       nlTitle: "Bültene abone olun",
       nlText: "Yeni kitaplar, yazılar ve buluşmalardan ilk siz haberdar olun.",
       nlPlaceholder: "E-posta adresiniz", nlButton: "Abone ol",
-      nlDone: "Teşekkürler! (Deneme modu: bülten servisi site yayına girince bağlanacak.)",
+      nlDone: "Teşekkürler! Abonelik isteğiniz gönderildi.",
       aboutTitle: "Hakkında", factsTitle: "Kısaca", timelineTitle: "Hayatı",
       booksTitle: "Kitaplar", booksIntro: "Yazarın yayımlanmış kitapları, çevirileri ve senaryoları.",
       ownBooks: "Kitaplar", translations: "Çeviriler", screenplays: "Senaryolar",
@@ -95,10 +95,10 @@ window.SITE = {
       emailLabel: "E-posta", copy: "Kopyala", copied: "Kopyalandı",
       follow: "Takip et", socialTitle: "Sosyal medya", soon: "yakında",
       fName: "Adınız", fEmail: "E-posta", fMsg: "Mesajınız", fSend: "Gönder",
-      fDone: "E-posta uygulamanız açıldı. Mesajı oradan gönderin.",
+      fEmpty: "Lütfen bütün alanları doldurun.", fBadMail: "Mesaj gönderilmedi: e-posta adresi hatalı yazılmış.", fNoMail: "Mesaj gönderilmedi: böyle bir e-posta adresi yok. Adresi kontrol edin.", fFail: "Mesaj gönderilemedi. Biraz sonra yeniden deneyin ya da şu adrese yazın:", fSending: "Gönderiliyor…", fDone: "Teşekkürler! Mesajınız gönderildi.", fMatch: "E-posta adresi adınıza benzemiyor. Kontrol edin; doğruysa „Gönder“e bir kez daha basın.", nlBad: "Abonelik tamamlanmadı: e-posta adresini kontrol edin.", nlFail: "Abonelik tamamlanamadı. Biraz sonra yeniden deneyin.",
       linkLater: "Bu bağlantı daha sonra eklenecek.",
       rights: "Tüm hakları saklıdır.",
-      nav_videos: "Videolar", au_talk: "Yazarla söyleşiler", au_about: "Yazar hakkında", au_book: "Eserleri sesli", au_tr: "Çevirileri sesli", listenOn: "Dinle", nav_audios: "Ses kayıtları", nav_social: "Sosyal medya", videosTitle: "Videolar", videosIntro: "Yazarla yapılan söyleşiler, programlar ve «Bu kunlar» kitabına dayanan video dizisi.", audiosTitle: "Ses kayıtları", audiosIntro: "Radyo söyleşileri, sesli kitaplar ve yazarın sesinden kayıtlar.", socialIntro: "Yazarı sosyal medyada takip edin.", videos: "Videolar", audio: "Ses kayıtları", watch: "İzle", photo: "Fotoğraf", close: "Kapat", listen: "Dinle", stories: "Öyküler", storiesIntro: "Yazarın öyküleri ve uzun öyküleri. Metinler bu sitede okunabilir (Özbekçe); bazılarının Türkçe (TR) ve Rusça (RU) çevirileri de var.", backBooks: "← Kitaplar", backAbout: "← Hakkında", loading: "Metin yükleniyor…", loadFail: "Metin yüklenemedi. Sayfayı yenileyin.", textIn_uz: "Bu metin Özbekçedir.", textIn_tr: "Bu metin Türkçedir.", textIn_ru: "Bu metin Rusçadır.", readAlt: "Türkçe çevirisini okuyun", aboutHim: "Yazar hakkında yazılanlar", sources: "Diğer kaynaklar", pastEvents: "Etkinlikler", readSource: "Kaynağında oku", download: "İndir", srcLabel: "Kaynak"
+      nav_videos: "Videolar", au_talk: "Yazarla söyleşiler", au_about: "Yazar hakkında", au_book: "Eserleri sesli", au_tr: "Çevirileri sesli", listenOn: "Dinle", nav_audios: "Ses kayıtları", videosTitle: "Videolar", videosIntro: "Yazarla yapılan söyleşiler, programlar ve «Bu kunlar» kitabına dayanan video dizisi.", audiosTitle: "Ses kayıtları", audiosIntro: "Radyo söyleşileri, sesli kitaplar ve yazarın sesinden kayıtlar.", allRec: "Bütün kayıtlar", auSoon: "Yakında", auPause: "Duraklat", auBack: "15 saniye geri", auFwd: "15 saniye ileri", auSeek: "Kayıttaki yer", auFail: "Kayıt açılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.", videos: "Videolar", audio: "Ses kayıtları", watch: "İzle", photo: "Fotoğraf", close: "Kapat", listen: "Dinle", stories: "Öyküler", storiesIntro: "Yazarın öyküleri ve uzun öyküleri. Metinler bu sitede okunabilir (Özbekçe); bazılarının Türkçe (TR) ve Rusça (RU) çevirileri de var.", backBooks: "← Kitaplar", backAbout: "← Hakkında", loading: "Metin yükleniyor…", loadFail: "Metin yüklenemedi. Sayfayı yenileyin.", textIn_uz: "Bu metin Özbekçedir.", textIn_tr: "Bu metin Türkçedir.", textIn_ru: "Bu metin Rusçadır.", readAlt: "Türkçe çevirisini okuyun", aboutHim: "Yazar hakkında yazılanlar", sources: "Diğer kaynaklar", pastEvents: "Etkinlikler", readSource: "Kaynağında oku", download: "İndir", srcLabel: "Kaynak"
     },
     en: {
       langName: "English", langShort: "EN", langLabel: "Language",
@@ -110,12 +110,12 @@ window.SITE = {
       photoCaption: "Author photo (placeholder)",
       latestBook: "Latest book", readMore: "Read more", allBooks: "All books",
       fromJournal: "From the articles", allArticles: "All articles",
-      upcoming: "Upcoming events", allEvents: "All events",
+      upcoming: "Upcoming events", page: "Page", menu: "Menu", close: "Close", pagePrev: "Previous page", pageNext: "Next page", opening: "Opening…", showAll: "Show all", showLess: "Show less", seeMore: "See more", allEvents: "All events",
       newsTitle: "News",
       nlTitle: "Join the newsletter",
       nlText: "Be the first to hear about new books, articles and readings.",
       nlPlaceholder: "Your email", nlButton: "Subscribe",
-      nlDone: "Thank you! (Preview mode: the newsletter service will be connected when the site goes live.)",
+      nlDone: "Thank you! Your subscription request has been sent.",
       aboutTitle: "About", factsTitle: "At a glance", timelineTitle: "Life and work",
       booksTitle: "Books", booksIntro: "The author's published books, translations and screenplays.",
       ownBooks: "Books", translations: "Translations", screenplays: "Screenplays",
@@ -128,10 +128,10 @@ window.SITE = {
       emailLabel: "Email", copy: "Copy", copied: "Copied",
       follow: "Follow", socialTitle: "Social media", soon: "coming soon",
       fName: "Your name", fEmail: "Email", fMsg: "Message", fSend: "Send",
-      fDone: "Your email app has opened. Send the message from there.",
+      fEmpty: "Please fill in all the fields.", fBadMail: "Not sent: the email address is not written correctly.", fNoMail: "Not sent: this email address does not exist. Please check it.", fFail: "Your message was not sent. Please try again later or write to:", fSending: "Sending…", fDone: "Thank you! Your message has been sent.", fMatch: "The email address does not look like your name. Please check it; if it is right, press “Send” once more.", nlBad: "Not subscribed: please check the email address.", nlFail: "Not subscribed. Please try again later.",
       linkLater: "This link will be added later.",
       rights: "All rights reserved.",
-      nav_videos: "Videos", au_talk: "Interviews with the author", au_about: "About the author", au_book: "His works in audio", au_tr: "His translations in audio", listenOn: "Listen", nav_audios: "Audio", nav_social: "Social media", videosTitle: "Videos", videosIntro: "Interviews, broadcasts and a video series based on the book Bu kunlar.", audiosTitle: "Audio", audiosIntro: "Radio interviews, audiobooks and recordings in the author's own voice.", socialIntro: "Follow the author on social media.", videos: "Videos", audio: "Audio", watch: "Watch", photo: "Photo", close: "Close", listen: "Listen", stories: "Short stories", storiesIntro: "The author's stories and novellas. The texts can be read here (in Uzbek); some also have Turkish (TR) and Russian (RU) translations.", backBooks: "← Books", backAbout: "← About", loading: "Loading the text…", loadFail: "The text could not be loaded. Please refresh the page.", textIn_uz: "This text is in Uzbek.", textIn_tr: "This text is in Turkish.", textIn_ru: "This text is in Russian.", readAlt: "Read the translation", aboutHim: "Written about the author", sources: "Other sources", pastEvents: "Events", readSource: "Read at source", download: "Download", srcLabel: "Source"
+      nav_videos: "Videos", au_talk: "Interviews with the author", au_about: "About the author", au_book: "His works in audio", au_tr: "His translations in audio", listenOn: "Listen", nav_audios: "Audio", videosTitle: "Videos", videosIntro: "Interviews, broadcasts and a video series based on the book Bu kunlar.", audiosTitle: "Audio", audiosIntro: "Radio interviews, audiobooks and recordings in the author's own voice.", allRec: "All recordings", auSoon: "Coming soon", auPause: "Pause", auBack: "Back 15 seconds", auFwd: "Forward 15 seconds", auSeek: "Position in the recording", auFail: "The recording could not be opened. Check your connection and try again.", videos: "Videos", audio: "Audio", watch: "Watch", photo: "Photo", close: "Close", listen: "Listen", stories: "Short stories", storiesIntro: "The author's stories and novellas. The texts can be read here (in Uzbek); some also have Turkish (TR) and Russian (RU) translations.", backBooks: "← Books", backAbout: "← About", loading: "Loading the text…", loadFail: "The text could not be loaded. Please refresh the page.", textIn_uz: "This text is in Uzbek.", textIn_tr: "This text is in Turkish.", textIn_ru: "This text is in Russian.", readAlt: "Read the translation", aboutHim: "Written about the author", sources: "Other sources", pastEvents: "Events", readSource: "Read at source", download: "Download", srcLabel: "Source"
     },
     ru: {
       langName: "Русский", langShort: "RU", langLabel: "Язык",
@@ -143,12 +143,12 @@ window.SITE = {
       photoCaption: "Фото автора (пример)",
       latestBook: "Последняя книга", readMore: "Подробнее", allBooks: "Все книги",
       fromJournal: "Из статей", allArticles: "Все статьи",
-      upcoming: "Ближайшие события", allEvents: "Все события",
+      upcoming: "Ближайшие события", page: "Страница", menu: "Меню", close: "Закрыть", pagePrev: "Предыдущая страница", pageNext: "Следующая страница", opening: "Открывается…", showAll: "Показать все", showLess: "Свернуть", seeMore: "Смотреть дальше", allEvents: "Все события",
       newsTitle: "Новости",
       nlTitle: "Подпишитесь на рассылку",
       nlText: "Первыми узнавайте о новых книгах, статьях и встречах.",
       nlPlaceholder: "Ваш e-mail", nlButton: "Подписаться",
-      nlDone: "Спасибо! (Пробный режим: рассылка будет подключена после запуска сайта.)",
+      nlDone: "Спасибо! Запрос на подписку отправлен.",
       aboutTitle: "Об авторе", factsTitle: "Коротко", timelineTitle: "Жизнь и творчество",
       booksTitle: "Книги", booksIntro: "Изданные книги, переводы и сценарии автора.",
       ownBooks: "Книги", translations: "Переводы", screenplays: "Сценарии",
@@ -161,10 +161,10 @@ window.SITE = {
       emailLabel: "Эл. почта", copy: "Копировать", copied: "Скопировано",
       follow: "Мы в сетях", socialTitle: "Соцсети", soon: "скоро",
       fName: "Ваше имя", fEmail: "Эл. почта", fMsg: "Сообщение", fSend: "Отправить",
-      fDone: "Открылась ваша почтовая программа. Отправьте сообщение оттуда.",
+      fEmpty: "Пожалуйста, заполните все поля.", fBadMail: "Сообщение не отправлено: адрес эл. почты написан неверно.", fNoMail: "Сообщение не отправлено: такого адреса эл. почты нет. Проверьте его.", fFail: "Сообщение не отправлено. Попробуйте позже или напишите на адрес:", fSending: "Отправляется…", fDone: "Спасибо! Ваше сообщение отправлено.", fMatch: "Адрес эл. почты не похож на ваше имя. Проверьте его; если он верный, нажмите «Отправить» ещё раз.", nlBad: "Подписка не оформлена: проверьте адрес эл. почты.", nlFail: "Подписка не оформлена. Попробуйте позже.",
       linkLater: "Ссылка будет добавлена позже.",
       rights: "Все права защищены.",
-      nav_videos: "Видео", au_talk: "Беседы с автором", au_about: "Об авторе", au_book: "Произведения в аудио", au_tr: "Переводы в аудио", listenOn: "Слушать", nav_audios: "Аудио", nav_social: "Соцсети", videosTitle: "Видео", videosIntro: "Беседы с автором, передачи и видеоцикл по книге «Bu kunlar».", audiosTitle: "Аудио", audiosIntro: "Радиобеседы, аудиокниги и записи голосом автора.", socialIntro: "Следите за автором в соцсетях.", videos: "Видео", audio: "Аудио", watch: "Смотреть", photo: "Фото", close: "Закрыть", listen: "Слушать", stories: "Рассказы", storiesIntro: "Рассказы и повести автора. Тексты можно прочитать здесь (на узбекском); у некоторых есть переводы на турецкий (TR) и русский (RU).", backBooks: "← Книги", backAbout: "← Об авторе", loading: "Текст загружается…", loadFail: "Не удалось загрузить текст. Обновите страницу.", textIn_uz: "Этот текст на узбекском языке.", textIn_tr: "Этот текст на турецком языке.", textIn_ru: "Этот текст на русском языке.", readAlt: "Читать перевод на русский", aboutHim: "Об авторе писали", sources: "Другие источники", pastEvents: "События", readSource: "Читать в источнике", download: "Скачать", srcLabel: "Источник"
+      nav_videos: "Видео", au_talk: "Беседы с автором", au_about: "Об авторе", au_book: "Произведения в аудио", au_tr: "Переводы в аудио", listenOn: "Слушать", nav_audios: "Аудио", videosTitle: "Видео", videosIntro: "Беседы с автором, передачи и видеоцикл по книге «Bu kunlar».", audiosTitle: "Аудио", audiosIntro: "Радиобеседы, аудиокниги и записи голосом автора.", allRec: "Все записи", auSoon: "Скоро", auPause: "Пауза", auBack: "Назад на 15 секунд", auFwd: "Вперёд на 15 секунд", auSeek: "Место в записи", auFail: "Не удалось открыть запись. Проверьте соединение и попробуйте ещё раз.", videos: "Видео", audio: "Аудио", watch: "Смотреть", photo: "Фото", close: "Закрыть", listen: "Слушать", stories: "Рассказы", storiesIntro: "Рассказы и повести автора. Тексты можно прочитать здесь (на узбекском); у некоторых есть переводы на турецкий (TR) и русский (RU).", backBooks: "← Книги", backAbout: "← Об авторе", loading: "Текст загружается…", loadFail: "Не удалось загрузить текст. Обновите страницу.", textIn_uz: "Этот текст на узбекском языке.", textIn_tr: "Этот текст на турецком языке.", textIn_ru: "Этот текст на русском языке.", readAlt: "Читать перевод на русский", aboutHim: "Об авторе писали", sources: "Другие источники", pastEvents: "События", readSource: "Читать в источнике", download: "Скачать", srcLabel: "Источник"
     }
   },
 
@@ -245,6 +245,8 @@ window.SITE = {
   /* ---------- KITOBLAR / KİTAPLAR ----------
      image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir.
      flat: true — kapak düz bir görselse (kitabın fotoğrafı değilse) sırt kıvrımı ve sayfa kenarı eklenir. */
+  /* download: the whole book as a file; source: the title piece on another site, used only while there is no download.
+     The "read" link comes from archive.js for books whose text is on this site. */
   books: [
     {
       id: "bu-kunlar", year: "2016", label: "2011–2013", featured: true, image: "images/covers/bu-kunlar.jpg", color: "#1c3a63",
@@ -257,7 +259,7 @@ window.SITE = {
         en: "A documentary political and social novel about the fate of one person, one people and one country.\nPublished in Istanbul in 2016.",
         ru: "Документальный социально-политический роман о судьбе одного человека, одного народа и одной страны.\nИздан в Стамбуле в 2016 году."
       },
-      link: "https://disk.yandex.com.tr/d/Jymot9Vc3NJatJ", linkLabel: "download"
+      download: "https://t.me/nurulloh_muhammad_raufxon/256"
     },
     {
       id: "besh-kun", year: "", image: "images/covers/besh-kun.jpg", flat: true, color: "#3d4a2a",
@@ -265,7 +267,7 @@ window.SITE = {
       sub: { uz: "", tr: "Beş Gün", en: "Five Days", ru: "Пять дней" },
       genre: { uz: "Kitob", tr: "Kitap", en: "Book", ru: "Книга" },
       desc: { uz: "Muallifning Telegram kanali orqali tarqatilayotgan kitobi. Annotatsiya keyinroq qöşiladi.", tr: "Yazarın Telegram kanalı üzerinden paylaşılan kitabı. Tanıtım yazısı daha sonra eklenecek.", en: "A book the author shares through his Telegram channel. A description will be added later.", ru: "Книга, которую автор распространяет через свой Telegram-канал. Аннотация будет добавлена позже." },
-      link: "https://disk.yandex.com.tr/i/xNbcZSdGePd65A", linkLabel: "download"
+      download: "https://disk.yandex.com.tr/i/xNbcZSdGePd65A"
     },
     {
       id: "etakdagi-kulba", year: "2014", image: "images/covers/etakdagi-kulba.jpg", color: "#4a2f5e",
@@ -273,7 +275,7 @@ window.SITE = {
       sub: { uz: "", tr: "Etekteki Kulübe", en: "The Hut at the Foothills", ru: "Хижина у подножия" },
       genre: { uz: "Hikoyalar töplami", tr: "Öykü derlemesi", en: "Story collection", ru: "Сборник рассказов" },
       desc: { uz: "2014-yilda „Akademnaşr“ naşriyotida çop etilgan hikoyalar töplami. Turk tilida Şirzad Atamurad tarjimasida „Kuytudaki Kulübe“ nomi bilan naşr etilgan.", tr: "2014'te Akademnashr yayınevinden çıkan öykü derlemesi. Şirzad Atamurad çevirisiyle «Kuytudaki Kulübe» adıyla Türkçe de yayımlandı.", en: "A collection of stories published by Akademnashr in 2014. It has appeared in Turkish as Kuytudaki Kulübe, translated by Şirzad Atamurad.", ru: "Сборник рассказов, изданный «Akademnashr» в 2014 году. На турецком вышел под названием «Kuytudaki Kulübe» в переводе Ширзада Атамурада." },
-      link: "https://kh-davron.uz/kutubxona/uzbek/nurulloh-muhammad-raufxon-etakdagi-kulba.html", linkLabel: "readSource"
+      source: "https://www.ziyouz.com/portal-haqida/xarita/uzbek-nasri/nurulloh-muhammad-raufxon-1955/nurulloh-muhammad-raufxon-etakdagi-kulba-hikoya"
     },
     {
       id: "shu-yerlik-kishi", year: "1988", image: "images/archive/shu-yerlik-kishi-muqova.jpg", flat: true, color: "#25524a",
@@ -281,7 +283,7 @@ window.SITE = {
       sub: { uz: "", tr: "Buralı Bir Adam", en: "A Man from These Parts", ru: "Здешний человек" },
       genre: { uz: "Qissa va hikoyalar", tr: "Uzun öykü ve öyküler", en: "Novellas and stories", ru: "Повести и рассказы" },
       desc: { uz: "Muallifning ikkinçi kitobi (Nurullo Otaxonov nomi bilan çiqqan). Unga nom bergan „Şu yerlik kişi“ qissasini şu saytda töliq öqiş mumkin.", tr: "Yazarın Nurullo Otaxonov adıyla çıkan ikinci kitabı. Kitaba adını veren «Şu yerlik kişi» uzun öyküsünün tamamı bu sitede okunabilir (Özbekçe).", en: "The author's second book, published under the name Nurullo Otaxonov. Its title novella, Şu yerlik kişi, can be read in full on this site (in Uzbek).", ru: "Вторая книга автора, вышедшая под именем Нурулло Отахонов. Заглавную повесть «Şu yerlik kişi» можно целиком прочитать на этом сайте (на узбекском)." },
-      link: "https://ziyouz.uz/ozbek-nasri/nurulloh-muhammad-raufxon/nurullo-mu-ammad-raufhon-shu-erlik-ki/", linkLabel: "readSource"
+      source: "https://www.ziyouz.com/portal-haqida/xarita/uzbek-nasri/nurulloh-muhammad-raufxon-1955/nurulloh-muhammad-raufxon-shu-yerlik-kishi-qissa"
     },
     {
       id: "dunyo-keng", year: "1986", image: "", color: "#6b3a26",
@@ -289,7 +291,7 @@ window.SITE = {
       sub: { uz: "", tr: "Dünya Geniş", en: "The World Is Wide", ru: "Мир широк" },
       genre: { uz: "Hikoyalar", tr: "Öyküler", en: "Short stories", ru: "Рассказы" },
       desc: { uz: "Muallifning ilk mustaqil kitobi. Unga nom bergan „Dunyo keng“ hikoyasini şu saytda öqiş mumkin.", tr: "Yazarın ilk kendi kitabı. Kitaba adını veren «Dunyo keng» öyküsü bu sitede okunabilir (Özbekçe).", en: "The author's first solo book. Its title story, Dunyo keng, can be read on this site (in Uzbek).", ru: "Первая самостоятельная книга автора. Заглавный рассказ «Dunyo keng» можно прочитать на этом сайте (на узбекском)." },
-      link: "https://ziyouz.uz/ozbek-nasri/nurulloh-muhammad-raufxon/nurullo-mu-ammad-raufhon-dunyo-keng/", linkLabel: "readSource"
+      source: "https://www.ziyouz.com/portal-haqida/xarita/uzbek-nasri/nurulloh-muhammad-raufxon-1955/nurulloh-muhammad-raufxon-dunyo-keng-hikoya"
     },
     {
       id: "yol-boshida", year: "1984", image: "", color: "#2f3e57",
@@ -448,6 +450,7 @@ window.SITE = {
       note: { uz: "„Bu kunlar“ asarining audio-video talqini.", tr: "«Bu kunlar»ın sesli-görüntülü okuması.", en: "Audio-visual reading of Bu kunlar.", ru: "Аудиовизуальное чтение «Bu kunlar»." } }
   ],
   audios: [
+    /* a recording without `mp3` is shown as "coming soon"; give it an mp3 address and it plays */
     /* g: talk = muallif suhbatlari · about = muallif haqida · book = asarlari audio · tr = tarjimalari audio */
     { g: "talk", date: "2016-05-06", ch: "Ozodlik radiosi · „Qurultoy“", title: "Özbek yozuvçisi „Bu kunlar“ni kitob qildi",
       mp3: "https://rfe-audio.rferl.org/uz/2016/05/06/f4f61393-3da9-44b7-9516-ba05a725851d.mp3",
@@ -516,6 +519,7 @@ window.SITE = {
   events: [
     { date: "2026-10-20", city: { uz: "Toşkent", tr: "Taşkent", en: "Tashkent", ru: "Ташкент" }, venue: { uz: "„Qamar“ kitoblar dökoni", tr: "«Qamar» kitapevi", en: "Qamar bookshop", ru: "Книжный магазин «Qamar»" }, title: { uz: "Kitobxonlar bilan uçraşuv: „Hozirgi özbek tili: yutuqlar va muammolar“", tr: "Okur buluşması: «Günümüz Özbek dili: başarılar ve sorunlar»", en: "Meeting with readers: “The Uzbek language today: achievements and problems”", ru: "Встреча с читателями: «Современный узбекский язык: достижения и проблемы»" } ,
       tg: "nurulloh_muhammad_raufxon/1739",
+      thumbs: ["images/events/qamar-2026-1.jpg", "images/events/qamar-2026-2.jpg", "images/events/qamar-2026-3.jpg", "images/events/qamar-2026-4.jpg"],
       links: [{ url: "https://t.me/nurulloh_muhammad_raufxon/1739", label: { uz: "Barça suratlar Telegramda", tr: "Tüm fotoğraflar Telegram'da", en: "All photos on Telegram", ru: "Все фото в Telegram" } }] },
     { date: "2016-03-12", city: { uz: "Istanbul", tr: "İstanbul", en: "Istanbul", ru: "Стамбул" }, venue: { uz: "CNR kitob körgazmasi", tr: "CNR Kitap Fuarı", en: "CNR Book Fair", ru: "Книжная ярмарка CNR" }, title: { uz: "„Kuytudaki kulübe“ kitobining imzo kuni", tr: "«Kuytudaki Kulübe» imza günü", en: "Book signing for Kuytudaki Kulübe", ru: "Автограф-сессия книги «Kuytudaki Kulübe»" },
       text: { uz: "„Etakdagi kulba“ kitobining turkça tarjimasi „Kuytudaki kulübe“ körgazmada taqdim etildi va muallif kitobxonlarga dastxat yozib berdi.", tr: "«Etakdagi kulba»nın Türkçe çevirisi «Kuytudaki Kulübe» fuarda tanıtıldı, yazar okurlar için kitaplarını imzaladı.", en: "The Turkish translation of Etakdagi kulba, Kuytudaki Kulübe, was presented at the fair and the author signed copies for readers.", ru: "На ярмарке представили турецкий перевод «Etakdagi kulba» — «Kuytudaki Kulübe», автор подписывал книги читателям." },

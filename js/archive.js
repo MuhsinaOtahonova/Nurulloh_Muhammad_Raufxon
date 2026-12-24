@@ -137,7 +137,7 @@
   S.stories = list;
   /* Kitoblar: toʻliq matn shu saytda */
   var bookText = { "shu-yerlik-kishi": "shu-yerlik-kishi", "dunyo-keng": "dunyo-keng", "etakdagi-kulba": "etakdagi-kulba" };
-  S.books.forEach(function (b) { if (bookText[b.id] && W[bookText[b.id]]) { b.link = "#article-" + bookText[b.id]; b.linkLabel = "read"; } });
+  S.books.forEach(function (b) { if (bookText[b.id] && W[bookText[b.id]]) { b.read = "#article-" + bookText[b.id]; } });
   /* Ssenariy */
   S.screenplays.forEach(function (w) { if (w.title === "Layli va Majnun") w.link = "#article-" + S.archiveScreenplay; });
   /* Muallif haqida yozishdi: eski saytdagi maqolalar */
