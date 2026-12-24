@@ -356,17 +356,28 @@ button, input, textarea { font-family: inherit; }
 .contact-form input, .contact-form textarea, .nl-form input { font-size: 1rem; padding: .75rem .9rem; border: 1px solid #a89d92; border-radius: 0; background: var(--surface); color: var(--ink); width: 100%; }
 .contact-form textarea { resize: vertical; }
 .contact-form .btn { margin-top: 1.2rem; align-self: flex-start; }
+.contact-form :is(input, textarea):focus, .nl-form input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px rgb(123 45 32 / .16); }
+.act-send { font-family: inherit; }
+.act-send:disabled { cursor: progress; }
+.honey { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+.form-note { margin: .7rem 0 0; padding: .7rem .95rem; border-left: 3px solid; background: #fff; color: var(--ink) !important; font-size: .98rem; }
+.nl-form .form-note { flex: 1 0 100%; margin-top: .1rem; }
+.form-note[hidden] { display: none; }
+.form-note a { overflow-wrap: anywhere; }
+.is-ok { border-color: #2e7d4f; background: #eef6f0; }
+.is-bad { border-color: #b3261e; background: #fcefed; }
+.is-ask { border-color: #c77700; background: #fdf4e3; }
 
 /* ---------- newsletter and footer ---------- */
-.band { background: var(--surface); border-top: 1px solid var(--line); }
-.band-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 4.4rem; align-items: center; padding-block: 3.2rem; }
+.band { background: #f1ece3; border-top: 1px solid var(--line); }
+.band-icon { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--accent); }
+.band-icon svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.band-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.4rem 1.6rem; align-items: center; padding-block: 3.2rem; }
 .band h2 { font-size: 1.5rem; }
 .band p { color: var(--muted); margin-top: .3rem; }
-.nl-form { display: flex; gap: .6rem; flex-wrap: wrap; }
+.nl-form { display: flex; gap: .7rem; flex-wrap: wrap; align-items: stretch; }
 .nl-form input { flex: 1 1 14rem; width: auto; min-width: 0; }
 .nl-form input::placeholder { color: var(--muted); }
-.nl-form button { font-size: 1rem; padding: .75rem 1.2rem; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
-.nl-form button:hover { background: var(--accent); border-color: var(--accent); }
 .footer { color: var(--dark-ink); background: var(--dark); }
 .footer .muted, .footer .share-label { color: #b5a99b; }
 .footer :focus-visible { outline-color: var(--dark-ink); }
@@ -412,11 +423,14 @@ button, input, textarea { font-family: inherit; }
   .mh-top > div:first-child { padding-right: 3rem; }
   .menu-btn { display: grid; place-items: center; position: absolute; top: -.3rem; right: -.7rem; width: 46px; height: 46px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .menu-btn svg { width: 26px; height: 26px; fill: currentColor; }
-  .nav { position: fixed; z-index: 30; inset: 0 0 0 auto; width: min(19rem, 82vw); margin: 0; padding: 4.4rem 1.6rem 2rem; flex-flow: column nowrap; gap: 0; overflow-y: auto; border: 0; background: var(--page); box-shadow: -8px 0 30px rgb(42 33 27 / .22); font-size: 1.15rem; visibility: hidden; transform: translateX(100%); transition: transform .22s ease-out, visibility 0s .22s; }
+  .nav { position: fixed; z-index: 30; inset: 0 0 0 auto; width: min(19rem, 82vw); margin: 0; padding: 4.4rem 1.6rem 2rem; flex-flow: column nowrap; gap: 0; overflow-y: auto; border: 0; background: var(--page); box-shadow: -8px 0 30px rgb(42 33 27 / .22); font-size: 1.15rem; visibility: hidden; transform: translateX(100%); }
   .nav a { padding-block: .85rem; border-bottom: 1px solid var(--line); }
   .nav a[aria-current="page"] { text-decoration: none; }
   .nav-x { display: block; position: absolute; top: .8rem; right: .9rem; width: 46px; height: 46px; border: 0; background: none; font: 300 2rem/1 var(--font); color: var(--ink); cursor: pointer; }
-  .nav-shade { display: block; position: fixed; z-index: 29; inset: 0; background: rgb(42 33 27 / .45); opacity: 0; visibility: hidden; transition: opacity .22s, visibility 0s .22s; }
+  .nav-shade { display: block; position: fixed; z-index: 29; inset: 0; background: rgb(42 33 27 / .45); opacity: 0; visibility: hidden; }
+  /* set at the first opening, so that the closed panel never slides past when the window changes size */
+  .nav-used .nav { transition: transform .22s ease-out, visibility 0s .22s; }
+  .nav-used .nav-shade { transition: opacity .22s, visibility 0s .22s; }
   .nav-open { overflow: hidden; }
   .nav-open .nav { visibility: visible; transform: none; transition: transform .22s ease-out; }
   .nav-open .nav-shade { opacity: 1; visibility: visible; transition: opacity .22s; }

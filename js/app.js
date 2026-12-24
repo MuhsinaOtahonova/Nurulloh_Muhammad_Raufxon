@@ -129,10 +129,11 @@
       shareBar("share share-foot") + "</div></footer>";
   }
   function newsletter() {
-    return '<section class="band"><div class="wrap band-inner">' + star(40, "star band-star") +
+    return '<section class="band"><div class="wrap band-inner">' + 
+      '<span class="band-icon">' + actIcon("mail") + "</span>" +
       '<div class="band-text"><h2>' + esc(t("nlTitle")) + "</h2><p>" + esc(t("nlText")) + "</p></div>" +
       '<form class="nl-form" id="nl-form" novalidate><label class="sr" for="nl-email">' + esc(t("nlPlaceholder")) + "</label>" +
-      '<input id="nl-email" type="email" required placeholder="' + esc(t("nlPlaceholder")) + '"><button type="submit">' + esc(t("nlButton")) + "</button></form></div></section>";
+      '<input id="nl-email" type="email" required autocomplete="email" placeholder="' + esc(t("nlPlaceholder")) + '">' + sendBtn("nlButton") + SEND_NOTE + "</form></div></section>";
   }
 
   /* ---------- views ---------- */
@@ -259,11 +260,17 @@
   var ACT = {
     read: '<path d="M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2zm0 0v13"/>',
     download: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>',
+    send: '<path d="M20.5 4 3.5 10.8l6.3 2.9 2.9 6.3zM9.8 13.7 20.5 4"/>',
+    mail: '<path d="M3.5 6h17v12.5h-17zM3.5 6.5 12 13l8.5-6.5"/>',
     source: '<path d="M10 6H5.5v12.5H18V14M13.5 5H19v5.5M19 5l-8 8"/>'
   };
   function actBtn(kind, url, label) {
     return '<a class="btn act act-' + kind + '" ' + lnk(url) + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ACT[kind] + "</svg>" + esc(t(label)) + "</a>";
   }
+  function actIcon(kind) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ACT[kind] + "</svg>"; }
+  /* the button and the message line under a form that is sent by email */
+  function sendBtn(label) { return '<button type="submit" class="btn act act-send">' + actIcon("send") + "<span>" + esc(t(label)) + "</span></button>"; }
+  var SEND_NOTE = '<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="form-note" role="status" hidden></p>';
   function fileBtn(b) { return b.download ? actBtn("download", b.download, "download") : b.source ? actBtn("source", b.source, "readSource") : ""; }
 
   function viewBooks() {
@@ -730,9 +737,9 @@
       '<h2 class="h-small">' + esc(t("socialTitle")) + "</h2>" + shareBar("share share-big") + socialsList("social-list") + "</div>" +
       '<form class="contact-form" id="contact-form" novalidate>' +
       '<label for="c-name">' + esc(t("fName")) + '</label><input id="c-name" type="text" required>' +
-      '<label for="c-email">' + esc(t("fEmail")) + '</label><input id="c-email" type="email" required>' +
+      '<label for="c-email">' + esc(t("fEmail")) + '</label><input id="c-email" type="email" autocomplete="email" required>' +
       '<label for="c-msg">' + esc(t("fMsg")) + '</label><textarea id="c-msg" rows="6" required></textarea>' +
-      '<button type="submit" class="btn">' + esc(t("fSend")) + "</button></form></section>";
+      sendBtn("fSend") + SEND_NOTE + "</form></section>";
   }
 
   /* the menu is a side panel on phones (see .nav in the narrow-screen styles) */
@@ -740,6 +747,7 @@
     var btn = document.querySelector(".menu-btn");
     if (!btn || (btn.getAttribute("aria-expanded") === "true") === open) return;
     btn.setAttribute("aria-expanded", open);
+    document.documentElement.classList.add("nav-used");
     document.documentElement.classList.toggle("nav-open", open);
     if (open) document.querySelector(".nav-x").focus(); else btn.focus();
   }
@@ -824,15 +832,65 @@
     var el = document.getElementById("email-text"); if (!el) return;
     var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
   }
+  /* ---------- forms: sent to the author's inbox through FormSubmit (formsubmit.co) ----------
+     It works once the author has clicked the link in the confirmation email that the first message triggers. */
+  function formNote(f, kind, text, mail) {
+    var el = f.querySelector(".form-note");
+    el.className = "form-note is-" + kind; el.hidden = !text;
+    el.innerHTML = esc(text) + (mail ? ' <a href="mailto:' + esc(C.author.email) + '">' + esc(C.author.email) + "</a>" : "");
+  }
+  function mailLooksRight(m) { return /^[^\s@,;<>()"]+@([a-z0-9\u00a1-\uffff-]+\.)+[a-z\u00a1-\uffff]{2,}$/i.test(m) && !/\.\.|^\.|\.@/.test(m); }
+  /* does the part after @ exist? Only that part is looked up. When the look-up itself fails, the address passes. */
+  function mailDomainExists(m) {
+    var stop = window.AbortController ? new AbortController() : null;
+    if (stop) setTimeout(function () { stop.abort(); }, 4000);
+    return fetch("https://dns.google/resolve?type=MX&name=" + encodeURIComponent(m.split("@").pop()), stop ? { signal: stop.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return d.Status !== 3 && !(d.Answer || []).some(function (x) { return /^0 \.$/.test(x.data); }); })
+      .catch(function () { return true; });
+  }
+  /* a loose comparison: any part of the name, in either alphabet, found in the address */
+  function nameInMail(name, mail) {
+    var cyr = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "j", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "x", ц: "ts", ч: "c", ш: "s", щ: "s", ъ: "", ы: "i", ь: "", э: "e", ю: "yu", я: "ya", ў: "o", қ: "q", ғ: "g", ҳ: "h" };
+    function flat(s) {
+      return s.toLowerCase().replace(/[\u0400-\u04ff]/g, function (c) { return c in cyr ? cyr[c] : c; }).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/ı/g, "i").replace(/sh|ş/g, "s").replace(/ch/g, "c").replace(/kh/g, "x").replace(/[hx]/g, "h").replace(/[^a-z0-9 ]/g, "");
+    }
+    var box = flat(mail.split("@")[0]).replace(/ /g, "");
+    return flat(name).split(" ").some(function (w) { return w.length > 1 && box.indexOf(w.slice(0, 4)) > -1; });
+  }
+  function sendForm(f, label, data, okText, failText, noMail, withMail) {
+    var btn = f.querySelector(".act-send"), word = btn.querySelector("span");
+    function done(kind, text, mail) {
+      btn.disabled = false; btn.classList.remove("busy"); word.textContent = t(label);
+      formNote(f, kind, text, mail);
+      if (kind === "ok") f.reset();
+    }
+    btn.disabled = true; btn.classList.add("busy"); word.textContent = t("fSending"); formNote(f, "", "");
+    mailDomainExists(data.email).then(function (ok) {
+      if (!ok) { done("bad", noMail); return; }
+      data._template = "table";
+      return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(C.author.email), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== "true") throw new Error("not sent"); }); })
+        .then(function () { done("ok", okText); });
+    }).catch(function () { done("bad", failText, withMail); });
+  }
   document.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (e.target.id === "nl-form") { toast(t("nlDone")); e.target.reset(); }
-    if (e.target.id === "contact-form") {
-      var f = e.target, nm = f.querySelector("#c-name").value.trim(), em = f.querySelector("#c-email").value.trim(), msg = f.querySelector("#c-msg").value.trim();
-      if (!nm || !em || !msg) { f.reportValidity && f.reportValidity(); return; }
-      location.href = "mailto:" + C.author.email + "?subject=" + encodeURIComponent(C.author.name + " — " + nm) + "&body=" + encodeURIComponent(msg + "\n\n" + nm + " <" + em + ">");
-      toast(t("fDone"));
+    var f = e.target, news = f.id === "nl-form";
+    if (!news && f.id !== "contact-form") return;
+    if (f.querySelector(".act-send").disabled || f.querySelector(".honey").value) return;
+    var em = f.querySelector('[type="email"]').value.trim();
+    if (news) {
+      if (!mailLooksRight(em)) { formNote(f, "bad", t("nlBad")); return; }
+      sendForm(f, "nlButton", { _subject: "Yangi obunaçi: " + em, email: em, "Til": lang }, t("nlDone"), t("nlFail"), t("nlBad"));
+      return;
     }
+    var nm = f.querySelector("#c-name").value.trim(), msg = f.querySelector("#c-msg").value.trim();
+    if (!nm || !em || !msg) { formNote(f, "bad", t("fEmpty")); return; }
+    if (!mailLooksRight(em)) { formNote(f, "bad", t("fBadMail")); f.querySelector("#c-email").focus(); return; }
+    if (!nameInMail(nm, em) && f.getAttribute("data-sure") !== nm + em) { f.setAttribute("data-sure", nm + em); formNote(f, "ask", t("fMatch")); return; }
+    sendForm(f, "fSend", { _subject: "Saytdan xabar: " + nm, name: nm, email: em, message: msg }, t("fDone"), t("fFail"), t("fNoMail"), true);
   });
   window.addEventListener("hashchange", render);
   render();
