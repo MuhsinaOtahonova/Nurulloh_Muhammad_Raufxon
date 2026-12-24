@@ -219,14 +219,14 @@
     }).join("") + "</div>";
   }
   /* with max, the rest stays folded behind a "show all" button, so a growing list doesn't stretch the page */
-  var listOpen = false;
-  function moreLabel(n) { return esc(listOpen ? t("showLess") : t("showAll") + " (" + n + ")"); }
-  function linkList(items, max) {
-    var fold = max && items.length > max;
-    return '<ul class="works links"' + (fold ? ' id="fold-list"' : "") + ">" + items.map(function (x, i) {
-      return "<li" + (fold && i >= max ? ' class="extra"' + (listOpen ? "" : " hidden") : "") + '><h3><a ' + lnk(x.url) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "") + "</li>";
+  var listOpen = {};
+  function moreLabel(id, n) { return esc(listOpen[id] ? t("showLess") : t("showAll") + " (" + n + ")"); }
+  function linkList(items, id, max) {
+    var fold = items.length > max, open = !!listOpen[id];
+    return '<ul class="works links"' + (fold ? ' id="' + id + '"' : "") + ">" + items.map(function (x, i) {
+      return "<li" + (fold && i >= max ? ' class="extra"' + (open ? "" : " hidden") : "") + '><h3><a ' + lnk(x.url) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "") + "</li>";
     }).join("") + "</ul>" +
-      (fold ? '<button type="button" class="btn ghost sm more" data-more="' + items.length + '" aria-controls="fold-list" aria-expanded="' + listOpen + '">' + moreLabel(items.length) + "</button>" : "");
+      (fold ? '<button type="button" class="btn ghost sm more" data-more="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + open + '">' + moreLabel(id, items.length) + "</button>" : "");
   }
 
   function pageHead(title, intro) {
@@ -243,8 +243,8 @@
       '<div class="facts"><h2 class="h-small">' + esc(t("factsTitle")) + "</h2><dl>" + facts + "</dl></div></aside></section>" +
       '<section class="wrap"><div class="sec-head"><h2>' + esc(t("timelineTitle")) + '</h2></div><ol class="timeline">' + tl + "</ol></section>" +
       '<div class="wrap">' + divider() + "</div>" +
-      '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("aboutHim")) + "</h2></div>" + linkList(a.aboutHim || [], 4) + "</div>" +
-      '<div><div class="sec-head"><h2>' + esc(t("sources")) + "</h2></div>" + linkList(a.sources || []) + "</div></section>" +
+      '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("aboutHim")) + "</h2></div>" + linkList(a.aboutHim || [], "list-about", 4) + "</div>" +
+      '<div><div class="sec-head"><h2>' + esc(t("sources")) + "</h2></div>" + linkList(a.sources || [], "list-sources", 6) + "</div></section>" +
       newsletter();
   }
 
@@ -422,10 +422,10 @@
     if (c) { activeCat = c.getAttribute("data-cat") || null; render(); return; }
     var m = e.target.closest("[data-more]");
     if (m) {
-      listOpen = !listOpen;
-      Array.prototype.forEach.call(document.querySelectorAll("#fold-list .extra"), function (li) { li.hidden = !listOpen; });
-      m.setAttribute("aria-expanded", listOpen); m.innerHTML = moreLabel(m.getAttribute("data-more"));
-      if (!listOpen) document.getElementById("fold-list").parentNode.scrollIntoView({ block: "nearest" });
+      var id = m.getAttribute("aria-controls"), open = listOpen[id] = !listOpen[id];
+      Array.prototype.forEach.call(document.querySelectorAll("#" + id + " .extra"), function (li) { li.hidden = !open; });
+      m.setAttribute("aria-expanded", open); m.innerHTML = moreLabel(id, m.getAttribute("data-more"));
+      if (!open) document.getElementById(id).parentNode.scrollIntoView({ block: "nearest" });
       return;
     }
     if (e.target.closest("[data-later]")) { toast(t("linkLater")); return; }
