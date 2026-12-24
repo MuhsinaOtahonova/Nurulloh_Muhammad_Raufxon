@@ -222,12 +222,17 @@
   /* with max, the rest stays folded behind a "show all" button, so a growing list doesn't stretch the page */
   var listOpen = {};
   function moreLabel(id, n) { return esc(listOpen[id] ? t("showLess") : t("showAll") + " (" + n + ")"); }
-  function linkList(items, id, max) {
+  function foldList(cls, items, id, max, inner) {
     var fold = items.length > max, open = !!listOpen[id];
-    return '<ul class="works links"' + (fold ? ' id="' + id + '"' : "") + ">" + items.map(function (x, i) {
-      return "<li" + (fold && i >= max ? ' class="extra"' + (open ? "" : " hidden") : "") + '><h3><a ' + lnk(x.url) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "") + "</li>";
+    return '<ul class="' + cls + '"' + (fold ? ' id="' + id + '"' : "") + ">" + items.map(function (x, i) {
+      return "<li" + (fold && i >= max ? ' class="extra"' + (open ? "" : " hidden") : "") + ">" + inner(x) + "</li>";
     }).join("") + "</ul>" +
       (fold ? '<button type="button" class="btn ghost sm more" data-more="' + items.length + '" aria-controls="' + id + '" aria-expanded="' + open + '">' + moreLabel(id, items.length) + "</button>" : "");
+  }
+  function linkList(items, id, max) {
+    return foldList("works links", items, id, max, function (x) {
+      return "<h3><a " + lnk(x.url) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "");
+    });
   }
 
   function pageHead(title, intro) {
@@ -268,21 +273,21 @@
         paras(L(b.desc), badge(b.sample)) +
         '<div class="book-acts">' + (b.read ? actBtn("read", b.read, "read") : "") + fileBtn(b) + "</div></div></article>";
     }).join("");
-    function works(arr) {
-      return '<ul class="works">' + arr.map(function (w) {
-        return "<li><h3>" + (w.link ? "<a " + lnk(w.link) + ">" + esc(w.title) + "</a>" : esc(w.title)) + '</h3><p class="muted">' + esc(L(w.by)) + "</p>" + (w.note ? "<p>" + esc(L(w.note)) + "</p>" : "") + "</li>";
-      }).join("") + "</ul>";
+    function works(arr, id) {
+      return foldList("works", arr, id, 3, function (w) {
+        return "<h3>" + (w.link ? "<a " + lnk(w.link) + ">" + esc(w.title) + "</a>" : esc(w.title)) + '</h3><p class="muted">' + esc(L(w.by)) + "</p>" + (w.note ? "<p>" + esc(L(w.note)) + "</p>" : "");
+      });
     }
     return pageHead(t("booksTitle"), t("booksIntro")) +
       '<section class="wrap"><div class="books">' + list + "</div></section>" +
       '<div class="wrap">' + divider() + "</div>" +
-      '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("translations")) + "</h2></div>" + works(C.translations) + "</div>" +
-      '<div><div class="sec-head"><h2>' + esc(t("screenplays")) + "</h2></div>" + works(C.screenplays) + "</div></section>" +
+      '<section class="wrap works-grid"><div><div class="sec-head"><h2>' + esc(t("translations")) + "</h2></div>" + works(C.translations, "list-translations") + "</div>" +
+      '<div><div class="sec-head"><h2>' + esc(t("screenplays")) + "</h2></div>" + works(C.screenplays, "list-screenplays") + "</div></section>" +
       '<div class="wrap">' + divider() + "</div>" +
-      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("stories")) + '</h2></div><p class="muted">' + esc(t("storiesIntro")) + '</p><ul class="stories">' +
-      (C.stories || []).map(function (x) {
+      '<section class="wrap"><div class="sec-head"><h2>' + esc(t("stories")) + '</h2></div><p class="muted">' + esc(t("storiesIntro")) + '</p>' +
+      foldList("stories", C.stories || [], "list-stories", 15, function (x) {
         var alt = Object.keys(x.alt || {}).map(function (l) { return ' · <a ' + lnk(x.alt[l]) + ' lang="' + l + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</a>"; }).join("");
-        return "<li><a " + lnk(x.url) + ">" + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + alt + "</span></li>"; }).join("") + "</ul></section>" +
+        return "<a " + lnk(x.url) + ">" + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + alt + "</span>"; }) + "</section>" +
       newsletter();
   }
 

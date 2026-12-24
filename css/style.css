@@ -265,7 +265,7 @@ button, input, textarea { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) { .act.busy svg { animation: none; } }
 .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; padding-block: 0 4.6rem; }
 .works li { padding-block: 1.1rem; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: .2rem; }
-.works li[hidden] { display: none; }
+.works li[hidden], .stories li[hidden] { display: none; }
 .more { margin-top: 1.2rem; }
 .works h3 { font-size: 1.25rem; }
 .works h3 a, .video h3 a, .stories a { color: var(--ink); text-decoration: none; }
@@ -274,6 +274,8 @@ button, input, textarea { font-family: inherit; }
 .sec-head + .muted { margin-top: 1rem; }
 .stories { margin: .6rem 0 5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.4rem; }
 .stories li { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
+.stories:has(+ .more) { margin-bottom: 0; }
+.stories + .more { margin-bottom: 5rem; }
 .stories .muted { text-align: right; }
 .stories .muted a { color: var(--accent); }
 
