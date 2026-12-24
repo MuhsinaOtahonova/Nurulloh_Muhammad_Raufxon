@@ -111,7 +111,7 @@
   /* "follow" label with an icon for each social account */
   function shareBar(cls) {
     var links = C.author.socials.filter(function (s) { return s.href; }).map(function (s) {
-      return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.name + (s.handle ? " " + s.handle : "")) + '" aria-label="' + esc(s.name) + '">' + icon(s.name) + "</a>";
+      return '<a class="s-' + esc(s.name.toLowerCase()) + '" href="' + esc(s.href) + '" target="_blank" rel="noopener" title="' + esc(s.name + (s.handle ? " " + s.handle : "")) + '" aria-label="' + esc(s.name) + '">' + icon(s.name) + "</a>";
     }).join("");
     return '<div class="' + cls + '"><span class="share-label">' + esc(t("follow")) + "</span>" + links + "</div>";
   }
@@ -139,19 +139,25 @@
       '<div><a class="j-title" href="' + aHref(a) + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
       '<p class="j-ex">' + esc(L(a.excerpt)) + "</p></div></li>";
   }
-  function eventItem(e) {
+  /* compact: the first few photos and a link to the full Telegram album on the events page (home page) */
+  function eventItem(e, compact) {
     var dm = dayMon(e.date);
     return '<li class="ev"><div class="ev-date"><span class="ev-d">' + (dm.d || dm.y) + '</span><span class="ev-m">' + esc(dm.m) + (dm.d ? " " + dm.y : "") + "</span></div>" +
       '<div class="ev-body"><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div>" +
-      (e.text ? '<p class="ev-text">' + esc(L(e.text)) + "</p>" : "") + evMedia(e) + "</div></li>";
+      (e.text ? '<p class="ev-text">' + esc(L(e.text)) + "</p>" : "") + evMedia(e, compact) + "</div></li>";
   }
   /* event photos (lightbox), optional YouTube video and links */
-  function evMedia(e) {
+  function evMedia(e, compact) {
     var ph = e.photos || [], out = "";
     if (ph.length) {
       out += '<div class="ev-photos">' + ph.map(function (src, i) {
         return '<button type="button" class="ev-ph" data-gal="' + esc(ph.join("|")) + '" data-i="' + i + '" aria-label="' + esc(t("photo") + " " + (i + 1) + "/" + ph.length) + '"><img loading="lazy" src="' + esc(src) + '" alt=""></button>';
       }).join("") + "</div>";
+    }
+    if (compact && e.thumbs) {
+      return out + '<a class="ev-thumbs" href="#events" tabindex="-1" aria-hidden="true">' + e.thumbs.map(function (src) {
+        return '<img loading="lazy" src="' + esc(src) + '" alt="">';
+      }).join("") + '</a><div class="ev-links"><a class="link-arrow" href="#events">' + esc(t("seeMore")) + "</a></div>";
     }
     if (e.tg) out += '<div class="ev-tg" data-tg="' + esc(e.tg) + '"></div>';
     if (e.yt) out += '<div class="ev-video"><button type="button" class="v-thumb" data-yt="' + esc(e.yt) + '" aria-label="' + esc(t("watch") + ": " + L(e.title)) + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + esc(e.yt) + '/hqdefault.jpg" alt=""><span class="v-play" aria-hidden="true"></span></button></div>';
@@ -190,7 +196,7 @@
       '<ul class="journal">' + C.articles.slice(0, 5).map(articleItem).join("") + "</ul></section>" +
       '<section class="wrap two-col">' +
       '<div class="col-main"><div class="sec-head"><h2>' + esc(t(up.length ? "upcoming" : "pastEvents")) + '</h2><a href="#events">' + esc(t("allEvents")) + "</a></div>" +
-      '<ul class="events">' + (up.length ? up : pastEvents()).slice(0, 3).map(eventItem).join("") + "</ul>" +
+      '<ul class="events">' + (up.length ? up : pastEvents()).slice(0, 3).map(function (e) { return eventItem(e, true); }).join("") + "</ul>" +
       '<div class="sec-head mt"><h2>' + esc(t("videos")) + '</h2><a href="#videos">' + esc(t("nav_videos")) + "</a></div>" + videoGrid(C.videos.slice(0, 2)) + "</div>" +
       '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" +
       newsletter();
@@ -328,8 +334,8 @@
   function viewEvents() {
     return pageHead(t("eventsTitle")) +
       '<section class="wrap two-col"><div class="col-main">' +
-      (upcomingEvents().length ? '<div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2></div><ul class="events big">' + upcomingEvents().map(eventItem).join("") + "</ul>" : "") +
-      (pastEvents().length ? '<div class="sec-head' + (upcomingEvents().length ? " mt" : "") + '"><h2>' + esc(t("pastEvents")) + '</h2></div><ul class="events big">' + pastEvents().map(eventItem).join("") + "</ul>" : "") + "</div>" +
+      (upcomingEvents().length ? '<div class="sec-head"><h2>' + esc(t("upcoming")) + '</h2></div><ul class="events big">' + upcomingEvents().map(function (e) { return eventItem(e); }).join("") + "</ul>" : "") +
+      (pastEvents().length ? '<div class="sec-head' + (upcomingEvents().length ? " mt" : "") + '"><h2>' + esc(t("pastEvents")) + '</h2></div><ul class="events big">' + pastEvents().map(function (e) { return eventItem(e); }).join("") + "</ul>" : "") + "</div>" +
       '<aside class="col-side"><div class="sec-head"><h2>' + esc(t("newsTitle")) + "</h2></div>" + newsList(C.news) + "</aside></section>" + newsletter();
   }
 
