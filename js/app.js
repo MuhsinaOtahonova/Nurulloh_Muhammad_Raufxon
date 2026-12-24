@@ -96,9 +96,10 @@
     return '<header class="masthead"><div class="mh-top"><div>' +
       "<" + tag + ' class="mh-name"><a class="logo" href="#home">' + esc(C.author.name) + "</a></" + tag + ">" +
       '<p class="roles">' + esc(t("roles")) + "</p></div>" +
+      '<button type="button" class="menu-btn" data-menu="1" aria-controls="nav" aria-expanded="false" aria-label="' + esc(t("menu")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button>' +
       '<div class="mh-side">' + shareBar("share") +
       '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + sw + "</div></div></div>" +
-      '<nav class="nav" aria-label="Menu">' + nav + "</nav></header>";
+      '<div class="nav-shade" data-menu="0"></div><nav class="nav" id="nav" aria-label="' + esc(t("menu")) + '"><button type="button" class="nav-x" data-menu="0" aria-label="' + esc(t("close")) + '">×</button>' + nav + "</nav></header>";
   }
   var ICONS = {
     Instagram: '<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
@@ -599,6 +600,15 @@
       '<button type="submit" class="btn">' + esc(t("fSend")) + "</button></form></section>";
   }
 
+  /* the menu is a side panel on phones (see .nav in the narrow-screen styles) */
+  function menuOpen(open) {
+    var btn = document.querySelector(".menu-btn");
+    if (!btn || (btn.getAttribute("aria-expanded") === "true") === open) return;
+    btn.setAttribute("aria-expanded", open);
+    document.documentElement.classList.toggle("nav-open", open);
+    if (open) document.querySelector(".nav-x").focus(); else btn.focus();
+  }
+
   /* ---------- router ---------- */
   function currentRoute() {
     var h = (location.hash || "").replace(/^#/, "");
@@ -614,6 +624,7 @@
     if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
     else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, videos: viewVideos, audios: viewAudios, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
+    document.documentElement.classList.remove("nav-open");
     document.getElementById("app").innerHTML = '<div class="page">' + header(route) + '<main id="main">' + view + "</main></div>" + footer();
     /* Telegram post embeds (photo albums) need a real <script> element */
     Array.prototype.forEach.call(document.querySelectorAll("[data-tg]"), function (el) {
@@ -632,7 +643,10 @@
     lastRoute = route;
   }
 
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuOpen(false); });
   document.addEventListener("click", function (e) {
+    var mn = e.target.closest("[data-menu], .nav a");
+    if (mn) menuOpen(mn.getAttribute("data-menu") === "1");
     var b = e.target.closest("[data-lang]");
     if (b) { lang = b.getAttribute("data-lang"); try { localStorage.setItem("site-lang", lang); } catch (err) {} render(); return; }
     var c = e.target.closest("[data-cat]");
