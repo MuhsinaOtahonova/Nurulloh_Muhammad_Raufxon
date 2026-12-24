@@ -243,7 +243,8 @@ window.SITE = {
   },
 
   /* ---------- KITOBLAR / KİTAPLAR ----------
-     image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir. */
+     image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir.
+     flat: true — kapak düz bir görselse (kitabın fotoğrafı değilse) sırt kıvrımı ve sayfa kenarı eklenir. */
   books: [
     {
       id: "bu-kunlar", year: "2016", label: "2011–2013", featured: true, image: "images/covers/bu-kunlar.jpg", color: "#1c3a63",
@@ -259,7 +260,7 @@ window.SITE = {
       link: "https://disk.yandex.com.tr/d/Jymot9Vc3NJatJ", linkLabel: "download"
     },
     {
-      id: "besh-kun", year: "", image: "images/covers/besh-kun.jpg", color: "#3d4a2a",
+      id: "besh-kun", year: "", image: "images/covers/besh-kun.jpg", flat: true, color: "#3d4a2a",
       title: "Beş kun",
       sub: { uz: "", tr: "Beş Gün", en: "Five Days", ru: "Пять дней" },
       genre: { uz: "Kitob", tr: "Kitap", en: "Book", ru: "Книга" },
@@ -275,7 +276,7 @@ window.SITE = {
       link: "https://kh-davron.uz/kutubxona/uzbek/nurulloh-muhammad-raufxon-etakdagi-kulba.html", linkLabel: "readSource"
     },
     {
-      id: "shu-yerlik-kishi", year: "1988", image: "images/archive/shu-yerlik-kishi-muqova.jpg", color: "#25524a",
+      id: "shu-yerlik-kishi", year: "1988", image: "images/archive/shu-yerlik-kishi-muqova.jpg", flat: true, color: "#25524a",
       title: "Şu yerlik kişi",
       sub: { uz: "", tr: "Buralı Bir Adam", en: "A Man from These Parts", ru: "Здешний человек" },
       genre: { uz: "Qissa va hikoyalar", tr: "Uzun öykü ve öyküler", en: "Novellas and stories", ru: "Повести и рассказы" },
