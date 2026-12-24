@@ -118,7 +118,7 @@
   }
   function socialsList(cls) {
     return '<ul class="' + cls + '">' + C.author.socials.map(function (s) {
-      if (s.href) return '<li><a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + '<span class="si">' + icon(s.name) + "</span>" + esc(s.name) + (s.handle ? ' <span class="muted">' + esc(s.handle) + "</span>" : "") + "</a></li>";
+      if (s.href) return '<li><a class="s-' + esc(s.name.toLowerCase()) + '" href="' + esc(s.href) + '" target="_blank" rel="noopener">' + '<span class="si">' + icon(s.name) + "</span>" + esc(s.name) + (s.handle ? ' <span class="muted">' + esc(s.handle) + "</span>" : "") + "</a></li>";
       return '<li><span class="muted"><span class="si">' + icon(s.name) + "</span>" + esc(s.name) + " · " + esc(t("soon")) + "</span></li>";
     }).join("") + "</ul>";
   }
