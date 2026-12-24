@@ -356,14 +356,15 @@
       (notes ? '<div class="bk-notes">' + notes + "</div>" : "") + "</article>" + newsletter();
   }
   var LINE = 29;    // line height in px; the page height is a whole number of lines
-  var bk = null;    // { id, per: pages side by side, step: px per spread, pages, at: first visible page (from 0) }
-  function bkSave() { try { localStorage.setItem("read-" + bk.id, bk.at / bk.pages); } catch (err) {} }
+  var bk = null;    // { id, per: pages side by side, step: px per spread, pages, at: first visible page (from 0),
+                    //   place: how far into the text the reader is, 0 to 1; changes only when they turn a page }
+  function bkSave() { try { localStorage.setItem("read-" + bk.id, bk.place); } catch (err) {} }
   function bkSaved(id) { try { return +localStorage.getItem("read-" + id) || 0; } catch (err) { return 0; } }
   /* lay the text out in page-sized columns; keeps the reader's place when the size changes */
   function bkLayout() {
     var box = document.getElementById("bk"), flow = document.getElementById("bk-flow");
     if (!box || flow.querySelector("[aria-busy]")) return;
-    var id = box.getAttribute("data-id"), place = bk && bk.id === id ? bk.at / bk.pages : bkSaved(id);
+    var id = box.getAttribute("data-id"), place = bk && bk.id === id ? bk.place : bkSaved(id);
     var W = box.querySelector(".bk-view").clientWidth, per = W >= 820 ? 2 : 1, pad = per === 2 ? 56 : W < 480 ? 22 : 48;
     var w = Math.floor((W - 2 * pad * per) / per), room = window.innerHeight - (per === 2 ? 210 : 230);
     box.className = "bk bk-" + per;
@@ -373,12 +374,17 @@
     flow.style.columnWidth = w + "px";
     flow.style.columnGap = 2 * pad + "px";
     var pages = Math.max(1, Math.round((flow.scrollWidth + 2 * pad) / (w + 2 * pad)));
-    bk = { id: id, per: per, step: (w + 2 * pad) * per, pages: pages, at: 0 };
+    bk = { id: id, per: per, step: (w + 2 * pad) * per, pages: pages, at: 0, place: place };
     var range = document.getElementById("bk-range");
     range.max = Math.ceil(pages / per);
-    bkGo(Math.round(place * pages));
+    bkShow(Math.floor(place * pages));
   }
   function bkGo(page) {
+    bkShow(page);
+    bk.place = bk.at ? (bk.at + bk.per / 2) / bk.pages : 0;
+    bkSave();
+  }
+  function bkShow(page) {
     var last = Math.floor((bk.pages - 1) / bk.per) * bk.per;
     bk.at = Math.max(0, Math.min(last, Math.floor(page / bk.per) * bk.per));
     document.getElementById("bk-view").scrollLeft = 0;
@@ -390,7 +396,6 @@
     document.getElementById("bk-range").value = bk.at / bk.per + 1;
     document.querySelector('[data-turn="-1"]').disabled = bk.at === 0;
     document.querySelector('[data-turn="1"]').disabled = bk.at === last;
-    bkSave();
   }
   function bkReady() { return bk && document.getElementById("bk") && !document.querySelector("#bk [aria-busy]"); }
   function bkTurn(dir) { if (bkReady()) bkGo(bk.at + dir * bk.per); }
