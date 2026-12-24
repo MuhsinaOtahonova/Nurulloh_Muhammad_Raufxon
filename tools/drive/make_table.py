@@ -12,6 +12,12 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from alphabet import WORDS
 from schema import EXCEPTIONS, GONE, KEY, NO, ON_SITE, SHOW, SOURCE, STATUS, YES, base_site, columns, items, key, tabs
 
+# folders made by hand before the script; every other row finds its folder or document by its title
+FOLDERS = {
+    "Kitoblar": {"Beş kun": "1FDQeF1VRVAloYgWRXGbUy5zJWAFemJeS", "Bu kunlar": "1-Q0DaOk2q_j5wad3Dgb-QWlReEZgTqg9", "Etakdagi kulba": "1RUKalo376wACGdd0amQKBGO6v_znavp5",
+                 "Şu yerlik kişi": "1A3Wi-L8Srkqj1BAZfKin1os8HSX_TaJg", "Dunyo keng": "1Z5HC5NJA6kGnuUuXp4vbbKQcugSg8Ey7", "Yöl boşida": "1D79EPvGSa4jIYIblxi_AHCT-mZwhYqZ4"},
+    "Tadbirlar": {"2026-10-20": "1GV1BdoRZH3buib5en7I_t_mD6hnSEtOk", "2016-03-12": "1uuUOr2yNU1p5LWophbLY6jL6iG2LnptG"},
+}
 SPARE = 200     # empty rows that are ready to be filled in
 INK, PAPER, RED = "3A2A20", "F4EEE4", "7A1F2B"
 
@@ -71,6 +77,8 @@ def status(tab, cols, r):
         x = of[tab.copy]
         lives = '%s="",%s<>""' % (x, of["extUrl"] if "extUrl" in of else of.get("yt", x)) if tab.copy != "mp3" and tab.copy != "download" else '%s<>"",%s<>"%s",ISERROR(SEARCH("google.com",%s))' % (x, x, ON_SITE, x)
         out = 'IF(AND(%s),"✓ saytda, lekin nusxasi bizda yöq",%s)' % (lives, out)
+        if tab.copy in ("mp3", "download"):
+            out = 'IF(%s="","✓ saytda, lekin fayli hali yöq",%s)' % (x, out)
     if tab.some:
         out = 'IF(AND(%s="",%s),"⚠ hali böş",%s)' % (at[KEY], ",".join('%s=""' % of[f] for f in tab.some), out)
     for head, c, lang in reversed(cols):
@@ -136,7 +144,7 @@ def build(site):
                     continue
                 x.number_format = "@"       # otherwise 2016 or 2016-05 would turn into something else
                 if item:
-                    x.value = (YES if head == SHOW else key(item) if head == KEY else None if head == SOURCE else cell(c, lang, item)) or None
+                    x.value = (YES if head == SHOW else key(item) if head == KEY else FOLDERS.get(tab.name, {}).get(str(item.get("date") or item.get("title"))) if head == SOURCE else cell(c, lang, item)) or None
             if item:
                 ws.row_dimensions[r].height = 48
         ws.conditional_formatting.add("A2:A%d" % last, FormulaRule(formula=['LEFT($A2,1)="⚠"'], font=Font(color="C00000", bold=True)))

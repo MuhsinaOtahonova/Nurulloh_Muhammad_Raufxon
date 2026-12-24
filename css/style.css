@@ -149,6 +149,7 @@ button, input, textarea { font-family: inherit; }
 .ev-ph { padding: 0; border: 0; background: var(--line); cursor: zoom-in; aspect-ratio: 1; overflow: hidden; }
 .ev-ph img { width: 100%; height: 100%; object-fit: cover; }
 .ev-video { margin-top: .8rem; max-width: 26rem; }
+.ev-audio { display: block; width: 100%; max-width: 26rem; margin-top: .8rem; }
 .ev-links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .7rem; }
 .ev-thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-top: .8rem; max-width: 22rem; }
 .ev-thumbs img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }

@@ -23,6 +23,12 @@ import openpyxl
 import requests
 from PIL import Image, ImageCms, ImageOps
 
+try:
+    import pillow_heif      # photos of iPhones
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
+
 from alphabet import Alphabet, russian
 from schema import EXCEPTIONS, KEY, LANGS, NO, ON_SITE, ROOT, SHOW, YES, base_site, columns, items, key, tabs
 
@@ -271,7 +277,13 @@ def word_html(data, keep, latin):
                 s = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (html.escape(look[2]), s) if look[2] else s
             bits += s
         bits, words = bits.strip(), turn(p.text.strip())
+        if bits == "* * *":
+            bits, words = "<hr>", ""
         if not bits:
+            kind = None
+            continue
+        if bits == "<hr>":
+            out.append((bits, words))
             kind = None
             continue
         style = p.style.name if p.style is not None else ""
