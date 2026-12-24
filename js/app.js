@@ -85,7 +85,7 @@
   var NAV = ["home", "about", "books", "articles", "videos", "audios", "events", "contact"];
   function header(route) {
     var text = route.indexOf("article-") === 0 ? findText(route.slice(8)) : null;
-    var base = !text ? (route.indexOf("article-") === 0 ? "articles" : route) : text.kind === "work" ? "books" : text.kind === "about" ? "about" : "articles";
+    var base = !text ? (route.indexOf("article-") === 0 ? "articles" : route.indexOf("book-") === 0 ? "books" : route) : text.kind === "work" ? "books" : text.kind === "about" ? "about" : "articles";
     var nav = NAV.map(function (r) {
       return '<a href="#' + r + '"' + (r === base ? ' aria-current="page"' : "") + ">" + esc(t("nav_" + r)) + "</a>";
     }).join("");
@@ -272,7 +272,12 @@
   /* the button and the message line under a form that is sent by email */
   function sendBtn(label) { return '<button type="submit" class="btn act act-send">' + actIcon("send") + "<span>" + esc(t(label)) + "</span></button>"; }
   var SEND_NOTE = '<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="form-note" role="status" hidden></p>';
-  function fileBtn(b) { return b.download ? actBtn("download", b.download, "download") : b.source ? actBtn("source", b.source, "readSource") : ""; }
+  /* every book has both buttons: without a text "read" opens an empty book, without a file "download" says it is coming */
+  function readBtn(b) { return actBtn("read", b.read || "#book-" + b.id, "read"); }
+  function fileBtn(b) {
+    return (b.download ? actBtn("download", b.download, "download") : '<button type="button" class="btn act act-download" data-soon>' + actIcon("download") + esc(t("download")) + "</button>") +
+      (!b.download && b.source ? actBtn("source", b.source, "readSource") : "");
+  }
 
   function viewBooks() {
     var list = C.books.map(function (b) {
@@ -280,7 +285,7 @@
         '<div class="book-body"><p class="eyebrow">' + esc(bookLabel(b)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
         paras(L(b.desc), badge(b.sample)) +
-        '<div class="book-acts">' + (b.read ? actBtn("read", b.read, "read") : "") + fileBtn(b) + "</div></div></article>";
+        '<div class="book-acts">' + readBtn(b) + fileBtn(b) + "</div></div></article>";
     }).join("");
     function works(arr, id) {
       return foldList("works", arr, id, 3, function (w) {
@@ -361,16 +366,21 @@
       (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + "</a>" : "") +
       (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
       (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "");
-    var book = C.books.filter(function (b) { return b.read === "#article-" + a.id; })[0];
-    return '<article class="wrap reader"><div class="bk-top"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" + (book ? fileBtn(book) : "") + "</div>" +
-      '<div class="bk" id="bk" data-id="' + esc(a.id) + '"><svg class="bk-body" id="bk-body" aria-hidden="true"></svg><div class="bk-sheet" id="bk-sheet">' +
+    var book = a.book || C.books.filter(function (b) { return b.read === "#article-" + a.id; })[0];
+    return '<article class="wrap reader"><div class="bk-top"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" + (book ? '<div class="book-acts">' + fileBtn(book) + "</div>" : "") + "</div>" +
+      '<div class="bk-stage">' + (a.file ? '<div class="bk-side-nav bk-prev">' + turn(-1, "pagePrev", "←") + "</div>" : "") + '<div class="bk" id="bk" data-id="' + esc(a.id) + '"><svg class="bk-body" id="bk-body" aria-hidden="true"></svg><div class="bk-sheet" id="bk-sheet">' +
       '<div class="bk-head" aria-hidden="true"><span>' + esc(C.author.name) + "</span><span>" + esc(L(a.title)) + "</span></div>" +
       '<div class="bk-view" id="bk-view"><div class="bk-flow" id="bk-flow" lang="' + tl + '">' +
       '<header class="bk-title"><h1>' + esc(L(a.title)) + "</h1>" + (a.sub ? '<p class="sub">' + esc(a.sub) + "</p>" : "") + (a.date ? '<p class="eyebrow">' + esc(fmtDate(a.date)) + "</p>" : "") + "</header>" +
-      '<div class="bk-text" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div></div></div>" +
+      '<div class="bk-text" id="text-body" data-file="' + esc(a.file || "") + '"' + (a.file ? ' aria-busy="true"' : "") + '><p class="muted">' + esc(t(a.file ? "loading" : "textSoon")) + "</p></div></div></div>" +
       '<div class="bk-foot" aria-hidden="true"><span id="bk-l"></span><span id="bk-r"></span></div></div><div class="bk-fly" id="bk-fly" aria-hidden="true"></div></div>' +
-      '<div class="bk-nav">' + turn(-1, "pagePrev", "←") + '<input type="range" id="bk-range" min="1" value="1" aria-label="' + esc(t("page")) + '"><span class="bk-count" id="bk-count" aria-live="polite"></span>' + turn(1, "pageNext", "→") + "</div>" +
+      (a.file ? '<div class="bk-side-nav bk-next">' + turn(1, "pageNext", "→") + "</div>" : "") + "</div>" +
+      '<div class="bk-nav"' + (a.file ? "" : " hidden") + '><input type="range" id="bk-range" min="1" value="1" aria-label="' + esc(t("page")) + '"><span class="bk-count" id="bk-count" aria-live="polite"></span></div>' +
       (notes ? '<div class="bk-notes">' + notes + "</div>" : "") + "</article>" + newsletter();
+  }
+  /* a book whose text is not on the site yet: the same open book, still empty */
+  function viewEmptyBook(b) {
+    return viewReader({ id: "book-" + b.id, book: b, title: b.title, sub: L(b.sub), file: "" }, ["#books", t("backBooks")], "");
   }
   var LINE = 29;    // line height in px; the page height is a whole number of lines
   var bk = null;    // { id, per: pages side by side, step: px per spread, pages, at: first visible page (from 0),
@@ -413,8 +423,7 @@
     document.getElementById("bk-r").textContent = r || "";
     document.getElementById("bk-count").textContent = l + (r ? "–" + r : "") + " / " + bk.pages;
     document.getElementById("bk-range").value = bk.at / bk.per + 1;
-    document.querySelector('[data-turn="-1"]').disabled = bk.at === 0;
-    document.querySelector('[data-turn="1"]').disabled = bk.at === last;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-turn]"), function (b) { b.disabled = bk.at === (b.getAttribute("data-turn") === "1" ? last : 0); });
     bkBody(last ? bk.at / last : 1);
   }
   /* the outline of a page lying open: its top and bottom edges sink towards the fold.
@@ -696,7 +705,7 @@
   function loadText(id, done) {
     if (TEXTS[id]) { fillText(id); if (done) done(); return; }
     var sc = document.createElement("script");
-    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=9";
+    sc.src = "texts/" + encodeURIComponent(id) + ".js?v=10";
     sc.onerror = function () { fillText(id); if (done) done(); };
     if (done) sc.onload = done;
     document.head.appendChild(sc);
@@ -858,10 +867,13 @@
   }
 
   /* ---------- router ---------- */
+  function bookById(id) { return C.books.filter(function (b) { return b.id === id; })[0]; }
   function currentRoute() {
     var h = (location.hash || "").replace(/^#/, "");
     if (h === "media") h = "videos"; // old links
     if (h === "social") h = "contact"; // the accounts are listed there
+    var b = /^book-/.test(h) && bookById(h.slice(5));
+    if (b) return /^#article-/.test(b.read || "") ? b.read.slice(1) : h;
     if (NAV.indexOf(h) > -1 || /^article-[\w-]+$/.test(h)) return h;
     return "home";
   }
@@ -870,6 +882,7 @@
     var route = currentRoute();
     var view;
     if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
+    else if (route.indexOf("book-") === 0) view = viewEmptyBook(bookById(route.slice(5)));
     else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, videos: viewVideos, audios: viewAudios, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
     document.documentElement.classList.remove("nav-open");
@@ -882,16 +895,19 @@
       el.appendChild(sc);
     });
     var tb = document.getElementById("text-body");
-    if (tb) loadText(tb.getAttribute("data-file"));
+    if (tb && !tb.getAttribute("data-file")) bkLayout();
+    else if (tb) loadText(tb.getAttribute("data-file"));
     else a4Start();
-    var base = route.indexOf("article-") === 0 ? "articles" : route;
+    var base = route.indexOf("article-") === 0 ? "articles" : route.indexOf("book-") === 0 ? "books" : route;
     var at = route.indexOf("article-") === 0 ? findText(route.slice(8)) : null;
     if (at && at.file) { document.title = L(at.title) + " · " + C.author.name; lastRoute !== route && window.scrollTo(0, 0); lastRoute = route; return; }
-    document.title = (base === "home" ? "" : t("nav_" + base) + " · ") + C.author.name;
+    var empty = route.indexOf("book-") === 0 && bookById(route.slice(5));
+    document.title = (base === "home" ? "" : (empty ? empty.title : t("nav_" + base)) + " · ") + C.author.name;
     if (lastRoute !== null && lastRoute !== route) window.scrollTo(0, 0);
     lastRoute = route;
   }
 
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-soon]")) toast(t("fileSoon")); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuOpen(false); });
   document.addEventListener("click", function (e) {
     var mn = e.target.closest("[data-menu], .nav a");
