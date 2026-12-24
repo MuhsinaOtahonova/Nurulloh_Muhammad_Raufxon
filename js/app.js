@@ -261,6 +261,7 @@
     read: '<path d="M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2zm0 0v13"/>',
     download: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>',
     send: '<path d="M20.5 4 3.5 10.8l6.3 2.9 2.9 6.3zM9.8 13.7 20.5 4"/>',
+    list: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
     mail: '<path d="M3.5 6h17v12.5h-17zM3.5 6.5 12 13l8.5-6.5"/>',
     source: '<path d="M10 6H5.5v12.5H18V14M13.5 5H19v5.5M19 5l-8 8"/>'
   };
@@ -713,22 +714,126 @@
     return pageHead(t("videosTitle"), t("videosIntro")) +
       '<section class="wrap media-sec media-last">' + videoGrid(C.videos || []) + "</section>" + newsletter();
   }
-  function viewAudios() {
-    function item(x) {
-      return '<li><p class="eyebrow">' + esc(x.ch) + ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p>" +
-        '<h3><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a></h3>" +
-        (x.note ? '<p class="muted">' + esc(L(x.note)) + "</p>" : "") +
-        (x.mp3 ? '<audio controls preload="none" src="' + esc(x.mp3) + '"></audio>' :
-          '<p><a class="btn ghost sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(t("listenOn")) + (x.via ? " · " + esc(x.via) : "") + "</a></p>") + "</li>";
-    }
-    var groups = ["talk", "about", "book", "tr"].map(function (g) {
-      var list = (C.audios || []).filter(function (x) { return (x.g || "talk") === g; });
-      if (!list.length) return "";
-      return '<div class="sec-head mt"><h2>' + esc(t("au_" + g)) + '</h2></div><ul class="works audios">' + list.map(item).join("") + "</ul>";
-    }).join("");
-    return pageHead(t("audiosTitle"), t("audiosIntro")) +
-      '<section class="wrap media-sec media-last">' + groups + "</section>" + newsletter();
+  /* ---------- recordings: podcast-like cards in rows that move sideways, a list of all, and one player at the foot ---------- */
+  var au = { el: null, at: -1, frame: 0 };  // at: index of the chosen recording in C.audios
+  function auArt(x) {
+    var n = C.audios.indexOf(x), name = /Saodat/.test(x.title) ? "Saodat asri qissalari" : /Qiyomat/.test(x.title) ? "Qiyomat" : "";
+    if (name) return '<span class="pc-type' + (name.length > 9 ? " alt" : "") + '">' + name + "</span>";
+    if (/^„Bu kunlar/.test(x.title)) return '<img src="images/covers/bu-kunlar.jpg" alt="" loading="lazy">';
+    return '<img src="images/' + (n % 2 ? "author.jpg" : "author-home.jpg") + '" alt="" loading="lazy">';
   }
+  /* a drawn sound wave, always the same for the same title */
+  function auWave(x) {
+    var h = 7, out = "", k;
+    for (k = 0; k < x.title.length; k++) h = (h * 31 + x.title.charCodeAt(k)) >>> 0;
+    for (k = 0; k < 48; k++) { h = (h * 1103 + 12345) % 1000003; out += '<i style="height:' + Math.round(16 + 84 * Math.pow(h % 1000 / 1000, 1.4)) + '%"></i>'; }
+    return '<span class="pc-wave" aria-hidden="true">' + out + "</span>";
+  }
+  function auTime(s) { s = Math.floor(s || 0); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + s % 60).slice(-2); }
+  function auCard(x) {
+    var n = C.audios.indexOf(x);
+    return '<li class="pc" data-au-card="' + n + '"><div class="pc-art">' + auArt(x) + '</div><div class="pc-body"><p class="eyebrow">' + esc(x.ch) + ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p><h3>" + esc(x.title) + "</h3>" +
+      (x.note ? '<p class="muted pc-note">' + esc(L(x.note)) + "</p>" : "") +
+      '<div class="pc-play">' + (x.mp3 ? '<button type="button" class="pc-btn" data-au="' + n + '" aria-label="' + esc(t("listenOn") + ": " + x.title) + '"></button>' + auWave(x) + '<span class="pc-time"></span>'
+        : '<span class="pc-btn" aria-hidden="true"></span>' + auWave(x) + '<span class="pc-soon">' + esc(t("auSoon")) + "</span>") + "</div></div></li>";
+  }
+  function viewAudios() {
+    var all = C.audios || [];
+    var rows = ["talk", "book", "tr", "about"].map(function (g) {
+      var list = all.filter(function (x) { return (x.g || "talk") === g; }), id = "pcs-" + g;
+      if (!list.length) return "";
+      return '<div class="sec-head mt"><h2>' + esc(t("au_" + g)) + '</h2><span class="pc-nav" data-for="' + id + '" hidden><button type="button" class="bk-turn" data-slide="-1" aria-label="' + esc(t("pagePrev")) + '">←</button><button type="button" class="bk-turn" data-slide="1" aria-label="' + esc(t("pageNext")) + '">→</button></span></div>' +
+        '<ul class="pcs" id="' + id + '" tabindex="0" aria-label="' + esc(t("au_" + g)) + '">' + list.map(auCard).join("") + "</ul>";
+    }).join("");
+    return pageHead(t("audiosTitle"), t("audiosIntro")) + '<section class="wrap media-sec media-last">' +
+      '<button type="button" class="btn act pl-tog" id="pl-tog" aria-expanded="false" aria-controls="pl-list">' + actIcon("list") + esc(t("allRec")) + " (" + all.length + ")</button>" +
+      '<ol class="pl-list" id="pl-list" hidden>' + all.map(function (x, n) {
+        var inner = '<span class="pl-n">' + (n + 1) + '</span><span class="pl-title">' + esc(x.title) + '</span><span class="pl-ch">' + esc(x.ch) + '</span><span class="pl-d">' + esc(x.mp3 ? fmtDate(x.date) : t("auSoon")) + "</span>";
+        return "<li>" + (x.mp3 ? '<button type="button" data-au="' + n + '">' + inner + "</button>" : '<div class="pl-off">' + inner + "</div>") + "</li>";
+      }).join("") + "</ol>" + rows + "</section>" + newsletter();
+  }
+  /* arrows of a row: shown when the cards don't all fit */
+  function auArrows() {
+    Array.prototype.forEach.call(document.querySelectorAll(".pc-nav"), function (nav) {
+      var row = document.getElementById(nav.getAttribute("data-for")), max = row.scrollWidth - row.clientWidth;
+      nav.hidden = max < 4;
+      nav.children[0].disabled = row.scrollLeft < 4;
+      nav.children[1].disabled = row.scrollLeft > max - 4;
+    });
+  }
+  /* the player stays while the visitor moves between pages */
+  function auBar() {
+    var bar = document.getElementById("au-bar"), x = C.audios[au.at];
+    if (!bar) { bar = document.createElement("section"); bar.id = "au-bar"; bar.className = "pl"; document.body.appendChild(bar); }
+    if (bar.getAttribute("data-key") === au.at + lang) return;
+    bar.setAttribute("data-key", au.at + lang); bar.setAttribute("aria-label", t("nav_audios"));
+    bar.innerHTML = '<input type="range" id="au-seek" min="0" max="1000" value="0" aria-label="' + esc(t("auSeek")) + '"><div class="pl-art">' + auArt(x) + '</div><div class="pl-t"><b>' + esc(x.title) + "</b><span>" + esc(x.ch) + "</span></div>" +
+      '<button type="button" class="pl-skip" data-skip="-15" aria-label="' + esc(t("auBack")) + '">−15</button><button type="button" class="pc-btn" data-au="' + au.at + '"></button><button type="button" class="pl-skip" data-skip="15" aria-label="' + esc(t("auFwd")) + '">+15</button>' +
+      '<span class="pl-live" aria-hidden="true">' + new Array(57).join("<i></i>") + '</span><span class="pc-time"></span><button type="button" class="pl-x" id="au-close" aria-label="' + esc(t("close")) + '">×</button>';
+  }
+  function auPlay(n) {
+    var a = au.el;
+    if (!a) {
+      a = au.el = new Audio(); a.preload = "none";
+      ["play", "pause", "ended", "timeupdate", "loadedmetadata", "waiting", "playing"].forEach(function (ev) { a.addEventListener(ev, auSync); });
+      a.addEventListener("error", function () { if (au.at > -1) { toast(t("auFail")); auSync(); } });
+    }
+    if (n === au.at && !a.error) { if (a.paused) auStart(); else a.pause(); return; }
+    au.at = n; a.src = C.audios[n].mp3;
+    if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: C.audios[n].title, artist: C.author.name, album: C.audios[n].ch });
+    auStart();
+  }
+  function auStart() { var p = au.el.play(); if (p) p.catch(function () {}); auSync(); } // a failure is reported by the "error" event
+  function auClose() {
+    au.at = -1; au.el.pause(); au.el.removeAttribute("src"); au.el.load();
+    var bar = document.getElementById("au-bar"); if (bar) bar.remove();
+    document.documentElement.classList.remove("has-player"); auSync();
+  }
+  function auSync() {
+    var a = au.el; if (!a) return;
+    var on = !a.paused && !a.error, dur = isFinite(a.duration) ? a.duration : 0, part = dur ? a.currentTime / dur : 0;
+    if (au.at > -1) { auBar(); document.documentElement.classList.add("has-player"); }
+    var time = auTime(a.currentTime) + (dur ? " / " + auTime(dur) : "");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-au]"), function (b) {
+      var mine = +b.getAttribute("data-au") === au.at, x = C.audios[+b.getAttribute("data-au")];
+      b.classList.toggle("is-on", mine); b.classList.toggle("is-playing", mine && on);
+      if (b.classList.contains("pc-btn")) b.setAttribute("aria-label", t(mine && on ? "auPause" : "listenOn") + ": " + x.title);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-au-card]"), function (c) {
+      var mine = +c.getAttribute("data-au-card") === au.at, tm = c.querySelector(".pc-time");
+      c.classList.toggle("on", mine);
+      if (tm) tm.textContent = mine ? time : "";
+      if (mine || c.querySelector(".p")) Array.prototype.forEach.call(c.querySelectorAll(".pc-wave i"), function (i, k) { i.className = mine && k / 48 < part ? "p" : ""; });
+    });
+    var bar = document.getElementById("au-bar");
+    if (bar) {
+      bar.querySelector(".pc-time").textContent = time;
+      var seek = document.getElementById("au-seek"); if (document.activeElement !== seek || !seek.matches(":active")) seek.value = part * 1000;
+      seek.style.setProperty("--part", part * 100 + "%");
+    }
+    if (on && !au.frame && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) au.frame = requestAnimationFrame(auBeat);
+  }
+  /* the moving rhythm. It is drawn, not measured: the radio stations' servers don't let the site read the sound itself */
+  function auBeat() {
+    au.frame = 0;
+    var a = au.el, live = document.querySelectorAll(".pl-live i"), on = a && !a.paused && !a.error && a.readyState > 2, now = a ? a.currentTime : 0;
+    function level(k) { var s = k * .05, r = Math.abs(Math.sin(k * 127.1) * 43758.5) % 1, beat = Math.pow(Math.abs(Math.sin(s * 5.2)), 3); return Math.max(0, Math.sin(s * 1.5) + .62) / 1.62 * (.18 + .5 * beat + .45 * r * (.4 + beat)); }
+    for (var i = 0; i < live.length; i++) live[i].style.height = (on ? 6 + 94 * Math.min(1, level(Math.floor(now / .05) - live.length + i + 200)) : 6) + "%";
+    if (a && !a.paused && !a.error) au.frame = requestAnimationFrame(auBeat);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-au], [data-skip], [data-slide], #au-close, #pl-tog");
+    if (!b) return;
+    if (b.id === "au-close") auClose();
+    else if (b.id === "pl-tog") { var list = document.getElementById("pl-list"); list.hidden = !list.hidden; b.setAttribute("aria-expanded", !list.hidden); }
+    else if (b.hasAttribute("data-au")) auPlay(+b.getAttribute("data-au"));
+    else if (b.hasAttribute("data-skip")) { if (au.el.duration) au.el.currentTime = Math.max(0, Math.min(au.el.duration, au.el.currentTime + +b.getAttribute("data-skip"))); }
+    else { var row = document.getElementById(b.parentNode.getAttribute("data-for")); row.scrollBy({ left: b.getAttribute("data-slide") * row.clientWidth, behavior: "smooth" }); }
+  });
+  document.addEventListener("input", function (e) { if (e.target.id === "au-seek" && au.el.duration) au.el.currentTime = e.target.value / 1000 * au.el.duration; });
+  document.addEventListener("scroll", function (e) { if (e.target.classList && e.target.classList.contains("pcs")) auArrows(); }, true);
+  window.addEventListener("resize", auArrows);
+
   function viewContact() {
     return pageHead(t("contactTitle"), t("contactIntro")) +
       '<section class="wrap contact-grid"><div class="contact-info">' +
@@ -769,6 +874,7 @@
     document.documentElement.lang = lang;
     document.documentElement.classList.remove("nav-open");
     document.getElementById("app").innerHTML = '<div class="page">' + header(route) + '<main id="main">' + view + "</main></div>" + footer();
+    auArrows(); auSync();
     /* Telegram post embeds (photo albums) need a real <script> element */
     Array.prototype.forEach.call(document.querySelectorAll("[data-tg]"), function (el) {
       var sc = document.createElement("script"); sc.async = true; sc.src = "https://telegram.org/js/telegram-widget.js?22";
