@@ -23,7 +23,8 @@
   function today() { var n = new Date(); return n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2); }
   function upcomingEvents() { var td = today(); return C.events.filter(function (e) { return e.date >= td; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
   function pastEvents() { var td = today(); return C.events.filter(function (e) { return e.date < td; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }); }
-  function aHref(a) { return a.url ? esc(a.url) + '" target="_blank" rel="noopener' : "#article-" + a.id; }
+  /* every text opens on this site; where it was first published is named at its foot */
+  function aHref(a) { return a.url || "#article-" + a.id; }
   /* internal links (#...) open in the same tab, external ones in a new tab */
   function lnk(url) { url = String(url || ""); return 'href="' + esc(url) + '"' + (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ""); }
   function when(iso) { return iso ? ' · <time datetime="' + esc(iso) + '">' + esc(fmtDate(iso)) + "</time>" : ""; }
@@ -51,7 +52,7 @@
     return ps.map(function (x, i) { return "<p>" + esc(x) + (i === ps.length - 1 ? (tail || "") : "") + "</p>"; }).join("");
   }
   /* small label above a book title: "label" if set, otherwise "year · genre" */
-  function bookLabel(b) { return b.label ? L(b.label) : (b.year ? b.year + " · " : "") + L(b.genre); }
+  function bookLabel(b) { return b.label ? L(b.label) : [b.year, L(b.genre)].filter(Boolean).join(" · "); }
   function cover(b) {
     if (b.image) {
       var img = '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + '">';
@@ -139,31 +140,33 @@
   /* ---------- views ---------- */
   function articleItem(a) {
     return '<li class="j-item"><time class="j-date" datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
-      '<div><a class="j-title" href="' + aHref(a) + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
+      '<div><a class="j-title" href="' + esc(aHref(a)) + '">' + esc(L(a.title)) + "</a>" + badge(a.sample) +
       '<p class="j-ex">' + esc(L(a.excerpt)) + "</p></div></li>";
   }
   /* compact: the first few photos and a link to the full Telegram album on the events page (home page) */
   function eventItem(e, compact) {
     var dm = dayMon(e.date);
     return '<li class="ev"><div class="ev-date"><span class="ev-d">' + (dm.d || dm.y) + '</span><span class="ev-m">' + esc(dm.m) + (dm.d ? " " + dm.y : "") + "</span></div>" +
-      '<div class="ev-body"><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + esc(L(e.city)) + " · " + esc(L(e.venue)) + "</div>" +
+      '<div class="ev-body"><div class="ev-title">' + esc(L(e.title)) + badge(e.sample) + '</div><div class="muted small">' + [L(e.city), L(e.venue)].filter(Boolean).map(esc).join(" · ") + "</div>" +
       (e.text ? '<p class="ev-text">' + esc(L(e.text)) + "</p>" : "") + evMedia(e, compact) + "</div></li>";
   }
   /* event photos (lightbox), optional YouTube video and links */
   function evMedia(e, compact) {
-    var ph = e.photos || [], out = "";
+    var ph = e.photos || [], out = "", few = compact && ph.length > 4;
     if (ph.length) {
-      out += '<div class="ev-photos">' + ph.map(function (src, i) {
+      out += '<div class="ev-photos">' + (few ? ph.slice(0, 4) : ph).map(function (src, i) {
         return '<button type="button" class="ev-ph" data-gal="' + esc(ph.join("|")) + '" data-i="' + i + '" aria-label="' + esc(t("photo") + " " + (i + 1) + "/" + ph.length) + '"><img loading="lazy" src="' + esc(src) + '" alt=""></button>';
       }).join("") + "</div>";
     }
+    if (few) return out + '<div class="ev-links"><a class="link-arrow" href="#events">' + esc(t("seeMore")) + "</a></div>";
     if (compact && e.thumbs) {
       return out + '<a class="ev-thumbs" href="#events" tabindex="-1" aria-hidden="true">' + e.thumbs.map(function (src) {
         return '<img loading="lazy" src="' + esc(src) + '" alt="">';
       }).join("") + '</a><div class="ev-links"><a class="link-arrow" href="#events">' + esc(t("seeMore")) + "</a></div>";
     }
     if (e.tg) out += '<div class="ev-tg" data-tg="' + esc(e.tg) + '"></div>';
-    if (e.yt) out += '<div class="ev-video"><button type="button" class="v-thumb" data-yt="' + esc(e.yt) + '" aria-label="' + esc(t("watch") + ": " + L(e.title)) + '"><img loading="lazy" src="https://i.ytimg.com/vi/' + esc(e.yt) + '/hqdefault.jpg" alt=""><span class="v-play" aria-hidden="true"></span></button></div>';
+    (e.videos || (e.yt ? [{ yt: e.yt }] : [])).forEach(function (v) { out += '<div class="ev-video">' + vThumb(v, L(e.title)) + "</div>"; });
+    (e.audios || []).forEach(function (src) { out += '<audio class="ev-audio" controls preload="none" src="' + esc(src) + '"></audio>'; });
     var links = (e.links || []).map(function (l) { return '<a class="link-arrow" ' + lnk(l.url) + ">" + esc(L(l.label)) + "</a>"; }).join("");
     if (links) out += '<div class="ev-links">' + links + "</div>";
     return out;
@@ -212,12 +215,17 @@
       return '<li><time class="j-date" datetime="' + n.date + '">' + esc(fmtDate(n.date)) + "</time><p>" + esc(L(n.text)) + "</p></li>";
     }).join("") + "</ul>";
   }
+  /* v.file: our own copy in Drive, played first; v.yt: the same video on YouTube; v.poster: its picture kept on this site */
+  function vThumb(v, title) {
+    var img = v.poster || (v.file ? "https://drive.google.com/thumbnail?id=" + encodeURIComponent(v.file) + "&sz=w800" : "https://i.ytimg.com/vi/" + encodeURIComponent(v.yt) + "/hqdefault.jpg");
+    return '<button type="button" class="v-thumb" data-' + (v.file ? 'file-id="' + esc(v.file) : 'yt="' + esc(v.yt)) + '" aria-label="' + esc(t("watch") + ": " + title) + '">' +
+      '<img loading="lazy" src="' + esc(img) + '" alt=""><span class="v-play" aria-hidden="true"></span></button>';
+  }
   function videoGrid(items) {
     return '<div class="videos">' + items.map(function (v) {
-      return '<figure class="video"><button type="button" class="v-thumb" data-yt="' + esc(v.yt) + '" aria-label="' + esc(t("watch") + ": " + v.title) + '">' +
-        '<img loading="lazy" src="https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg" alt=""><span class="v-play" aria-hidden="true"></span></button>' +
-        '<figcaption><p class="eyebrow">' + esc(v.ch) + ' · <time datetime="' + v.date + '">' + esc(fmtDate(v.date)) + "</time></p>" +
-        '<h3><a href="https://www.youtube.com/watch?v=' + esc(v.yt) + '" target="_blank" rel="noopener">' + esc(v.title) + "</a></h3>" +
+      return '<figure class="video">' + vThumb(v, v.title) +
+        '<figcaption><p class="eyebrow">' + (v.ch ? esc(v.ch) + " · " : "") + '<time datetime="' + v.date + '">' + esc(fmtDate(v.date)) + "</time></p>" +
+        "<h3>" + esc(L(v.title)) + "</h3>" +
         (v.note ? '<p class="muted">' + esc(L(v.note)) + "</p>" : "") + "</figcaption></figure>";
     }).join("") + "</div>";
   }
@@ -233,7 +241,7 @@
   }
   function linkList(items, id, max) {
     return foldList("works links", items, id, max, function (x) {
-      return "<h3><a " + lnk(x.url) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "");
+      return "<h3><a " + lnk(aHref(x)) + ">" + esc(x.title || x.name) + "</a></h3>" + (x.by ? '<p class="muted">' + esc(x.by) + (x.date ? " · " + esc(x.date) : "") + "</p>" : "");
     });
   }
 
@@ -262,8 +270,7 @@
     download: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>',
     send: '<path d="M20.5 4 3.5 10.8l6.3 2.9 2.9 6.3zM9.8 13.7 20.5 4"/>',
     list: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
-    mail: '<path d="M3.5 6h17v12.5h-17zM3.5 6.5 12 13l8.5-6.5"/>',
-    source: '<path d="M10 6H5.5v12.5H18V14M13.5 5H19v5.5M19 5l-8 8"/>'
+    mail: '<path d="M3.5 6h17v12.5h-17zM3.5 6.5 12 13l8.5-6.5"/>'
   };
   function actBtn(kind, url, label) {
     return '<a class="btn act act-' + kind + '" ' + lnk(url) + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ACT[kind] + "</svg>" + esc(t(label)) + "</a>";
@@ -272,7 +279,7 @@
   /* the button and the message line under a form that is sent by email */
   function sendBtn(label) { return '<button type="submit" class="btn act act-send">' + actIcon("send") + "<span>" + esc(t(label)) + "</span></button>"; }
   var SEND_NOTE = '<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="form-note" role="status" hidden></p>';
-  function fileBtn(b) { return b.download ? actBtn("download", b.download, "download") : b.source ? actBtn("source", b.source, "readSource") : ""; }
+  function fileBtn(b) { return b.download ? actBtn("download", b.download, "download") : ""; }
 
   function viewBooks() {
     var list = C.books.map(function (b) {
@@ -296,7 +303,7 @@
       '<section class="wrap"><div class="sec-head"><h2>' + esc(t("stories")) + '</h2></div><p class="muted">' + esc(t("storiesIntro")) + '</p>' +
       foldList("stories", C.stories || [], "list-stories", 15, function (x) {
         var alt = Object.keys(x.alt || {}).map(function (l) { return ' · <a ' + lnk(x.alt[l]) + ' lang="' + l + '" title="' + esc(C.ui[l].langName) + '">' + esc(C.ui[l].langShort) + "</a>"; }).join("");
-        return "<a " + lnk(x.url) + ">" + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + alt + "</span>"; }) + "</section>" +
+        return "<a " + lnk(aHref(x)) + ">" + esc(x.title) + '</a><span class="muted small">' + esc(L(C.storyGenres[x.g])) + alt + "</span>"; }) + "</section>" +
       newsletter();
   }
 
@@ -309,26 +316,30 @@
       cats.map(function (c) { return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === activeCat) + '">' + esc(c) + "</button>"; }).join("");
     var cards = C.articles.filter(function (a) { return !activeCat || L(a.cat) === activeCat; }).map(function (a) {
       return '<article class="card"><p class="eyebrow">' + esc(L(a.cat)) + when(a.date) + "</p>" +
-        '<h2><a href="' + aHref(a) + '">' + esc(L(a.title)) + "</a></h2>" +
+        '<h2><a href="' + esc(aHref(a)) + '">' + esc(L(a.title)) + "</a></h2>" +
         "<p>" + esc(L(a.excerpt)) + "</p>" +
-        '<div class="card-foot"><a class="link-arrow" href="' + aHref(a) + '">' + esc(t(a.url ? "readSource" : "read")) + "</a>" + (a.src ? '<span class="muted small">' + esc(a.src.length > 60 ? a.src.slice(0, 58).replace(/[\s,]+\S*$/, "") + "…" : a.src) + "</span>" : "") + badge(a.sample) + "</div></article>";
+        '<div class="card-foot"><a class="link-arrow" href="' + esc(aHref(a)) + '">' + esc(t("read")) + "</a>" + (a.src ? '<span class="muted small">' + esc(a.src.length > 60 ? a.src.slice(0, 58).replace(/[\s,]+\S*$/, "") + "…" : a.src) + "</span>" : "") + badge(a.sample) + "</div></article>";
     }).join("");
     return pageHead(t("articlesTitle"), t("articlesIntro")) +
       '<section class="wrap"><div class="chips" role="group">' + chips + '</div><div class="cards">' + cards + "</div></section>" + newsletter();
   }
 
   function findText(id) {
-    return C.articles.filter(function (x) { return x.id === id; })[0] || (C.works || []).filter(function (x) { return x.id === id; })[0];
+    function by(list) { return (list || []).filter(function (x) { return x.id === id; })[0]; }
+    var a = by(C.articles) || by(C.works), st = !a && by(C.stories), about = !a && !st && by(C.about.aboutHim);
+    /* a story or a text about the author whose full text isn't here yet: a page with its details and its source */
+    if (st || about) return { id: id, kind: st ? "work" : "about", title: (st || about).title, by: (st || about).by, date: (st || about).date, src: (st || about).src, extUrl: (st || about).extUrl };
+    return a;
   }
   function viewArticle(id) {
     var a = findText(id);
-    if (!a || a.url || !(a.file || C.articleBody)) return viewArticles();
+    if (!a) return viewArticles();
     var back = a.kind === "work" ? ["#books", t("backBooks")] : a.kind === "about" ? ["#about", t("backAbout")] : ["#articles", t("back")];
     var eyebrow = a.cat ? esc(L(a.cat)) + when(a.date) : (a.by ? esc(a.by) + when(a.date) : (a.date ? '<time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" : ""));
     var others = C.articles.filter(function (x) { return x.id !== id; }).slice(0, 3);
     var body = a.file
       ? '<div class="sheet-text" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div>"
-      : '<div class="sheet-text">' + L(C.articleBody).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+      : a.extUrl ? '<div class="sheet-text"><p class="muted">' + esc(t("textLater")) + "</p></div>" : "";
     var tl = a.lang || "uz";
     var st = (C.stories || []).filter(function (x) { return x.url === "#article-" + id; })[0];
     var altUrl = st && st.alt && st.alt[lang];
@@ -342,10 +353,9 @@
       (a.file && tl !== lang ? '<p class="muted small">' + esc(t("textIn_" + tl)) + "</p>" : "") +
       (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + "</a>" : "") + "</header>" +
       body +
-      (a.src || a.extUrl || !a.file ? '<footer class="sheet-end">' +
+      (a.src || a.extUrl ? '<footer class="sheet-end">' +
         (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
-        (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "") +
-        (a.file ? "" : '<p class="signature">— ' + esc(C.author.name) + "</p>") + "</footer>" : "") +
+        (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "") + "</footer>" : "") +
       "</div></div></div></article>" +
       '<div class="wrap">' + divider() + '</div><section class="wrap"><div class="sec-head"><h2>' + esc(t("fromJournal")) + '</h2></div><ul class="journal">' + others.map(articleItem).join("") + "</ul></section>" +
       newsletter();
@@ -732,7 +742,7 @@
   function auTime(s) { s = Math.floor(s || 0); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ":" + ("0" + m).slice(-2) : m) + ":" + ("0" + s % 60).slice(-2); }
   function auCard(x) {
     var n = C.audios.indexOf(x);
-    return '<li class="pc" data-au-card="' + n + '"><div class="pc-art">' + auArt(x) + '</div><div class="pc-body"><p class="eyebrow">' + esc(x.ch) + ' · <time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p><h3>" + esc(x.title) + "</h3>" +
+    return '<li class="pc" data-au-card="' + n + '"><div class="pc-art">' + auArt(x) + '</div><div class="pc-body"><p class="eyebrow">' + (x.ch ? esc(x.ch) + " · " : "") + '<time datetime="' + x.date + '">' + esc(fmtDate(x.date)) + "</time></p><h3>" + esc(x.title) + "</h3>" +
       (x.note ? '<p class="muted pc-note">' + esc(L(x.note)) + "</p>" : "") +
       '<div class="pc-play">' + (x.mp3 ? '<button type="button" class="pc-btn" data-au="' + n + '" aria-label="' + esc(t("listenOn") + ": " + x.title) + '"></button>' + auWave(x) + '<span class="pc-time"></span>'
         : '<span class="pc-btn" aria-hidden="true"></span>' + auWave(x) + '<span class="pc-soon">' + esc(t("auSoon")) + "</span>") + "</div></div></li>";
@@ -925,8 +935,8 @@
     if (e.target.closest("[data-later]")) { toast(t("linkLater")); return; }
     var g = e.target.closest("[data-gal]");
     if (g) { openGallery(g.getAttribute("data-gal").split("|"), +g.getAttribute("data-i")); return; }
-    var v = e.target.closest("[data-yt]");
-    if (v) { var id = v.getAttribute("data-yt"); var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1"; f.title = v.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; v.replaceWith(f); return; }
+    var v = e.target.closest("[data-yt], [data-file-id]");
+    if (v) { var id = v.getAttribute("data-yt"), own = v.getAttribute("data-file-id"); var f = document.createElement("iframe"); f.src = own ? "https://drive.google.com/file/d/" + encodeURIComponent(own) + "/preview" : "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1"; f.title = v.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; v.replaceWith(f); return; }
     if (e.target.closest("#copy-email")) {
       var txt = C.author.email;
       try {
