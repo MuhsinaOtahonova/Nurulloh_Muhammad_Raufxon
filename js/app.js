@@ -318,23 +318,26 @@
     var eyebrow = a.cat ? esc(L(a.cat)) + when(a.date) : (a.by ? esc(a.by) + when(a.date) : (a.date ? '<time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" : ""));
     var others = C.articles.filter(function (x) { return x.id !== id; }).slice(0, 3);
     var body = a.file
-      ? '<div class="prose" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div>"
-      : '<div class="prose">' + L(C.articleBody).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
+      ? '<div class="sheet-text" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div>"
+      : '<div class="sheet-text">' + L(C.articleBody).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div>";
     var tl = a.lang || "uz";
     var st = (C.stories || []).filter(function (x) { return x.url === "#article-" + id; })[0];
     var altUrl = st && st.alt && st.alt[lang];
     if (a.kind === "work" && a.file) return viewReader(a, back, altUrl);
-    return '<article class="wrap post"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" +
-      (eyebrow ? '<p class="eyebrow">' + eyebrow + "</p>" : "") +
+    return '<article class="paper"><div class="wrap paper-top"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a></div>" +
+      '<div class="desk" id="a4"><div class="sheet"><div class="sheet-in">' +
+      '<header class="sheet-head">' + (eyebrow ? '<p class="eyebrow">' + eyebrow + "</p>" : "") +
       "<h1" + (a.lang && a.lang !== "uz" ? ' lang="' + a.lang + '"' : "") + ">" + esc(L(a.title)) + "</h1>" + badge(a.sample) +
       (a.sub ? '<p class="sub">' + esc(a.sub) + "</p>" : "") +
       (!a.auto && a.excerpt ? '<p class="lede">' + esc(L(a.excerpt)) + "</p>" : "") +
       (a.file && tl !== lang ? '<p class="muted small">' + esc(t("textIn_" + tl)) + "</p>" : "") +
-      (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + "</a>" : "") +
+      (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + "</a>" : "") + "</header>" +
       body +
-      (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
-      (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "") +
-      (a.file ? "" : '<p class="signature">— ' + esc(C.author.name) + "</p>") + "</article>" +
+      (a.src || a.extUrl || !a.file ? '<footer class="sheet-end">' +
+        (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
+        (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "") +
+        (a.file ? "" : '<p class="signature">— ' + esc(C.author.name) + "</p>") + "</footer>" : "") +
+      "</div></div></div></article>" +
       '<div class="wrap">' + divider() + '</div><section class="wrap"><div class="sec-head"><h2>' + esc(t("fromJournal")) + '</h2></div><ul class="journal">' + others.map(articleItem).join("") + "</ul></section>" +
       newsletter();
   }
@@ -427,6 +430,109 @@
     bkGo(bk.at + Math.ceil(e.target.scrollLeft / bk.step) * bk.per);
   }, true);
 
+  /* ---------- articles: A4 sheets one under another, read by scrolling down (one long sheet on phones) ---------- */
+  var a4 = null;    // { box, parts: the untouched blocks of the article in order, narrow }
+  function a4Narrow() { return window.matchMedia("(max-width: 860px)").matches; }
+  function a4Start() {
+    var box = document.getElementById("a4");
+    if (!box || box.querySelector("[aria-busy]")) return;
+    var parts = [], page = box.querySelector(".sheet-in");
+    Array.prototype.forEach.call(page.children, function (el) {
+      if (!el.classList.contains("sheet-text")) { parts.push(el); return; }
+      Array.prototype.forEach.call(el.childNodes, function (n) {
+        if (n.nodeType === 1) parts.push(n);
+        else if (n.nodeType === 3 && n.textContent.trim()) { var p = document.createElement("p"); p.textContent = n.textContent; parts.push(p); }
+      });
+    });
+    a4 = { box: box, parts: parts };
+    /* a picture takes its place on a sheet only once its size is known */
+    parts.forEach(function (el) {
+      Array.prototype.forEach.call(el.tagName === "IMG" ? [el] : el.querySelectorAll("img"), function (im) {
+        var probe = new Image();
+        probe.onload = function () { im.width = probe.naturalWidth; im.height = probe.naturalHeight; if (a4 && a4.box === box) a4Layout(); };
+        probe.src = im.src; im.removeAttribute("loading");
+      });
+    });
+    a4Layout();
+    if (document.fonts) document.fonts.ready.then(function () { if (a4 && a4.box === box) a4Layout(); });
+  }
+  function a4Layout() {
+    if (!document.contains(a4.box)) { a4 = null; return; }
+    var y = window.scrollY, narrow = a4.narrow = a4Narrow(), sheets = document.createElement("div"), page;
+    a4.box.style.minHeight = a4.box.offsetHeight + "px"; // keeps the scroll position while the sheets are rebuilt
+    a4.box.textContent = "";
+    a4.box.appendChild(sheets);
+    function add() {
+      var sh = document.createElement("div"); sh.className = "sheet" + (narrow ? " sheet-long" : "");
+      page = document.createElement("div"); page.className = "sheet-in";
+      sh.appendChild(page); sheets.appendChild(sh);
+    }
+    add();
+    a4.parts.forEach(function (part) {
+      var el = part.cloneNode(true);
+      page.appendChild(el);
+      while (!narrow && el && el.getBoundingClientRect().bottom > page.getBoundingClientRect().bottom + 1) {
+        var rest = a4Split(el, page.getBoundingClientRect().bottom);
+        if (!rest) {
+          if (el === page.firstChild) break; // nothing smaller to move
+          rest = document.createDocumentFragment();
+          var before = el.previousElementSibling;
+          if (before && before !== page.firstChild && a4Heading(before)) rest.appendChild(before);
+          rest.appendChild(el);
+        } else el = rest;
+        add();
+        page.appendChild(rest);
+      }
+    });
+    var all = sheets.children;
+    if (all.length > 1) Array.prototype.forEach.call(all, function (sh, i) {
+      var n = document.createElement("p"); n.className = "sheet-no"; n.textContent = i + 1 + " / " + all.length;
+      n.setAttribute("aria-label", t("page") + " " + n.textContent); sh.appendChild(n);
+    });
+    a4.box.style.minHeight = "";
+    if (window.scrollY !== y) window.scrollTo(0, y);
+  }
+  /* a heading, or a short paragraph wholly in bold, stays with the text that follows it */
+  function a4Heading(el) {
+    var one = el.children.length === 1 && el.firstElementChild;
+    return /^H\d$/.test(el.tagName) || !!one && one.tagName === "STRONG" && el.textContent.length < 120 && one.textContent.trim() === el.textContent.trim();
+  }
+  /* cut a block at the last line that fits above `limit`; returns the part for the next sheet, or null if it can't be cut */
+  function a4Split(el, limit) {
+    if (!/^(P|UL|OL|BLOCKQUOTE|DIV)$/.test(el.tagName)) return null;
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [], total = 0, n, r = document.createRange();
+    while ((n = walk.nextNode())) { texts.push([n, total]); total += n.length; }
+    function spot(i) { var k = texts.length - 1; while (k && texts[k][1] > i) k--; return [texts[k][0], i - texts[k][1]]; }
+    /* a collapsed space has no box of its own, so look on to the next letter that has one */
+    function rect(i) {
+      for (; i < total; i++) { var s = spot(i), q; r.setStart(s[0], s[1]); r.setEnd(s[0], s[1] + 1); q = r.getClientRects(); if (q.length && q[q.length - 1].width) return q[q.length - 1]; }
+      return null;
+    }
+    function firstBelow(y) {
+      var lo = 0, hi = total;
+      while (lo < hi) { var mid = lo + hi >> 1, q = rect(mid); if (!q || q.bottom > y) hi = mid; else lo = mid + 1; }
+      return lo;
+    }
+    if (!total) return null;
+    var line = parseFloat(getComputedStyle(el).lineHeight), box = el.getBoundingClientRect(), at = firstBelow(limit), cut = rect(at);
+    if (!cut) return null;
+    /* never a single line alone at the head or the foot of a sheet */
+    if (box.bottom - cut.top < line * 1.5) { at = firstBelow(cut.top - line * .5); cut = rect(at); }
+    if (!at || !cut || cut.top - box.top < line * 1.5 && el !== el.parentNode.firstChild) return null;
+    var s = spot(at), tail = document.createRange();
+    tail.setStart(s[0], s[1]); tail.setEndAfter(el);
+    var atBreak = !s[1] && s[0].previousSibling && s[0].previousSibling.nodeName === "BR", rest = tail.extractContents().firstChild;
+    rest.classList.add("cont");
+    if (el.tagName === "P" && !atBreak) el.classList.add("cut");
+    if (/^[OU]L$/.test(el.tagName)) {
+      var last = el.lastElementChild, whole = last && !last.textContent.trim();
+      if (whole) last.remove(); else if (rest.firstElementChild) rest.firstElementChild.style.listStyle = "none";
+      if (el.tagName === "OL") rest.start = el.start + el.children.length - (whole ? 0 : 1);
+    }
+    return rest;
+  }
+  window.addEventListener("resize", function () { if (a4 && a4.narrow !== a4Narrow()) a4Layout(); });
+
   /* ---------- full texts (texts/<id>.js, loaded on demand) ---------- */
   var TEXTS = {};
   function fillText(id) {
@@ -440,7 +546,7 @@
       bkLayout();
       if (document.fonts) document.fonts.ready.then(bkLayout);
       Array.prototype.forEach.call(el.querySelectorAll("img"), function (im) { im.loading = "eager"; im.addEventListener("load", bkLayout); });
-    }
+    } else a4Start();
   }
   window.SITE_TEXT = function (id, data) { TEXTS[id] = data; fillText(id); };
   function loadText(id, done) {
@@ -521,6 +627,7 @@
     });
     var tb = document.getElementById("text-body");
     if (tb) loadText(tb.getAttribute("data-file"));
+    else a4Start();
     var base = route.indexOf("article-") === 0 ? "articles" : route;
     var at = route.indexOf("article-") === 0 ? findText(route.slice(8)) : null;
     if (at && at.file) { document.title = L(at.title) + " · " + C.author.name; lastRoute !== route && window.scrollTo(0, 0); lastRoute = route; return; }
