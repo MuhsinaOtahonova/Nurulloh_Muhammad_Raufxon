@@ -84,7 +84,8 @@
   /* ---------- header / footer ---------- */
   var NAV = ["home", "about", "books", "articles", "videos", "audios", "social", "events", "contact"];
   function header(route) {
-    var base = route.indexOf("article-") === 0 ? "articles" : route;
+    var text = route.indexOf("article-") === 0 ? findText(route.slice(8)) : null;
+    var base = !text ? (route.indexOf("article-") === 0 ? "articles" : route) : text.kind === "work" ? "books" : text.kind === "about" ? "about" : "articles";
     var nav = NAV.map(function (r) {
       return '<a href="#' + r + '"' + (r === base ? ' aria-current="page"' : "") + ">" + esc(t("nav_" + r)) + "</a>";
     }).join("");
@@ -306,6 +307,7 @@
     var tl = a.lang || "uz";
     var st = (C.stories || []).filter(function (x) { return x.url === "#article-" + id; })[0];
     var altUrl = st && st.alt && st.alt[lang];
+    if (a.kind === "work" && a.file) return viewReader(a, back, altUrl);
     return '<article class="wrap post"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" +
       (eyebrow ? '<p class="eyebrow">' + eyebrow + "</p>" : "") +
       "<h1" + (a.lang && a.lang !== "uz" ? ' lang="' + a.lang + '"' : "") + ">" + esc(L(a.title)) + "</h1>" + badge(a.sample) +
@@ -321,6 +323,88 @@
       newsletter();
   }
 
+  /* ---------- book reader: an open book, two pages side by side (one on narrow screens) ---------- */
+  function viewReader(a, back, altUrl) {
+    var tl = a.lang || "uz";
+    function turn(dir, key, sign) {
+      return '<button type="button" class="bk-turn" data-turn="' + dir + '" aria-label="' + esc(t(key)) + '" title="' + esc(t(key)) + '">' + sign + "</button>";
+    }
+    var notes = (a.lang && tl !== lang ? '<p class="muted small">' + esc(t("textIn_" + tl)) + "</p>" : "") +
+      (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + "</a>" : "") +
+      (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
+      (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "");
+    return '<article class="wrap reader"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" +
+      '<div class="bk" id="bk" data-id="' + esc(a.id) + '"><div class="bk-sheet">' +
+      '<div class="bk-head" aria-hidden="true"><span>' + esc(C.author.name) + "</span><span>" + esc(L(a.title)) + "</span></div>" +
+      '<div class="bk-view" id="bk-view"><div class="bk-flow" id="bk-flow" lang="' + tl + '">' +
+      '<header class="bk-title"><h1>' + esc(L(a.title)) + "</h1>" + (a.sub ? '<p class="sub">' + esc(a.sub) + "</p>" : "") + (a.date ? '<p class="eyebrow">' + esc(fmtDate(a.date)) + "</p>" : "") + "</header>" +
+      '<div class="bk-text" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div></div></div>" +
+      '<div class="bk-foot" aria-hidden="true"><span id="bk-l"></span><span id="bk-r"></span></div></div></div>' +
+      '<div class="bk-nav">' + turn(-1, "pagePrev", "←") + '<input type="range" id="bk-range" min="1" value="1" aria-label="' + esc(t("page")) + '"><span class="bk-count" id="bk-count" aria-live="polite"></span>' + turn(1, "pageNext", "→") + "</div>" +
+      (notes ? '<div class="bk-notes">' + notes + "</div>" : "") + "</article>" + newsletter();
+  }
+  var LINE = 29;    // line height in px; the page height is a whole number of lines
+  var bk = null;    // { id, per: pages side by side, step: px per spread, pages, at: first visible page (from 0) }
+  function bkSave() { try { localStorage.setItem("read-" + bk.id, bk.at / bk.pages); } catch (err) {} }
+  function bkSaved(id) { try { return +localStorage.getItem("read-" + id) || 0; } catch (err) { return 0; } }
+  /* lay the text out in page-sized columns; keeps the reader's place when the size changes */
+  function bkLayout() {
+    var box = document.getElementById("bk"), flow = document.getElementById("bk-flow");
+    if (!box || flow.querySelector("[aria-busy]")) return;
+    var id = box.getAttribute("data-id"), place = bk && bk.id === id ? bk.at / bk.pages : bkSaved(id);
+    var W = box.querySelector(".bk-view").clientWidth, per = W >= 820 ? 2 : 1, pad = per === 2 ? 56 : W < 480 ? 22 : 48;
+    var w = Math.floor((W - 2 * pad * per) / per), room = window.innerHeight - (per === 2 ? 210 : 230);
+    box.className = "bk bk-" + per;
+    box.style.setProperty("--pad", pad + "px");
+    flow.style.height = Math.floor(Math.max(406, Math.min(room, 700)) / LINE) * LINE + "px";
+    flow.style.width = w * per + 2 * pad * (per - 1) + "px";
+    flow.style.columnWidth = w + "px";
+    flow.style.columnGap = 2 * pad + "px";
+    var pages = Math.max(1, Math.round((flow.scrollWidth + 2 * pad) / (w + 2 * pad)));
+    bk = { id: id, per: per, step: (w + 2 * pad) * per, pages: pages, at: 0 };
+    var range = document.getElementById("bk-range");
+    range.max = Math.ceil(pages / per);
+    bkGo(Math.round(place * pages));
+  }
+  function bkGo(page) {
+    var last = Math.floor((bk.pages - 1) / bk.per) * bk.per;
+    bk.at = Math.max(0, Math.min(last, Math.floor(page / bk.per) * bk.per));
+    document.getElementById("bk-view").scrollLeft = 0;
+    document.getElementById("bk-flow").style.transform = "translateX(" + -bk.at / bk.per * bk.step + "px)";
+    var l = bk.at + 1, r = bk.per === 2 && l < bk.pages ? l + 1 : 0;
+    document.getElementById("bk-l").textContent = l;
+    document.getElementById("bk-r").textContent = r || "";
+    document.getElementById("bk-count").textContent = l + (r ? "–" + r : "") + " / " + bk.pages;
+    document.getElementById("bk-range").value = bk.at / bk.per + 1;
+    document.querySelector('[data-turn="-1"]').disabled = bk.at === 0;
+    document.querySelector('[data-turn="1"]').disabled = bk.at === last;
+    bkSave();
+  }
+  function bkReady() { return bk && document.getElementById("bk") && !document.querySelector("#bk [aria-busy]"); }
+  function bkTurn(dir) { if (bkReady()) bkGo(bk.at + dir * bk.per); }
+  window.addEventListener("resize", function () { if (bkReady()) bkLayout(); });
+  document.addEventListener("input", function (e) { if (e.target.id === "bk-range" && bkReady()) bkGo((e.target.value - 1) * bk.per); });
+  document.addEventListener("keydown", function (e) {
+    if (!bkReady() || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    var dir = e.key === "ArrowRight" || e.key === "PageDown" ? 1 : e.key === "ArrowLeft" || e.key === "PageUp" ? -1 : 0;
+    if (dir) { e.preventDefault(); bkTurn(dir); }
+  });
+  var touchX = null, touchY = 0;
+  document.addEventListener("touchstart", function (e) {
+    touchX = e.touches.length === 1 && e.target.closest("#bk") ? e.touches[0].clientX : null; touchY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > 2 * Math.abs(dy) && !String(window.getSelection())) bkTurn(dx < 0 ? 1 : -1);
+  });
+  /* "find in page" scrolls the hidden overflow: turn to the page it found instead */
+  document.addEventListener("scroll", function (e) {
+    if (e.target.id !== "bk-view" || !e.target.scrollLeft || !bkReady()) return;
+    bkGo(bk.at + Math.ceil(e.target.scrollLeft / bk.step) * bk.per);
+  }, true);
+
   /* ---------- full texts (texts/<id>.js, loaded on demand) ---------- */
   var TEXTS = {};
   function fillText(id) {
@@ -328,6 +412,13 @@
     if (!el || el.getAttribute("data-file") !== id) return;
     el.innerHTML = TEXTS[id] ? TEXTS[id].html : '<p class="muted">' + esc(t("loadFail")) + "</p>";
     el.removeAttribute("aria-busy");
+    if (document.getElementById("bk")) {
+      /* a paragraph that is only a chapter number is set apart like a heading */
+      Array.prototype.forEach.call(el.querySelectorAll("p"), function (p) { if (/^\s*\d{1,2}\.?\s*$/.test(p.textContent)) p.className = "bk-num"; });
+      bkLayout();
+      if (document.fonts) document.fonts.ready.then(bkLayout);
+      Array.prototype.forEach.call(el.querySelectorAll("img"), function (im) { im.loading = "eager"; im.addEventListener("load", bkLayout); });
+    }
   }
   window.SITE_TEXT = function (id, data) { TEXTS[id] = data; fillText(id); };
   function loadText(id) {
@@ -428,6 +519,8 @@
       if (!open) document.getElementById(id).parentNode.scrollIntoView({ block: "nearest" });
       return;
     }
+    var tn = e.target.closest("[data-turn]");
+    if (tn) { bkTurn(+tn.getAttribute("data-turn")); return; }
     if (e.target.closest("[data-later]")) { toast(t("linkLater")); return; }
     var g = e.target.closest("[data-gal]");
     if (g) { openGallery(g.getAttribute("data-gal").split("|"), +g.getAttribute("data-i")); return; }
