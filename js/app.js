@@ -256,7 +256,7 @@
     source: '<path d="M10 6H5.5v12.5H18V14M13.5 5H19v5.5M19 5l-8 8"/>'
   };
   function actBtn(kind, url, label) {
-    return '<a class="btn act' + (kind === "read" ? "" : " ghost") + '" ' + lnk(url) + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ACT[kind] + "</svg>" + esc(t(label)) + "</a>";
+    return '<a class="btn act act-' + kind + '" ' + lnk(url) + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ACT[kind] + "</svg>" + esc(t(label)) + "</a>";
   }
   function fileBtn(b) { return b.download ? actBtn("download", b.download, "download") : b.source ? actBtn("source", b.source, "readSource") : ""; }
 
@@ -433,11 +433,12 @@
     }
   }
   window.SITE_TEXT = function (id, data) { TEXTS[id] = data; fillText(id); };
-  function loadText(id) {
-    if (TEXTS[id]) { fillText(id); return; }
+  function loadText(id, done) {
+    if (TEXTS[id]) { fillText(id); if (done) done(); return; }
     var sc = document.createElement("script");
     sc.src = "texts/" + encodeURIComponent(id) + ".js?v=9";
-    sc.onerror = function () { fillText(id); };
+    sc.onerror = function () { fillText(id); if (done) done(); };
+    if (done) sc.onload = done;
     document.head.appendChild(sc);
   }
 
@@ -529,6 +530,18 @@
       Array.prototype.forEach.call(document.querySelectorAll("#" + id + " .extra"), function (li) { li.hidden = !open; });
       m.setAttribute("aria-expanded", open); m.innerHTML = moreLabel(id, m.getAttribute("data-more"));
       if (!open) document.getElementById(id).parentNode.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    var rd = e.target.closest(".act-read");
+    if (rd && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      /* fetch the text first and say so on the button, then open the book */
+      var work = findText(rd.getAttribute("href").slice(9));
+      if (!work || !work.file || TEXTS[work.file]) return;
+      e.preventDefault();
+      if (rd.classList.contains("busy")) return;
+      rd.classList.add("busy"); rd.setAttribute("aria-busy", "true");
+      rd.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.2"/></svg>' + esc(t("opening"));
+      loadText(work.file, function () { if (document.contains(rd)) location.hash = rd.getAttribute("href"); });
       return;
     }
     var tn = e.target.closest("[data-turn]");
