@@ -82,7 +82,7 @@
   }
 
   /* ---------- header / footer ---------- */
-  var NAV = ["home", "about", "books", "articles", "videos", "audios", "social", "events", "contact"];
+  var NAV = ["home", "about", "books", "articles", "videos", "audios", "events", "contact"];
   function header(route) {
     var text = route.indexOf("article-") === 0 ? findText(route.slice(8)) : null;
     var base = !text ? (route.indexOf("article-") === 0 ? "articles" : route) : text.kind === "work" ? "books" : text.kind === "about" ? "about" : "articles";
@@ -586,11 +586,6 @@
     return pageHead(t("audiosTitle"), t("audiosIntro")) +
       '<section class="wrap media-sec media-last">' + groups + "</section>" + newsletter();
   }
-  function viewSocial() {
-    return pageHead(t("socialTitle"), t("socialIntro")) +
-      '<section class="wrap media-sec media-last social-page">' + shareBar("share share-big") + socialsList("social-list") + "</section>" + newsletter();
-  }
-
   function viewContact() {
     return pageHead(t("contactTitle"), t("contactIntro")) +
       '<section class="wrap contact-grid"><div class="contact-info">' +
@@ -608,6 +603,7 @@
   function currentRoute() {
     var h = (location.hash || "").replace(/^#/, "");
     if (h === "media") h = "videos"; // old links
+    if (h === "social") h = "contact"; // the accounts are listed there
     if (NAV.indexOf(h) > -1 || /^article-[\w-]+$/.test(h)) return h;
     return "home";
   }
@@ -616,7 +612,7 @@
     var route = currentRoute();
     var view;
     if (route.indexOf("article-") === 0) view = viewArticle(route.slice(8));
-    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, videos: viewVideos, audios: viewAudios, social: viewSocial, events: viewEvents, contact: viewContact })[route]();
+    else view = ({ home: viewHome, about: viewAbout, books: viewBooks, articles: viewArticles, videos: viewVideos, audios: viewAudios, events: viewEvents, contact: viewContact })[route]();
     document.documentElement.lang = lang;
     document.getElementById("app").innerHTML = '<div class="page">' + header(route) + '<main id="main">' + view + "</main></div>" + footer();
     /* Telegram post embeds (photo albums) need a real <script> element */
