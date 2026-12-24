@@ -144,4 +144,11 @@
   S.about.aboutHim = S.about.aboutHim.concat(S.archiveAbout.map(function (id) {
     var w = W[id]; return { title: w.title.uz, by: w.by, date: w.date, url: "#article-" + id };
   }));
+
+  /* Boşqa saytdagi matn: sahifasi şu saytda, manbasi sahifaning oxirida */
+  function own(x, id) { x.id = x.id || id; x.extUrl = x.url; x.src = x.src || x.url.split("/")[2].replace(/^www\./, ""); delete x.url; }
+  S.articles.forEach(function (a) { if (/^http/.test(a.url)) own(a); });
+  S.stories.forEach(function (x) { if (/^http/.test(x.url)) own(x, "qiyomat"); });
+  var ids = { "Yoniq deraza": "yoniq-deraza", "Tahlika": "tahlika", "„Etakdagi kulba“ şukuhi": "etakdagi-kulba-shukuhi", "Haqiqiy Boysun": "haqiqiy-boysun" };
+  S.about.aboutHim.forEach(function (x) { if (/^http/.test(x.url)) own(x, ids[x.title]); });
 })(window.SITE);
