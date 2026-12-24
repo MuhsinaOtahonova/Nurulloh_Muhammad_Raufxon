@@ -186,7 +186,8 @@ button, input, textarea { font-family: inherit; }
 
 /* ---------- book reader ---------- */
 .reader { padding-block: 2rem 4rem; }
-.reader .back { display: inline-block; }
+.bk-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1.2rem; }
+.bk-top .back { margin-bottom: 0; }
 /* the board of the open cover, with the edges of the page block showing at both sides */
 .bk { background: #4b382c; border-radius: 5px; padding: 9px 11px 11px; box-shadow: 0 22px 40px -22px rgba(42, 33, 27, .65); }
 .bk-sheet {
@@ -245,7 +246,14 @@ button, input, textarea { font-family: inherit; }
 .cover-note { font-size: .82rem; color: var(--muted); }
 .book-body { display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; min-width: 0; }
 .book-title { font-size: 1.7rem; }
-.book-body .btn { margin-top: .5rem; }
+.book-acts { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .7rem; }
+.book-acts:empty { display: none; }
+/* a raised edge, so it reads as a button before the pointer reaches it */
+.act { display: inline-flex; align-items: center; gap: .55rem; font-weight: 500; border-radius: 4px; box-shadow: 0 2px 0 #120d0a, 0 5px 10px -5px rgba(42, 33, 27, .5); }
+.act svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.act:hover { box-shadow: 0 2px 0 #4d1a12, 0 5px 10px -5px rgba(42, 33, 27, .5); }
+.act.ghost { background: var(--surface); box-shadow: 0 2px 0 #a89d92, 0 5px 10px -5px rgba(42, 33, 27, .35); }
+.act:active { translate: 0 2px; box-shadow: none; }
 .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; padding-block: 0 4.6rem; }
 .works li { padding-block: 1.1rem; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: .2rem; }
 .works li[hidden] { display: none; }

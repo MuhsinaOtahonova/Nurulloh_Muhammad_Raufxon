@@ -249,13 +249,24 @@
       newsletter();
   }
 
+  /* book buttons */
+  var ACT = {
+    read: '<path d="M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2zm0 0v13"/>',
+    download: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>',
+    source: '<path d="M10 6H5.5v12.5H18V14M13.5 5H19v5.5M19 5l-8 8"/>'
+  };
+  function actBtn(kind, url, label) {
+    return '<a class="btn act' + (kind === "read" ? "" : " ghost") + '" ' + lnk(url) + '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ACT[kind] + "</svg>" + esc(t(label)) + "</a>";
+  }
+  function fileBtn(b) { return b.download ? actBtn("download", b.download, "download") : b.source ? actBtn("source", b.source, "readSource") : ""; }
+
   function viewBooks() {
     var list = C.books.map(function (b) {
       return '<article class="book" id="book-' + b.id + '"><div class="book-cover">' + cover(b) + (b.image ? "" : '<span class="cover-note">' + esc(t("coverNote")) + "</span>") + "</div>" +
         '<div class="book-body"><p class="eyebrow">' + esc(bookLabel(b)) + "</p>" +
         '<h2 class="book-title">' + esc(b.title) + "</h2>" + (L(b.sub) ? '<p class="sub">' + esc(L(b.sub)) + "</p>" : "") +
         paras(L(b.desc), badge(b.sample)) +
-        (b.link ? '<a class="btn ghost" ' + lnk(b.link) + ">" + esc(t(b.linkLabel || "readSource")) + "</a>" : "") + "</div></article>";
+        '<div class="book-acts">' + (b.read ? actBtn("read", b.read, "read") : "") + fileBtn(b) + "</div></div></article>";
     }).join("");
     function works(arr) {
       return '<ul class="works">' + arr.map(function (w) {
@@ -333,7 +344,8 @@
       (altUrl ? '<a class="link-arrow" href="' + esc(altUrl) + '">' + esc(t("readAlt")) + "</a>" : "") +
       (a.src ? '<p class="muted small">' + esc(t("srcLabel")) + ": " + esc(a.src) + "</p>" : "") +
       (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "");
-    return '<article class="wrap reader"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" +
+    var book = C.books.filter(function (b) { return b.read === "#article-" + a.id; })[0];
+    return '<article class="wrap reader"><div class="bk-top"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" + (book ? fileBtn(book) : "") + "</div>" +
       '<div class="bk" id="bk" data-id="' + esc(a.id) + '"><div class="bk-sheet">' +
       '<div class="bk-head" aria-hidden="true"><span>' + esc(C.author.name) + "</span><span>" + esc(L(a.title)) + "</span></div>" +
       '<div class="bk-view" id="bk-view"><div class="bk-flow" id="bk-flow" lang="' + tl + '">' +

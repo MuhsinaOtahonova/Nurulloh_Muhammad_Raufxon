@@ -245,6 +245,8 @@ window.SITE = {
   /* ---------- KITOBLAR / KİTAPLAR ----------
      image: "images/kitap.jpg" gibi gerçek kapak eklenebilir. Boşsa otomatik örnek kapak çizilir.
      flat: true — kapak düz bir görselse (kitabın fotoğrafı değilse) sırt kıvrımı ve sayfa kenarı eklenir. */
+  /* download: the whole book as a file; source: the title piece on another site, used only while there is no download.
+     The "read" link comes from archive.js for books whose text is on this site. */
   books: [
     {
       id: "bu-kunlar", year: "2016", label: "2011–2013", featured: true, image: "images/covers/bu-kunlar.jpg", color: "#1c3a63",
@@ -257,7 +259,7 @@ window.SITE = {
         en: "A documentary political and social novel about the fate of one person, one people and one country.\nPublished in Istanbul in 2016.",
         ru: "Документальный социально-политический роман о судьбе одного человека, одного народа и одной страны.\nИздан в Стамбуле в 2016 году."
       },
-      link: "https://disk.yandex.com.tr/d/Jymot9Vc3NJatJ", linkLabel: "download"
+      download: "https://t.me/nurulloh_muhammad_raufxon/256"
     },
     {
       id: "besh-kun", year: "", image: "images/covers/besh-kun.jpg", flat: true, color: "#3d4a2a",
@@ -265,7 +267,7 @@ window.SITE = {
       sub: { uz: "", tr: "Beş Gün", en: "Five Days", ru: "Пять дней" },
       genre: { uz: "Kitob", tr: "Kitap", en: "Book", ru: "Книга" },
       desc: { uz: "Muallifning Telegram kanali orqali tarqatilayotgan kitobi. Annotatsiya keyinroq qöşiladi.", tr: "Yazarın Telegram kanalı üzerinden paylaşılan kitabı. Tanıtım yazısı daha sonra eklenecek.", en: "A book the author shares through his Telegram channel. A description will be added later.", ru: "Книга, которую автор распространяет через свой Telegram-канал. Аннотация будет добавлена позже." },
-      link: "https://disk.yandex.com.tr/i/xNbcZSdGePd65A", linkLabel: "download"
+      download: "https://disk.yandex.com.tr/i/xNbcZSdGePd65A"
     },
     {
       id: "etakdagi-kulba", year: "2014", image: "images/covers/etakdagi-kulba.jpg", color: "#4a2f5e",
@@ -273,7 +275,7 @@ window.SITE = {
       sub: { uz: "", tr: "Etekteki Kulübe", en: "The Hut at the Foothills", ru: "Хижина у подножия" },
       genre: { uz: "Hikoyalar töplami", tr: "Öykü derlemesi", en: "Story collection", ru: "Сборник рассказов" },
       desc: { uz: "2014-yilda „Akademnaşr“ naşriyotida çop etilgan hikoyalar töplami. Turk tilida Şirzad Atamurad tarjimasida „Kuytudaki Kulübe“ nomi bilan naşr etilgan.", tr: "2014'te Akademnashr yayınevinden çıkan öykü derlemesi. Şirzad Atamurad çevirisiyle «Kuytudaki Kulübe» adıyla Türkçe de yayımlandı.", en: "A collection of stories published by Akademnashr in 2014. It has appeared in Turkish as Kuytudaki Kulübe, translated by Şirzad Atamurad.", ru: "Сборник рассказов, изданный «Akademnashr» в 2014 году. На турецком вышел под названием «Kuytudaki Kulübe» в переводе Ширзада Атамурада." },
-      link: "https://kh-davron.uz/kutubxona/uzbek/nurulloh-muhammad-raufxon-etakdagi-kulba.html", linkLabel: "readSource"
+      source: "https://www.ziyouz.com/portal-haqida/xarita/uzbek-nasri/nurulloh-muhammad-raufxon-1955/nurulloh-muhammad-raufxon-etakdagi-kulba-hikoya"
     },
     {
       id: "shu-yerlik-kishi", year: "1988", image: "images/archive/shu-yerlik-kishi-muqova.jpg", flat: true, color: "#25524a",
@@ -281,7 +283,7 @@ window.SITE = {
       sub: { uz: "", tr: "Buralı Bir Adam", en: "A Man from These Parts", ru: "Здешний человек" },
       genre: { uz: "Qissa va hikoyalar", tr: "Uzun öykü ve öyküler", en: "Novellas and stories", ru: "Повести и рассказы" },
       desc: { uz: "Muallifning ikkinçi kitobi (Nurullo Otaxonov nomi bilan çiqqan). Unga nom bergan „Şu yerlik kişi“ qissasini şu saytda töliq öqiş mumkin.", tr: "Yazarın Nurullo Otaxonov adıyla çıkan ikinci kitabı. Kitaba adını veren «Şu yerlik kişi» uzun öyküsünün tamamı bu sitede okunabilir (Özbekçe).", en: "The author's second book, published under the name Nurullo Otaxonov. Its title novella, Şu yerlik kişi, can be read in full on this site (in Uzbek).", ru: "Вторая книга автора, вышедшая под именем Нурулло Отахонов. Заглавную повесть «Şu yerlik kişi» можно целиком прочитать на этом сайте (на узбекском)." },
-      link: "https://ziyouz.uz/ozbek-nasri/nurulloh-muhammad-raufxon/nurullo-mu-ammad-raufhon-shu-erlik-ki/", linkLabel: "readSource"
+      source: "https://www.ziyouz.com/portal-haqida/xarita/uzbek-nasri/nurulloh-muhammad-raufxon-1955/nurulloh-muhammad-raufxon-shu-yerlik-kishi-qissa"
     },
     {
       id: "dunyo-keng", year: "1986", image: "", color: "#6b3a26",
@@ -289,7 +291,7 @@ window.SITE = {
       sub: { uz: "", tr: "Dünya Geniş", en: "The World Is Wide", ru: "Мир широк" },
       genre: { uz: "Hikoyalar", tr: "Öyküler", en: "Short stories", ru: "Рассказы" },
       desc: { uz: "Muallifning ilk mustaqil kitobi. Unga nom bergan „Dunyo keng“ hikoyasini şu saytda öqiş mumkin.", tr: "Yazarın ilk kendi kitabı. Kitaba adını veren «Dunyo keng» öyküsü bu sitede okunabilir (Özbekçe).", en: "The author's first solo book. Its title story, Dunyo keng, can be read on this site (in Uzbek).", ru: "Первая самостоятельная книга автора. Заглавный рассказ «Dunyo keng» можно прочитать на этом сайте (на узбекском)." },
-      link: "https://ziyouz.uz/ozbek-nasri/nurulloh-muhammad-raufxon/nurullo-mu-ammad-raufhon-dunyo-keng/", linkLabel: "readSource"
+      source: "https://www.ziyouz.com/portal-haqida/xarita/uzbek-nasri/nurulloh-muhammad-raufxon-1955/nurulloh-muhammad-raufxon-dunyo-keng-hikoya"
     },
     {
       id: "yol-boshida", year: "1984", image: "", color: "#2f3e57",
