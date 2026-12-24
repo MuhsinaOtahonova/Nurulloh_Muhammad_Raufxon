@@ -1,0 +1,30 @@
+name: Try Drive files
+on:
+  push:
+    branches: [claude/project-thread-flx6px]
+    paths: [".github/workflows/try.yml"]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q -r tools/drive/requirements.txt
+      - run: |
+          cat > tools/drive/try.py <<'P'
+          import json, re, difflib
+          import sync
+          from alphabet import Alphabet
+          def plain(n):
+              s = (sync.ROOT / "texts" / (n + ".js")).read_text().split("\n// from")[0]
+              h = json.loads(s[s.index(",") + 1:s.rindex(")")])["html"]
+              return [re.sub(r"\s+", " ", re.sub("<[^>]*>", "", p)).strip() for p in re.split(r"</p>|</h3>|<hr>|</li>", h) if re.sub("<[^>]*>", "", p).strip()]
+          f = sync.Files(sync.Drive(), Alphabet(None))
+          print(f.image("https://drive.google.com/file/d/16Mv9ResjG2JZkRz2zmGVstxVB5xzWcRb/view"))
+          for n, i in (("uy", "1Mtrq6MEw3dBh1RJSykRntrIrpePzMkVYUTVKZaqK6Ng"), ("dengiz", "18VLtoPqIv_BcW_nxrU_NyuT0KuxmFZ21klNLVyv85zI"), ("petuhi-bastuyut-stradaet-soyuz", "1qI6U3DKK3OS_7IALQmE-CwL29e0YQey6Ok6NV6S4JcY")):
+              got = f.text("https://docs.google.com/document/d/%s/edit?v=1" % i, n)
+              a, b = plain(n), plain(got["name"])
+              print(n, got["lang"], len(a), len(b), len(got["pictures"]), [x for x in difflib.unified_diff(a, b, n=0, lineterm="")][:8])
+          P
+          python3 tools/drive/try.py
