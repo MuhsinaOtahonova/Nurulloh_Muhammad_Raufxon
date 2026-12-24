@@ -355,12 +355,12 @@
       (a.extUrl ? '<a class="link-arrow" ' + lnk(a.extUrl) + ">" + esc(t("readSource")) + "</a>" : "");
     var book = C.books.filter(function (b) { return b.read === "#article-" + a.id; })[0];
     return '<article class="wrap reader"><div class="bk-top"><a class="back" href="' + back[0] + '">' + esc(back[1]) + "</a>" + (book ? fileBtn(book) : "") + "</div>" +
-      '<div class="bk" id="bk" data-id="' + esc(a.id) + '"><div class="bk-sheet">' +
+      '<div class="bk" id="bk" data-id="' + esc(a.id) + '"><svg class="bk-body" id="bk-body" aria-hidden="true"></svg><div class="bk-sheet" id="bk-sheet">' +
       '<div class="bk-head" aria-hidden="true"><span>' + esc(C.author.name) + "</span><span>" + esc(L(a.title)) + "</span></div>" +
       '<div class="bk-view" id="bk-view"><div class="bk-flow" id="bk-flow" lang="' + tl + '">' +
       '<header class="bk-title"><h1>' + esc(L(a.title)) + "</h1>" + (a.sub ? '<p class="sub">' + esc(a.sub) + "</p>" : "") + (a.date ? '<p class="eyebrow">' + esc(fmtDate(a.date)) + "</p>" : "") + "</header>" +
       '<div class="bk-text" id="text-body" data-file="' + esc(a.file) + '" aria-busy="true"><p class="muted">' + esc(t("loading")) + "</p></div></div></div>" +
-      '<div class="bk-foot" aria-hidden="true"><span id="bk-l"></span><span id="bk-r"></span></div></div></div>' +
+      '<div class="bk-foot" aria-hidden="true"><span id="bk-l"></span><span id="bk-r"></span></div></div><div class="bk-fly" id="bk-fly" aria-hidden="true"></div></div>' +
       '<div class="bk-nav">' + turn(-1, "pagePrev", "←") + '<input type="range" id="bk-range" min="1" value="1" aria-label="' + esc(t("page")) + '"><span class="bk-count" id="bk-count" aria-live="polite"></span>' + turn(1, "pageNext", "→") + "</div>" +
       (notes ? '<div class="bk-notes">' + notes + "</div>" : "") + "</article>" + newsletter();
   }
@@ -374,16 +374,18 @@
     var box = document.getElementById("bk"), flow = document.getElementById("bk-flow");
     if (!box || flow.querySelector("[aria-busy]")) return;
     var id = box.getAttribute("data-id"), place = bk && bk.id === id ? bk.place : bkSaved(id);
+    bkStop();
     var W = box.querySelector(".bk-view").clientWidth, per = W >= 820 ? 2 : 1, pad = per === 2 ? 56 : W < 480 ? 22 : 48;
     var w = Math.floor((W - 2 * pad * per) / per), room = window.innerHeight - (per === 2 ? 210 : 230);
     box.className = "bk bk-" + per;
+    if (box.querySelector(".bk-view").clientWidth !== W) W = box.querySelector(".bk-view").clientWidth, w = Math.floor((W - 2 * pad * per) / per); // the margins of the cover differ
     box.style.setProperty("--pad", pad + "px");
     flow.style.height = Math.floor(Math.max(406, Math.min(room, 700)) / LINE) * LINE + "px";
     flow.style.width = w * per + 2 * pad * (per - 1) + "px";
     flow.style.columnWidth = w + "px";
     flow.style.columnGap = 2 * pad + "px";
     var pages = Math.max(1, Math.round((flow.scrollWidth + 2 * pad) / (w + 2 * pad)));
-    bk = { id: id, per: per, step: (w + 2 * pad) * per, pages: pages, at: 0, place: place };
+    bk = { id: id, per: per, w: w, pad: pad, step: (w + 2 * pad) * per, pages: pages, at: 0, place: place };
     var range = document.getElementById("bk-range");
     range.max = Math.ceil(pages / per);
     bkShow(Math.floor(place * pages));
@@ -405,9 +407,142 @@
     document.getElementById("bk-range").value = bk.at / bk.per + 1;
     document.querySelector('[data-turn="-1"]').disabled = bk.at === 0;
     document.querySelector('[data-turn="1"]').disabled = bk.at === last;
+    bkBody(last ? bk.at / last : 1);
+  }
+  /* the outline of a page lying open: its top and bottom edges sink towards the fold.
+     x: the fold, dir: 1 for a right-hand page, -1 for a left-hand one */
+  function bkShape(x, dir, W, H, y) {
+    function p(f, v) { return (x + dir * f * W).toFixed(1) + " " + (y + v).toFixed(1); }
+    var d = H > 600 ? 13 : 9;
+    return "M" + p(0, d) + "C" + p(.05, d * .25) + " " + p(.16, 0) + " " + p(.34, 0) + "L" + p(1, d * .3) + "L" + p(1, H - d * .7) + "L" + p(.34, H - d) + "C" + p(.16, H - d) + " " + p(.05, H - d * .75) + " " + p(0, H) + "Z";
+  }
+  /* cover, and the pages stacked under the open one; `read` (0 to 1) moves the stack from right to left */
+  function bkBody(read) {
+    var box = document.getElementById("bk"), sheet = document.getElementById("bk-sheet"), svg = document.getElementById("bk-body");
+    var W = sheet.offsetWidth / bk.per, H = sheet.offsetHeight, X = sheet.offsetLeft + (bk.per === 2 ? W : 0), Y = sheet.offsetTop, out = "";
+    var most = Math.min(sheet.offsetLeft, box.clientWidth - sheet.offsetLeft - sheet.offsetWidth, 18) - 4;
+    if (bk.per === 1) most = box.clientWidth - sheet.offsetLeft - sheet.offsetWidth - 4;
+    function stack(dir, share) {
+      var n = Math.max(2, Math.round((2 + (most - 2) * share) / 1.5));
+      for (var k = n; k > 0; k--) out += '<path d="' + bkShape(X, dir, W + k * 1.5, H, Y + k * .55) + '" fill="' + (k % 2 ? "#f3ecdc" : "#fbf6ea") + '" stroke="#b9ab93" stroke-width=".55"/>';
+    }
+    if (bk.per === 2) stack(-1, read);
+    stack(1, 1 - read);
+    svg.innerHTML = out;
+    sheet.style.clipPath = 'path("' + (bk.per === 2 ? bkShape(W, -1, W, H, 0) : "") + bkShape(bk.per === 2 ? W : 0, 1, W, H, 0) + '")';
   }
   function bkReady() { return bk && document.getElementById("bk") && !document.querySelector("#bk [aria-busy]"); }
-  function bkTurn(dir) { if (bkReady()) bkGo(bk.at + dir * bk.per); }
+  function bkTurn(dir) {
+    if (!bkReady()) return;
+    bkStop();
+    var from = bk.at, to = from + dir * bk.per;
+    if (to < 0 || to >= bk.pages) return;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) bkFly(dir, from, to);
+    bkGo(to);
+  }
+
+  /* ---------- turning a page: the sheet bends as it goes over, like paper ----------
+     The sheet is cut into upright strips. Each strip shows its slice of the page in front and of the next page behind,
+     and stands at its own angle; the free edge goes first and the part at the fold follows, which gives the curl. */
+  var fly = null;   // { frame: animation frame id }
+  function bkStop() {
+    if (fly) cancelAnimationFrame(fly.frame);
+    fly = null;
+    var el = document.getElementById("bk-fly");
+    if (el) el.textContent = "";
+  }
+  /* a copy of page `n` (from 0) as it looks in the book; only the paragraphs on that page are copied */
+  function bkFace(n) {
+    var sheet = document.getElementById("bk-sheet"), flow = document.getElementById("bk-flow"), view = document.getElementById("bk-view");
+    var W = sheet.offsetWidth / bk.per, H = sheet.offsetHeight, col = bk.w + 2 * bk.pad, o = flow.getBoundingClientRect();
+    var left = bk.per === 2 && n % 2 === 0, face = document.createElement("div");
+    face.className = "bk-face " + (left ? "bk-left" : "bk-right");
+    face.style.cssText = "width:" + W + "px;height:" + H + "px;clip-path:path('" + bkShape(left ? W : 0, left ? -1 : 1, W, H, 0) + "')";
+    if (n < bk.pages) {
+      var all = [flow.querySelector(".bk-title")].concat(Array.prototype.slice.call(document.getElementById("text-body").children));
+      var at = function (r) { return Math.round((r.left - o.left - (r.left - o.left) % col) / col); };
+      var ends = function (el) { var r = el.getClientRects(); return r.length ? [at(r[0]), at(r[r.length - 1]), r[0].top - o.top] : null; };
+      var lo = 0, hi = all.length - 1;
+      while (lo < hi) { var mid = lo + hi >> 1, e = ends(all[mid]); if (!e || e[1] < n) lo = mid + 1; else hi = mid; }
+      var first = ends(all[lo]), copy = document.createElement("div"), text = document.createElement("div");
+      if (first && first[0] <= n) {
+        copy.className = "bk-flow"; copy.lang = flow.lang; text.className = "bk-text";
+        copy.style.cssText = "position:absolute;height:" + flow.style.height + ";width:" + bk.w + "px;column-width:" + bk.w + "px;column-gap:" + 2 * bk.pad + "px;top:" + view.offsetTop + "px;left:" + (bk.pad - (n - first[0]) * col) + "px";
+        var gap = document.createElement("div"); gap.style.height = Math.max(0, first[2]) + "px"; text.appendChild(gap);
+        for (var k = lo; k < all.length; k++) {
+          var q = ends(all[k]);
+          if (q && q[0] > n) break;
+          var c = all[k].cloneNode(true);
+          c.removeAttribute("id");
+          if (k === lo) c.style.marginTop = 0;
+          if (k - lo < 2) c.style.textIndent = getComputedStyle(all[k]).textIndent;
+          text.appendChild(c);
+        }
+        copy.appendChild(text); face.appendChild(copy);
+      }
+      [[".bk-head", left ? C.author.name : document.querySelector(".bk-head span:last-child").textContent], [".bk-foot", n + 1]].forEach(function (x) {
+        var line = document.createElement("div"), src = sheet.querySelector(x[0]);
+        line.className = x[0].slice(1) + " bk-line"; line.textContent = x[1]; line.style.top = src.offsetTop + "px";
+        face.appendChild(line);
+      });
+    }
+    return face;
+  }
+  function bkFly(dir, from, to) {
+    var box = document.getElementById("bk-fly"), sheet = document.getElementById("bk-sheet"), two = bk.per === 2;
+    var W = sheet.offsetWidth / bk.per, H = sheet.offsetHeight, n = two ? 20 : 12, w = W / n, early = Math.min(from, to), late = Math.max(from, to);
+    var front = bkFace(two ? early + 1 : early), behind = two ? bkFace(late) : document.createElement("div");
+    if (!two) { behind.className = "bk-face bk-left"; behind.style.cssText = "width:" + W + "px;height:" + H + "px;clip-path:path('" + bkShape(W, -1, W, H, 0) + "')"; }
+    box.style.cssText = "left:" + (sheet.offsetLeft + (two ? W : 0)) + "px;top:" + sheet.offsetTop + "px;width:" + W + "px;height:" + H + "px";
+    /* the page that the book itself no longer shows, but that is still in sight until the sheet lands on it */
+    var rest = null;
+    if (two) { rest = bkFace(dir > 0 ? early : late + 1); rest.style.left = (dir > 0 ? -W : 0) + "px"; }
+    else if (dir < 0) rest = bkFace(late);
+    if (rest) box.appendChild(rest);
+    var shade = document.createElement("div"); shade.className = "bk-cast"; box.appendChild(shade);
+    var strips = [];
+    for (var i = 0; i < n; i++) {
+      var st = document.createElement("div"); st.className = "bk-strip"; st.style.width = w + "px";
+      [front, behind].forEach(function (src, side) {
+        var f = document.createElement("div"), page = src.cloneNode(true), dark = document.createElement("i");
+        f.className = side ? "bk-side bk-back" : "bk-side";
+        page.style.left = (side ? -(W - (i + 1) * w) : -i * w) + "px";
+        f.appendChild(page); f.appendChild(dark); st.appendChild(f);
+      });
+      box.appendChild(st); strips.push(st);
+    }
+    var t0 = 0, time = two ? 1050 : 800;
+    function pose(t) {
+      if (dir < 0) t = 1 - t;
+      var x = 0, z = 0, last = null;
+      function shadeAt(a) { var c = Math.cos(a), d = Math.sin(a); return [.42 * d * (c > 0 ? 1 - c * .45 : 1), .3 * d]; }
+      function tint(el, from, to) { el.style.background = "linear-gradient(90deg, rgba(var(--fold), " + from.toFixed(3) + "), rgba(var(--fold), " + to.toFixed(3) + "))"; }
+      for (var i = 0; i < n; i++) {
+        /* how far this strip has gone over, 0 to 1: the free edge first, the fold last */
+        var u = Math.max(0, Math.min(1, t * 1.55 - .55 * (1 - i / (n - 1))));
+        var a = Math.PI * u * u * (3 - 2 * u), now = shadeAt(a), was = last || now;
+        strips[i].style.transform = "translate3d(" + x.toFixed(2) + "px,0," + z.toFixed(2) + "px) rotateY(" + (-a * 180 / Math.PI).toFixed(2) + "deg)";
+        tint(strips[i].children[0].lastChild, was[0], now[0]);
+        tint(strips[i].children[1].lastChild, now[1], was[1]);
+        if (!two) strips[i].children[1].style.opacity = Math.max(0, Math.min(1, (1 - t) * 4)).toFixed(3); // it leaves the screen, so let it fade
+        x += w * Math.cos(a); z += w * Math.sin(a); last = now;
+      }
+      var up = Math.min(1, z / W * 1.6);
+      shade.style.transform = "scaleX(" + (x / W * 1.06).toFixed(3) + ")";
+      shade.style.opacity = up.toFixed(3);
+    }
+    pose(0);
+    fly = { pose: pose };
+    fly.frame = requestAnimationFrame(function step(now) {
+      if (!fly) return;
+      t0 = t0 || now;
+      var t = (now - t0) / time;
+      if (t >= 1) { bkStop(); return; }
+      pose(t);
+      fly.frame = requestAnimationFrame(step);
+    });
+  }
   window.addEventListener("resize", function () { if (bkReady()) bkLayout(); });
   document.addEventListener("input", function (e) { if (e.target.id === "bk-range" && bkReady()) bkGo((e.target.value - 1) * bk.per); });
   document.addEventListener("keydown", function (e) {
